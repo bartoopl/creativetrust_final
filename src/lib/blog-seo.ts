@@ -15,7 +15,14 @@ type HeadingFix = {
 type RichText = string | Array<string | { text: string; href: string }>;
 
 /** Content authored in code, turned into Portable Text by `toPortableText`. */
-type AuthoredBlock = { h2: string } | { h3: string } | { p: RichText } | { bullet: RichText } | { number: RichText };
+type AuthoredTable = { head: RichText[]; rows: RichText[][] };
+type AuthoredBlock =
+    | { h2: string }
+    | { h3: string }
+    | { p: RichText }
+    | { bullet: RichText }
+    | { number: RichText }
+    | { table: AuthoredTable };
 
 type SectionFix = {
     /** Replaces this Sanity heading and everything up to the next heading of the same or higher rank. */
@@ -403,20 +410,84 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             ],
         },
     },
-    // Core link (2026-11-16): an ad-cost article is where budget questions start,
-    // so it points at the audit that explains why the traffic does not convert.
+    // WEW-21 (2026-11-29): the article sat at position 24.6 with a stale "2025"
+    // title and duplicated cost sections. Refresh metadata, lead with a short
+    // answer table, merge the duplicate headings and answer budget questions.
     'ile-kosztuje-reklama-na-facebooku-przewodnik-po-kosztach': {
         links: [],
+        title: 'Ile kosztuje reklama na Facebooku w 2026? Cennik i przykładowe budżety | CreativeTrust',
+        description:
+            'Ile kosztuje reklama na Facebooku i Instagramie w 2026? Realne stawki CPC i CPM, przykładowe budżety dla małej firmy i e-commerce oraz koszt prowadzenia kampanii.',
+        heading: 'Ile kosztuje reklama na Facebooku w 2026? Cennik, stawki i budżety',
+        headings: [
+            { from: 'Od czego zależy koszt reklamy na Facebooku?', to: 'Co wpływa na koszt reklamy na Facebooku?' },
+            { from: 'Co wpływa na koszt reklamy na Facebooku?', to: 'Najważniejsze czynniki kosztu w skrócie' },
+            { from: 'CPC, CPM i CPL – co oznaczają i kiedy je stosować?', to: 'CPC, CPM i CPL – definicje i wzory' },
+            { from: 'CPC, CPM, CPL – co oznaczają i kiedy się je stosuje', to: 'Kiedy stosować CPC, CPM i CPL' },
+        ],
+        paragraphs: [
+            {
+                from: 'Reklama na Facebooku to jedno z najskuteczniejszych narzędzi marketingu internetowego. Dlaczego? Ponieważ umożliwia dotarcie do precyzyjnie określonej grupy odbiorców — z niemal chirurgiczną dokładnością. W 2025 roku Facebook Ads nadal stanowi fundament działań promocyjnych, zarówno dla lokalnych firm, jak i globalnych marek.',
+                to: 'Reklama na Facebooku to jedno z najskuteczniejszych narzędzi marketingu internetowego. Dlaczego? Ponieważ umożliwia dotarcie do precyzyjnie określonej grupy odbiorców — z niemal chirurgiczną dokładnością. W 2026 roku Facebook Ads nadal stanowi fundament działań promocyjnych, zarówno dla lokalnych firm, jak i globalnych marek.',
+            },
+        ],
         sections: [
+            {
+                beforeHeading: 'Co wpływa na koszt reklamy na Facebooku?',
+                blocks: [
+                    { h2: 'Krótka odpowiedź' },
+                    {
+                        p: 'W 2026 roku reklama na Facebooku kosztuje zwykle od kilkudziesięciu złotych dziennie w małej firmie do kilku tysięcy złotych miesięcznie w e-commerce. Na ostateczną stawkę składają się cel kampanii, grupa docelowa, konkurencja w branży i jakość kreacji.',
+                    },
+                    {
+                        table: {
+                            head: ['Profil', 'Budżet dzienny', 'Budżet miesięczny', 'CPC (orientacyjnie)'],
+                            rows: [
+                                ['Mała firma / firma lokalna', '20–50 zł', '600–1 500 zł', '0,40–1,50 zł'],
+                                ['E-commerce', '100–300 zł', '3 000–9 000 zł', '0,80–2,50 zł'],
+                                ['B2B / kampanie na leady', '50–150 zł', '1 500–4 500 zł', '1,50–4,00 zł'],
+                            ],
+                        },
+                    },
+                    {
+                        p: 'Widełki są orientacyjne i wynikają ze stawek opisanych w dalszej części artykułu. Dokładny budżet ustalamy indywidualnie na podstawie celów, marży i historii kampanii.',
+                    },
+                ],
+            },
             {
                 beforeHeading: 'Czy reklama na Facebooku się opłaca?',
                 blocks: [
+                    { h2: 'Ile kosztuje prowadzenie i audyt kampanii Facebook Ads?' },
                     {
                         p: [
-                            'Koszt kliknięcia to tylko część rachunku, reszta zależy od strony, na którą trafia ruch. Zanim zwiększysz budżet, ',
+                            'Koszt kliknięcia to tylko część rachunku. Do tego dochodzi praca przy kampanii oraz strona, na którą trafia ruch. Zanim zwiększysz budżet, ',
                             { text: 'audyt strony internetowej', href: '/uslugi/audyt-strony-internetowej' },
-                            ' pokazuje, czy strona zamienia wizyty w zapytania.',
+                            ' pokazuje, czy strona zamienia wizyty w zapytania, a ',
+                            { text: 'social media', href: '/uslugi/social-media' },
+                            ' obejmują prowadzenie kampanii i audyt konta reklamowego.',
                         ],
+                    },
+                ],
+            },
+            {
+                replace: 'Najczęstsze pytania o koszty reklamy na Facebooku (FAQ)',
+                blocks: [
+                    { h2: 'Najczęstsze pytania o koszty reklamy na Facebooku (FAQ)' },
+                    { h3: 'Ile kosztuje reklama na Facebooku dla małej firmy?' },
+                    {
+                        p: 'Mała firma może wystartować już od kilkudziesięciu złotych dziennie. Budżet testowy 20–50 zł pozwala sprawdzić kilka grup odbiorców i kreacji, a po wyłonieniu najlepszej reklamy zwiększa się wydatek na skalowanie.',
+                    },
+                    { h3: 'Jaki jest minimalny budżet na reklamę na Facebooku?' },
+                    {
+                        p: 'Facebook pozwala ustawić budżet już od około 1 dolara dziennie, ale przy tak niskiej kwocie kampania zbiera zbyt mało danych, by się nauczyć. Realny minimalny budżet testowy to 20–50 zł dziennie.',
+                    },
+                    { h3: 'Ile kosztuje 1000 wyświetleń reklamy (CPM)?' },
+                    {
+                        p: 'CPM zależy od grupy docelowej, konkurencji i jakości kreacji. W 2026 roku stawki wahają się od kilku do kilkudziesięciu złotych za 1000 wyświetleń, a w wąskich, kosztownych branżach bywają wyższe.',
+                    },
+                    { h3: 'Jak monitorować wyniki i efektywność reklamy?' },
+                    {
+                        p: 'Używaj Menedżera reklam i analityki do śledzenia CTR, CPM, CPC, kosztu konwersji i zwrotu z reklam. Regularne raporty pozwalają przesuwać budżet do najlepiej działających grup docelowych i kreacji.',
                     },
                 ],
             },
@@ -794,18 +865,38 @@ function fixHeading(block: PortableBlock, fixes: HeadingFix[]): PortableBlock {
 
 const headingRank = (block: PortableBlock) => Number(block.style?.slice(1));
 
+type InlineCell = {
+    spans: Array<{ _type: 'span'; _key: string; text: string; marks: string[] }>;
+    markDefs: Array<{ _type: string; _key: string; href: string }>;
+};
+
+/** Inline spans plus their link mark definitions, shared by body blocks and table cells. */
+function inlineCell(parts: RichText, key: string): InlineCell {
+    const list = typeof parts === 'string' ? [parts] : parts;
+    const markDefs: InlineCell['markDefs'] = [];
+    const spans = list.map((part, index) => {
+        const spanKey = `${key}-${index}`;
+        if (typeof part === 'string') return { _type: 'span' as const, _key: spanKey, text: part, marks: [] };
+        markDefs.push({ _type: 'link', _key: `${spanKey}-link`, href: part.href });
+        return { _type: 'span' as const, _key: spanKey, text: part.text, marks: [`${spanKey}-link`] };
+    });
+    return { spans, markDefs };
+}
+
 function toPortableText(blocks: AuthoredBlock[], keyPrefix: string): PortableBlock[] {
     return blocks.map((authored, index) => {
         const key = `${keyPrefix}-${index}`;
+        if ('table' in authored) {
+            const { head, rows } = authored.table;
+            return {
+                _type: 'table',
+                _key: key,
+                head: head.map((cell, cellIndex) => inlineCell(cell, `${key}-h${cellIndex}`)),
+                rows: rows.map((row, rowIndex) => row.map((cell, cellIndex) => inlineCell(cell, `${key}-r${rowIndex}c${cellIndex}`))),
+            };
+        }
         const [style, value] = Object.entries(authored)[0] as ['h2' | 'h3' | 'p' | 'bullet' | 'number', RichText];
-        const parts = typeof value === 'string' ? [value] : value;
-        const markDefs: Array<{ _type: string; _key: string; href: string }> = [];
-        const children = parts.map((part, partIndex) => {
-            const spanKey = `${key}-${partIndex}`;
-            if (typeof part === 'string') return { _type: 'span', _key: spanKey, text: part, marks: [] };
-            markDefs.push({ _type: 'link', _key: `${spanKey}-link`, href: part.href });
-            return { _type: 'span', _key: spanKey, text: part.text, marks: [`${spanKey}-link`] };
-        });
+        const { spans: children, markDefs } = inlineCell(value, key);
         const list = style === 'bullet' || style === 'number' ? { listItem: style, level: 1 } : {};
 
         return { _type: 'block', _key: key, style: style === 'h2' || style === 'h3' ? style : 'normal', ...list, markDefs, children };
@@ -832,7 +923,7 @@ function applySection(content: PortableBlock[], fix: SectionFix, keyPrefix: stri
 }
 
 function fixParagraph(block: PortableBlock, fixes: ParagraphFix[]): PortableBlock {
-    const plain = block._type === 'block' && !isHeading(block) && block.children?.length === 1;
+    const plain = block._type === 'block' && !isHeading(block);
     const fix = plain ? fixes.find(({ from }) => from === blockText(block)) : undefined;
     if (!fix) return block;
 

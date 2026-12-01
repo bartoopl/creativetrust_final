@@ -246,6 +246,126 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             p('Powiązane hasła: ', { text: 'domena', href: '/baza-wiedzy/domena' }, ', ', { text: 'indeksowanie', href: '/baza-wiedzy/indeksowanie' }, '.'),
         ]),
     },
+    // WEW-22 (2026-11-29): these three entries had only an H1, zero H2 and no
+    // contextual internal links. Rebuild each body with the headings the audit
+    // asked for and link the related entries and service pages.
+    'google-analytics': {
+        headline: 'Google Analytics (GA4) – co to jest i jak działa?',
+        seoDescription:
+            'Google Analytics (GA4) – co to jest i jak działa? Zdarzenia i konwersje, najważniejsze raporty oraz co sprawdzić w audycie Google Analytics.',
+        content: portableText([
+            h2('Co to jest Google Analytics 4'),
+            p(
+                'Google Analytics to darmowe narzędzie Google do analizy ruchu na stronie i w aplikacjach. Wersja GA4 opiera się na zdarzeniach, a nie na sesjach, i pokazuje, co użytkownicy robią, skąd przychodzą i które działania kończą się konwersją. Dzięki temu właściciele stron zbierają, analizują i interpretują dane o zachowaniu użytkowników, żeby lepiej rozumieć ich potrzeby i optymalizować marketing.',
+            ),
+            h2('Jak działa GA4 (zdarzenia, konwersje)'),
+            p(
+                'GA4 wykorzystuje kod śledzenia dodany do strony. Kod zbiera dane o zdarzeniach, takie jak odsłony, kliknięcia i zakupy, a informacje trafiają na serwery Google, gdzie są przetwarzane i prezentowane w raportach. Zdarzenia opisują konkretne działania, a konwersje to te, które mają wartość biznesową, np. wysłanie formularza albo zakup. Dzięki temu raporty pokazują nie tylko ruch, ale i jego efekt.',
+            ),
+            h2('Najważniejsze raporty'),
+            p('W codziennej pracy najczęściej sprawdza się:'),
+            bullet('raport użytkowników – liczba osób, urządzenia i lokalizacje,'),
+            bullet('raport pozyskiwania – źródła ruchu: organiczne, płatne, bezpośrednie i społecznościowe,'),
+            bullet('raport zaangażowania – czas na stronie, przewijanie i zdarzenia,'),
+            bullet('raport konwersji – ile zdarzeń biznesowych udało się wygenerować.'),
+            h2('Audyt Google Analytics – co sprawdzić'),
+            p('Zanim zaufasz danym, sprawdź konfigurację:'),
+            bullet('czy wszystkie formularze i zakupy wysyłają zdarzenia konwersji,'),
+            bullet('czy nie ma podwójnego liczenia tych samych zdarzeń,'),
+            bullet('czy filtr ruchu wewnętrznego i botów jest włączony,'),
+            bullet('czy parametry kampanii (UTM) są spójne,'),
+            bullet('czy dane w GA4 zgadzają się z Google Ads i CRM,'),
+            bullet('czy zgoda na cookies (Consent Mode) nie ucina pomiaru.'),
+            p(
+                'Praktyczną checklistę konwersji i trackingu znajdziesz w artykule ',
+                { text: 'audyt konta Google Ads – checklista', href: '/blog/audyt-konta-google-ads-checklista' },
+                '. Jeśli chcesz zobaczyć, jak użytkownicy zachowują się na stronie, przyda się ',
+                { text: 'Clarity', href: '/baza-wiedzy/clarity' },
+                ', a wpływ analityki na wynik opisuje hasło ',
+                { text: 'ROI', href: '/baza-wiedzy/roi' },
+                '.',
+            ),
+            h2('FAQ'),
+            h3('Czym różni się GA4 od Universal Analytics?'),
+            p(
+                'GA4 mierzy zdarzenia i użytkowników w czasie, a Universal Analytics opierał się na sesjach i odsłonach. GA4 lepiej łączy zachowanie ze strony, aplikacji i kampanii w jednym modelu danych.',
+            ),
+            h3('Czy Google Analytics jest darmowy?'),
+            p(
+                'Podstawowa wersja Google Analytics jest darmowa. Płatna jest wersja Google Analytics 360 dla większych organizacji, które potrzebują wyższych limitów i wsparcia.',
+            ),
+        ]),
+    },
+    html: {
+        headline: 'HTML – co to jest i jak działa?',
+        seoDescription:
+            'HTML – co to jest i jak działa? Budowa dokumentu, najważniejsze znaczniki oraz różnice między HTML, CSS i JavaScript. Podstawy tworzenia stron internetowych.',
+        content: portableText([
+            h2('Co to jest HTML'),
+            p(
+                'HTML (HyperText Markup Language) to podstawowy język znaczników do tworzenia i strukturyzowania treści na stronach internetowych. Opisuje strukturę strony za pomocą tagów, które definiują tekst, obrazy, linki, nagłówki, listy i formularze. W połączeniu z CSS i JavaScript pozwala budować nowoczesne, interaktywne strony.',
+            ),
+            h2('Budowa dokumentu HTML'),
+            p('Każdy dokument zaczyna się od deklaracji <!DOCTYPE html>, a następnie ma dwie główne części:'),
+            bullet('nagłówek (<head>) – metadane: tytuł, odnośniki do CSS i skryptów, tagi SEO,'),
+            bullet('ciało (<body>) – wszystkie elementy widoczne na stronie.'),
+            h2('Najważniejsze znaczniki HTML'),
+            p('Do codziennej pracy wystarczy kilka znaczników:'),
+            bullet('nagłówki <h1>–<h6> – tytuły i podtytuły,'),
+            bullet('akapity <p> oraz listy <ul>, <ol>, <li>,'),
+            bullet('linki <a href> i obrazy <img src alt>,'),
+            bullet('tabele <table>, <tr>, <td>,'),
+            bullet('formularze <form>, <input>, <button>.'),
+            p('Znaczniki mogą mieć atrybuty, np. href dla linków, src dla obrazów oraz class i id do stylowania i skryptów.'),
+            h2('HTML, CSS i JavaScript – różnice'),
+            p(
+                'HTML odpowiada za strukturę, CSS za wygląd, a JavaScript za interakcje. Razem tworzą nowoczesne strony: HTML opisuje treść, CSS ją formatuje, a JavaScript dodaje zachowanie.',
+            ),
+            p(
+                'Dalsze kroki: ',
+                { text: 'JavaScript', href: '/baza-wiedzy/javascript' },
+                ' – jak działa warstwa interakcji, ',
+                { text: 'page builder', href: '/baza-wiedzy/page-builder' },
+                ' – kiedy budować stronę bez kodu, oraz ',
+                { text: 'tworzenie stron WWW', href: '/uslugi/strony-www' },
+                ' – jak prowadzimy projekt od struktury po wdrożenie.',
+            ),
+        ]),
+    },
+    'zasieg-organiczny': {
+        headline: 'Zasięg organiczny – co to jest i jak go zwiększyć?',
+        seoDescription:
+            'Zasięg organiczny – co to jest i jak go zwiększyć? Definicja, zasięg w social media (Facebook, Instagram, TikTok) i 5 sposobów na większy ruch organiczny z Google.',
+        content: portableText([
+            h2('Co to jest zasięg organiczny'),
+            p(
+                'Zasięg organiczny to liczba użytkowników, do których dociera treść bez płatnych działań promocyjnych. To miara naturalnej widoczności treści w wynikach wyszukiwania i w mediach społecznościowych, wynikająca z zainteresowania odbiorców oraz działania algorytmów.',
+            ),
+            h2('Zasięg organiczny w social media (Facebook, Instagram, TikTok)'),
+            p(
+                'W mediach społecznościowych zasięg organiczny zależy od algorytmów, które decydują, kto zobaczy dany post. Znaczenie mają zaangażowanie (polubienia, udostępnienia, komentarze), częstotliwość publikacji i jakość treści. Na TikToku liczy się dodatkowo obejrzenie do końca i zapętlenie wideo.',
+            ),
+            h2('Zasięg organiczny a ruch organiczny z Google'),
+            p(
+                'Zasięg organiczny dotyczy docierania treści do odbiorców, a ruch organiczny z Google to wizyty przychodzące z bezpłatnych wyników wyszukiwania. Oba mierzą widoczność bez reklam, ale zasięg liczy odbiorców treści, a ruch liczy wejścia na stronę.',
+            ),
+            h2('Jak zwiększyć ruch organiczny na stronie – 5 sposobów'),
+            numbered('Twórz wartościowe treści odpowiadające na realne pytania użytkowników.'),
+            numbered('Optymalizuj treść pod SEO: słowa kluczowe, meta tagi, nagłówki i linkowanie wewnętrzne.'),
+            numbered('Zadbaj o technikę: szybkość ładowania i responsywność.'),
+            numbered('Publikuj regularnie i utrzymuj spójny rytm.'),
+            numbered('Buduj autorytet domeny linkami zwrotnymi i zaangażowaniem.'),
+            p(
+                'Więcej o mechanizmach rozprzestrzeniania treści: ',
+                { text: 'viral marketing', href: '/baza-wiedzy/viral-marketing' },
+                ', a o prowadzeniu kanałów społecznościowych: ',
+                { text: 'social media', href: '/uslugi/social-media' },
+                '. Skuteczność publikacji pomoże ocenić współczynnik ',
+                { text: 'CTR', href: '/baza-wiedzy/ctr' },
+                '.',
+            ),
+        ]),
+    },
 };
 
 const blockText = (block: Block) => (block.children ?? []).map((child) => child.text ?? '').join('').replace(/\s+/g, ' ').trim();
