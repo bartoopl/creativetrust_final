@@ -146,10 +146,6 @@ Read-only do analityki, zaplecza sklepu, panelu reklam i Google Search Console, 
 
 Tak. Większość sklepów działa na platformie SaaS i właśnie tam najczęściej widać dług technologiczny. Pracujemy na dostępach read-only, bez ingerencji w kod i bez zmian w sklepie w trakcie audytu.
 
-### Od czego liczy się termin audytu?
-
-Od momentu, w którym dostajemy dostępy read-only, a nie od podpisania umowy. Po stronie klienta zostają dwie godziny wywiadu i nadanie dostępów na 3 dni; potem mija 5 do 7 dni roboczych do przekazania raportu.
-
 ### Czy cena audytu jest stała?
 
 Tak. 3 000 zł netto to kwota znana przed startem prac, ustalana na rozmowie wstępnej po określeniu zakresu, i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.
