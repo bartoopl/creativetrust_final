@@ -302,3 +302,64 @@ test('the B2B FAQPage JSON-LD mirrors the rendered questions and answers', async
         assert.equal(text(content[q + 1]), acceptedAnswer.text);
     }
 });
+
+// Brief SEO 4.12.2026: the article holds position 14 for „audyt sklepu internetowego".
+const AUDIT = 'audyt-e-commerce-checklista';
+// H2s of the article as they stand in Payload (live 4.12.2026).
+const AUDIT_H2 = [
+    'Co obejmuje audyt e-commerce',
+    'Checklista audytu e-commerce',
+    'Ile trwa audyt e-commerce',
+    'Ile kosztuje audyt e-commerce',
+    'Kto powinien zamówić audyt sklepu',
+    'Jakie błędy najczęściej psują audyt',
+    'Od czego zacząć audyt e-commerce',
+    'Audyt e-commerce a audyt SEO i audyt UX',
+    'FAQ',
+];
+const sanityAudit = () => ({
+    title: 'Audyt e-commerce: checklista — co obejmuje i ile kosztuje',
+    seoTitle: 'Audyt e-commerce: checklista',
+    seoDescription: 'Checklista audytu e-commerce.',
+    content: AUDIT_H2.flatMap((heading) => [block('h2', heading), block('normal', `Treść: ${heading}`)]),
+});
+
+test('the e-commerce audit article leads with the checklist for „audyt sklepu internetowego"', () => {
+    const post = applyBlogPostFixes(AUDIT, sanityAudit());
+    // The service page owns the buying intent for „audyt e-commerce"; the article keeps the
+    // informational/checklist angle and takes the exact query it already ranks 14th for.
+    assert.match(post.seoTitle, /^Audyt sklepu internetowego: checklista \| CreativeTrust$/);
+    assert.doesNotMatch(post.seoTitle, /^Audyt e-commerce/, 'must not open with the service page head term');
+    assert.ok([...post.seoTitle].length <= 60, `${post.seoTitle.length} chars`);
+    assert.ok([...post.seoDescription].length <= 160, `${post.seoDescription.length} chars`);
+    assert.equal(post.title, 'Audyt e-commerce: checklista — co obejmuje i ile kosztuje', 'H1 stays as in Payload');
+});
+
+test('the e-commerce audit article defines the query and walks the five steps', () => {
+    const { content } = applyBlogPostFixes(AUDIT, sanityAudit());
+    const first = content.findIndex((b) => b.style === 'h2' && text(b) === 'Co obejmuje audyt e-commerce');
+    assert.match(text(content[first - 1]), /^Audyt sklepu internetowego to /);
+    const stepH2 = content.findIndex((b) => b.style === 'h2' && text(b) === 'Audyt sklepu internetowego krok po kroku');
+    const nextH2 = content.findIndex((b) => b.style === 'h2' && text(b) === 'Kto powinien zamówić audyt sklepu');
+    assert.ok(stepH2 > 0 && stepH2 < nextH2);
+    const steps = content.slice(stepH2, nextH2).filter((b) => b.listItem === 'number');
+    assert.equal(steps.length, 5);
+});
+
+test('the overlay adds no links: the article body already links to the service inline', () => {
+    // SEO 4.12.2026: the Payload body carries an inline link to /uslugi/audyt-e-commerce with
+    // the exact anchor, so inserting more is duplication. The related-services box anchor is
+    // the one the overlay controls, and it must read like the query.
+    const post = applyBlogPostFixes(AUDIT, sanityAudit());
+    assert.deepEqual(linksTo(post.content, '/uslugi/audyt-e-commerce'), []);
+    const box = getBlogSeoConfig(AUDIT).links.find((link) => link.href === '/uslugi/audyt-e-commerce');
+    assert.equal(box.title, 'Audyt sklepu internetowego');
+});
+
+test('the audit overlay yields to a renamed heading', () => {
+    const renamed = sanityAudit();
+    renamed.content = renamed.content.filter((b) => text(b) !== 'Kto powinien zamówić audyt sklepu');
+    renamed.content.splice(8, 0, block('h2', 'Kto powinien zamówić audyt – po redakcji'));
+    const { content } = applyBlogPostFixes(AUDIT, renamed);
+    assert.ok(!content.some((b) => text(b) === 'Audyt sklepu internetowego krok po kroku'));
+});

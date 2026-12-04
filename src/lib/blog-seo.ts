@@ -758,16 +758,47 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
     // no clicks. The links render server-side in the "Powiązane usługi" box above the
     // author; the anchor is the link title.
     'audyt-e-commerce-checklista': {
+        // GSC 4.12.2026: the post holds position 14 for „audyt sklepu internetowego", so the
+        // title leads with the exact phrase but keeps the checklist angle — the service page
+        // owns the buying intent. The body already links to the service inline; the overlay
+        // only defines the phrase in the intro and adds the five steps.
+        title: 'Audyt sklepu internetowego: checklista | CreativeTrust',
+        description:
+            'Sprawdź ofertę, marżę, technologię i pracę zespołu. Stała cena 3 000 zł netto, raport z roadmapą w 5–7 dni roboczych, bez zmian w sklepie w trakcie audytu.',
         links: [
             {
                 href: '/uslugi/audyt-e-commerce',
-                title: 'Audyt e-commerce',
+                title: 'Audyt sklepu internetowego',
                 description: 'Sprawdzamy ofertę, marżę, technologię i zespół. Stała cena 3 000 zł netto, raport z priorytetami w 5-7 dni.',
             },
             {
                 href: '/uslugi/zarzadzanie-e-commerce',
                 title: 'Zarządzanie e-commerce',
                 description: 'Przejmujemy codzienne prowadzenie sklepu: asortyment, ceny, kampanie i zespół, z miesięcznym raportem.',
+            },
+        ],
+        sections: [
+            {
+                // The definition lands right before the first content H2, so it opens the
+                // article without touching the editor's lead paragraphs.
+                beforeHeading: 'Co obejmuje audyt e-commerce',
+                blocks: [
+                    {
+                        p: 'Audyt sklepu internetowego to przegląd sprzedaży, marży, technologii i pracy zespołu, zakończony listą poprawek w kolejności wpływu na wynik. Poniższa checklista pokazuje, co sprawdzamy w każdym z tych obszarów.',
+                    },
+                ],
+            },
+            {
+                beforeHeading: 'Kto powinien zamówić audyt sklepu',
+                blocks: [
+                    { h2: 'Audyt sklepu internetowego krok po kroku' },
+                    { p: 'Pięć kroków, które przechodzi każdy audyt. Każdy kończy się ustaleniem, które da się sprawdzić, a nie ogólnym wnioskiem.' },
+                    { number: 'Dostępy i dane: read-only do GA4, Search Console, panelu sklepu i panelu reklam na 3 dni.' },
+                    { number: 'Punkt startowy: pomiar sprzedaży, marży, konwersji i czasu obsługi zamówień.' },
+                    { number: 'Analiza czterech obszarów: oferta i sprzedaż, marża, technologia i dane, operacje.' },
+                    { number: 'Priorytety P1-P3: każdy wniosek z szacowanym wpływem na wynik i pracochłonnością.' },
+                    { number: 'Przekazanie roadmapy: raport omawiamy na spotkaniu z zespołem.' },
+                ],
             },
         ],
     },
@@ -903,9 +934,19 @@ function toPortableText(blocks: AuthoredBlock[], keyPrefix: string): PortableBlo
     });
 }
 
-const linkedHrefs = (blocks: PortableBlock[]) => new Set(blocks.flatMap((block) => block.markDefs?.map(({ href }) => href) ?? []));
+const linkedHrefs = (blocks: PortableBlock[]) =>
+    new Set(
+        blocks
+            .flatMap((block) => block.markDefs?.map(({ href }) => href) ?? [])
+            .filter((href): href is string => typeof href === 'string'),
+    );
 
-function applySection(content: PortableBlock[], fix: SectionFix, keyPrefix: string): PortableBlock[] {
+function applySection(
+    content: PortableBlock[],
+    fix: SectionFix,
+    keyPrefix: string,
+    cmsHrefs: ReadonlySet<string>,
+): PortableBlock[] {
     const anchorText = fix.replace ?? fix.beforeHeading;
     const start = content.findIndex((block) => isHeading(block) && blockText(block) === anchorText);
     if (start < 0) return content;
@@ -917,8 +958,9 @@ function applySection(content: PortableBlock[], fix: SectionFix, keyPrefix: stri
         return [...content.slice(0, start), ...blocks, ...content.slice(next < 0 ? content.length : next)];
     }
 
-    const existing = linkedHrefs(content);
-    if ([...linkedHrefs(blocks)].some((href) => existing.has(href))) return content;
+    // Only a link the editor already wrote suppresses the insert; two overlays may each
+    // add their own link to the same page (both were requested, neither is a duplicate).
+    if ([...linkedHrefs(blocks)].some((href) => cmsHrefs.has(href))) return content;
     return [...content.slice(0, start), ...blocks, ...content.slice(start)];
 }
 
@@ -963,8 +1005,9 @@ export function applyBlogPostFixes<T extends BlogPostFields>(slug: string, post:
     if (!post || !config) return post;
 
     const { title, description, heading, headings = [], sections = [], paragraphs = [], faq, body } = config;
+    const cmsHrefs = linkedHrefs(post.content ?? []);
     const fixed = post.content
-        ? sections.reduce((content, fix, index) => applySection(content, fix, `seo-${index}`), post.content)
+        ? sections.reduce((content, fix, index) => applySection(content, fix, `seo-${index}`, cmsHrefs), post.content)
         : post.content;
     const withFaq = fixed && faq ? insertFaq(fixed, faq) : fixed;
 

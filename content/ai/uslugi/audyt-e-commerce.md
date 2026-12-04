@@ -61,6 +61,16 @@ Audyt kosztuje 3 000 zł netto. Kwota jest stała i ustalana z góry na rozmowie
 
 Koszt audytu jest odliczany w pierwszym miesiącu stałej współpracy. Jeśli klient wdraża rekomendacje samodzielnie, roadmapa zostaje u niego i nie ma dalszych zobowiązań.
 
+## Jak wygląda audyt sklepu internetowego krok po kroku
+
+Pięć kroków od pierwszej rozmowy do przekazania roadmapy. Każdy kończy się ustaleniem, które można sprawdzić, a nie ogólnym wnioskiem.
+
+1. **Dostępy i dane.** Read-only do Google Analytics 4, Search Console, panelu sklepu i panelu reklam na 3 dni. Bez danych audyt byłby opinią, a nie analizą.
+2. **Punkt startowy.** Mierzymy stan wyjściowy: sprzedaż, marżę, konwersję i czas obsługi zamówień. Ta liczba jest odniesieniem dla każdej późniejszej naprawy.
+3. **Analiza czterech obszarów.** Sprzedaż i oferta, marża, technologia i dane, operacje. SEO i UX wchodzą do środka tam, gdzie blokują wynik.
+4. **Lista poprawek z priorytetem.** Każdy wniosek dostaje priorytet P1, P2 albo P3, szacowany wpływ na przychód lub czas zespołu i szacunek pracochłonności.
+5. **Przekazanie i omówienie.** Raport i roadmapę przechodzimy na spotkaniu z zespołem. Pytania po oddaniu dokumentów są częścią audytu, nie osobną usługą.
+
 ## Kiedy warto zamówić audyt e-commerce
 
 - sprzedaż rośnie, a marża stoi w miejscu albo spada,
@@ -77,6 +87,13 @@ Koszt audytu jest odliczany w pierwszym miesiącu stałej współpracy. Jeśli k
 3. **Roadmapa naprawcza.** Dokument na 2-3 strony z obszarami krytycznymi w kolejności wpływu na zysk i czas zespołu oraz wyceną ich naprawy w stałej współpracy.
 
 Wszystkie trzy dokumenty są pisane tak, żeby dało się z nimi pracować bez nas. To świadoma decyzja: audyt ma zostawić plan, nie uzależnienie. Wdrożenia z roadmapy, w tym migracje i rozwój sklepu, prowadzimy w ramach [e-commerce](https://www.creativetrust.pl/uslugi/e-commerce.md).
+
+## Czego audyt nie zrobi
+
+- Nie wdroży poprawek. Audyt zostawia plan i priorytety; wdrożenia prowadzimy osobno, jeśli zdecydujecie się nam je powierzyć.
+- Nie gwarantuje pozycji w Google ani wzrostu sprzedaży o konkretny procent. Kto to obiecuje, ten nie ma na to dowodu.
+- Nie zastąpi decyzji o asortymencie, cenie i marży. Te zostają po stronie właściciela sklepu.
+- Bez dostępu do GA4 i Search Console wnioski będą niepełne. Audyt na wyczucie to nie audyt.
 
 ## Jak się przygotować do audytu
 
@@ -128,6 +145,14 @@ Read-only do analityki, zaplecza sklepu, panelu reklam i Google Search Console, 
 ### Czy audyt e-commerce jest możliwy dla sklepu na platformie SaaS?
 
 Tak. Większość sklepów działa na platformie SaaS i właśnie tam najczęściej widać dług technologiczny. Pracujemy na dostępach read-only, bez ingerencji w kod i bez zmian w sklepie w trakcie audytu.
+
+### Czy cena audytu jest stała?
+
+Tak. 3 000 zł netto to kwota znana przed startem prac, ustalana na rozmowie wstępnej po określeniu zakresu, i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.
+
+### Co dostaję po audycie?
+
+Trzy dokumenty: mapę uciekającego czasu, audyt długu technologicznego i roadmapę z priorytetami P1-P3, szacowanym wpływem na wynik i pracochłonnością. Do tego spotkanie, na którym przechodzimy je z zespołem.
 
 ### Co się stanie, jeśli nie wdrożymy rekomendacji od razu?
 

@@ -121,6 +121,38 @@ const steps = [
     },
 ];
 
+/** The five steps between the first call and the handover, in the order they happen. */
+const processSteps = [
+    {
+        title: 'Dostępy i dane',
+        text: 'Read-only do Google Analytics 4, Search Console, panelu sklepu i panelu reklam na 3 dni. Bez danych audyt byłby opinią, a nie analizą.',
+    },
+    {
+        title: 'Punkt startowy',
+        text: 'Mierzymy stan wyjściowy: sprzedaż, marżę, konwersję i czas obsługi zamówień. Ta liczba jest odniesieniem dla każdej późniejszej naprawy.',
+    },
+    {
+        title: 'Analiza czterech obszarów',
+        text: 'Sprzedaż i oferta, marża, technologia i dane, operacje. SEO i UX wchodzą do środka tam, gdzie blokują wynik.',
+    },
+    {
+        title: 'Lista poprawek z priorytetem',
+        text: 'Każdy wniosek dostaje priorytet P1, P2 albo P3, szacowany wpływ na przychód lub czas zespołu i szacunek pracochłonności.',
+    },
+    {
+        title: 'Przekazanie i omówienie',
+        text: 'Raport i roadmapę przechodzimy na spotkaniu z zespołem. Pytania po oddaniu dokumentów są częścią audytu, nie osobną usługą.',
+    },
+];
+
+/** What the audit does not do: written down, because an audit that promises everything is worth nothing. */
+const limits = [
+    'Nie wdroży poprawek. Audyt zostawia plan i priorytety; wdrożenia prowadzimy osobno, jeśli zdecydujecie się nam je powierzyć.',
+    'Nie gwarantuje pozycji w Google ani wzrostu sprzedaży o konkretny procent. Kto to obiecuje, ten nie ma na to dowodu.',
+    'Nie zastąpi decyzji o asortymencie, cenie i marży. Te zostają po stronie właściciela sklepu.',
+    'Bez dostępu do GA4 i Search Console wnioski będą niepełne. Audyt na wyczucie to nie audyt.',
+];
+
 /** The checklists published 17-18.11.2026: same four areas the audit covers, so the service page and the articles link to each other. */
 const checklists = [
     {
@@ -189,6 +221,16 @@ const faqs = [    {
         question: 'Czy audyt e-commerce jest możliwy dla sklepu na platformie SaaS?',
         answer:
             'Tak. Większość sklepów działa na platformie SaaS i właśnie tam najczęściej widać dług technologiczny. Pracujemy na dostępach read-only, bez ingerencji w kod i bez zmian w sklepie w trakcie audytu.',
+    },
+    {
+        question: 'Czy cena audytu jest stała?',
+        answer:
+            'Tak. 3 000 zł netto to kwota znana przed startem prac, ustalana na rozmowie wstępnej po określeniu zakresu, i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.',
+    },
+    {
+        question: 'Co dostaję po audycie?',
+        answer:
+            'Trzy dokumenty: mapę uciekającego czasu, audyt długu technologicznego i roadmapę z priorytetami P1-P3, szacowanym wpływem na wynik i pracochłonnością. Do tego spotkanie, na którym przechodzimy je z zespołem.',
     },
     {
         question: 'Co się stanie, jeśli nie wdrożymy rekomendacji od razu?',
@@ -313,6 +355,15 @@ export default function EcommerceAuditPage() {
                 </div>
             </Section>
 
+            <Section eyebrow="Krok po kroku" title="Jak wygląda audyt sklepu internetowego krok po kroku">
+                <p className="ct-body" style={{ maxWidth: 860 }}>
+                    Pięć kroków od pierwszej rozmowy do przekazania roadmapy. Każdy kończy się ustaleniem, które można sprawdzić, a nie ogólnym wnioskiem.
+                </p>
+                <div className="mt-8">
+                    <NumberedGrid cols={5} items={processSteps} />
+                </div>
+            </Section>
+
             <Section>
                 <SplitLayout eyebrow="Kiedy warto zamówić audyt" title="Sklep rośnie, a zespół coraz więcej czasu spędza na gaszeniu pożarów">
                     <BulletColumns items={symptoms} />
@@ -333,6 +384,10 @@ export default function EcommerceAuditPage() {
                         <Link href="/uslugi/e-commerce" style={linkStyle}>e-commerce</Link>.
                     </p>
                 </div>
+            </Section>
+
+            <Section title="Czego audyt nie zrobi">
+                <BulletColumns items={limits} />
             </Section>
 
             <Section title="Jak się przygotować do audytu">
