@@ -65,8 +65,8 @@ Wzmocnić istniejące aktywa pod frazy „audyt e-commerce" i „audyt sklepu in
 
 ### Phase 1: Dostęp botów AI
 
-- [ ] 1.1 `public/robots.txt` — jawna lista botów AI z `Allow: /`.
-- [ ] 1.2 Test w `scripts/llm-visibility.test.mjs`.
+- [x] 1.1 `public/robots.txt` — jawna lista botów AI z `Allow: /`.
+- [x] 1.2 Test w `scripts/llm-visibility.test.mjs`.
 
 ### Phase 2: Strona usługowa
 
