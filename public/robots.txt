@@ -5,6 +5,25 @@ Allow: /
 # Cloudflare injects /cdn-cgi/ links (email protection) into the HTML; they 404.
 Disallow: /cdn-cgi/
 
+# AI answer engines and crawlers: each gets its own group with full access. A
+# named group replaces `*` for that agent, so the allow has to sit inside it;
+# listing them keeps a future `*` rule from shutting them out by accident.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Gemini and AI Overviews: the crawler part is Googlebot, this governs the AI use.
+User-agent: Google-Extended
+Allow: /
+
 # AI access policy
 Content-Signal: search=yes,ai-input=yes,ai-train=no
 

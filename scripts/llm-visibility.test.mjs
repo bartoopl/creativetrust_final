@@ -209,6 +209,21 @@ test('robots.txt has no Host line, keeps Content-Signal and points to the sitema
     assert.match(robots, /Sitemap: https:\/\/www\.creativetrust\.pl\/sitemap\.xml/);
 });
 
+test('robots.txt allows every AI answer engine with its own group', async () => {
+    const { readFileSync } = await import('node:fs');
+    const robots = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
+
+    // A named group replaces `*` for that agent, so the allow has to sit inside
+    // the group itself. The list is the AI clients the site wants to be quoted by.
+    for (const agent of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']) {
+        const start = robots.indexOf(`User-agent: ${agent}\n`);
+        assert.ok(start >= 0, `${agent}: missing its own group`);
+        const block = robots.slice(start, robots.indexOf('\n\n', start));
+        assert.match(block, /^Allow: \/$/m, `${agent}: not allowed`);
+        assert.doesNotMatch(block, /^Disallow: \/$/m, `${agent}: blocked from the whole site`);
+    }
+});
+
 test('portfolio index and author Markdown twins', async () => {
     const { portfolioIndexMarkdown, authorMarkdown } = await import('../src/lib/markdown/collections.ts');
     const index = portfolioIndexMarkdown({
