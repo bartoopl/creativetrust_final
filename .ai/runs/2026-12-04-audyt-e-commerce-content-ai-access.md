@@ -33,6 +33,7 @@ Wzmocnić istniejące aktywa pod frazy „audyt e-commerce" i „audyt sklepu in
 
 - Overlay sekcji artykułu dopasowuje się po tekście nagłówka z CMS; zmiana nagłówka przez redaktora wyłącza wstawkę (mechanizm istnieje, test pokrywa).
 - `dateModified` artykułu nie zmieni się od samego merge — potrzebny zapis w CMS; zgłoszone w PR.
+- `npm run lint` na `main` ma 4 błędy `react-hooks` w `ConsentManager`, `ContactForm`, `CookieConsent`, `LandingLeadForm` (pliki spoza tej zmiany); lint plików z diffu jest czysty, a CI (`.github/workflows/deploy.yml`) uruchamia `typecheck` i `test`.
 
 ## Plan
 
@@ -70,18 +71,18 @@ Wzmocnić istniejące aktywa pod frazy „audyt e-commerce" i „audyt sklepu in
 
 ### Phase 2: Strona usługowa
 
-- [ ] 2.1 Sekcja „Jak wygląda audyt sklepu internetowego krok po kroku" (5 kroków).
-- [ ] 2.2 Sekcja „Czego audyt nie zrobi".
-- [ ] 2.3 Trzy pytania PAA w FAQ (czas, koszt, co dostaję).
-- [ ] 2.4 Bliźniak `content/ai/uslugi/audyt-e-commerce.md`.
+- [x] 2.1 Sekcja „Jak wygląda audyt sklepu internetowego krok po kroku" (5 kroków).
+- [x] 2.2 Sekcja „Czego audyt nie zrobi".
+- [x] 2.3 Trzy pytania PAA w FAQ (czas, koszt, co dostaję).
+- [x] 2.4 Bliźniak `content/ai/uslugi/audyt-e-commerce.md`.
 
 ### Phase 3: Artykuł blogowy
 
-- [ ] 3.1 Title i description z frazą „audyt sklepu internetowego".
-- [ ] 3.2 Zdanie definiujące + H2 „Audyt sklepu internetowego krok po kroku" z 5 krokami.
-- [ ] 3.3 Dwa linki wewnętrzne z anchorem „audyt sklepu internetowego".
-- [ ] 3.4 Testy `scripts/blog-seo.test.mjs`.
+- [x] 3.1 Title i description z frazą „audyt sklepu internetowego".
+- [x] 3.2 Zdanie definiujące + H2 „Audyt sklepu internetowego krok po kroku" z 5 krokami.
+- [x] 3.3 Dwa linki wewnętrzne z anchorem „audyt sklepu internetowego".
+- [x] 3.4 Testy `scripts/blog-seo.test.mjs`.
 
 ### Phase 4: Bramka
 
-- [ ] 4.1 `npm test`, `npm run lint`, `npm run typecheck`, `npm run check:redirects`.
+- [x] 4.1 `npm test`, `npm run lint`, `npm run typecheck`, `npm run check:redirects`.
