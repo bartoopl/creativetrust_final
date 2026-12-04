@@ -762,9 +762,9 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
         // title leads with the exact phrase but keeps the checklist angle — the service page
         // owns the buying intent. The body already links to the service inline; the overlay
         // only defines the phrase in the intro and adds the five steps.
-        title: 'Checklista audytu sklepu internetowego: co sprawdzić | CreativeTrust',
+        title: 'Audyt sklepu internetowego: checklista | CreativeTrust',
         description:
-            'Checklista audytu sklepu internetowego: co sprawdzić w ofercie, marży, technologii i pracy zespołu, żeby zobaczyć, gdzie sklep traci sprzedaż.',
+            'Sprawdź ofertę, marżę, technologię i pracę zespołu. Stała cena 3 000 zł netto, raport z roadmapą w 5–7 dni roboczych, bez zmian w sklepie w trakcie audytu.',
         links: [
             {
                 href: '/uslugi/audyt-e-commerce',

@@ -328,8 +328,9 @@ test('the e-commerce audit article leads with the checklist for „audyt sklepu 
     const post = applyBlogPostFixes(AUDIT, sanityAudit());
     // The service page owns the buying intent for „audyt e-commerce"; the article keeps the
     // informational/checklist angle and takes the exact query it already ranks 14th for.
-    assert.match(post.seoTitle, /^Checklista audytu sklepu internetowego: co sprawdzić \| CreativeTrust$/);
+    assert.match(post.seoTitle, /^Audyt sklepu internetowego: checklista \| CreativeTrust$/);
     assert.doesNotMatch(post.seoTitle, /^Audyt e-commerce/, 'must not open with the service page head term');
+    assert.ok([...post.seoTitle].length <= 60, `${post.seoTitle.length} chars`);
     assert.ok([...post.seoDescription].length <= 160, `${post.seoDescription.length} chars`);
     assert.equal(post.title, 'Audyt e-commerce: checklista — co obejmuje i ile kosztuje', 'H1 stays as in Payload');
 });

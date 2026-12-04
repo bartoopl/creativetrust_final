@@ -223,14 +223,14 @@ const faqs = [    {
             'Tak. Większość sklepów działa na platformie SaaS i właśnie tam najczęściej widać dług technologiczny. Pracujemy na dostępach read-only, bez ingerencji w kod i bez zmian w sklepie w trakcie audytu.',
     },
     {
-        question: 'Ile trwa audyt sklepu internetowego?',
+        question: 'Od czego liczy się termin audytu?',
         answer:
-            'Od 5 do 7 dni roboczych od momentu, w którym dostajemy dostępy. Termin liczymy od dostępu, nie od podpisania umowy; po stronie klienta to dwie godziny wywiadu i nadanie dostępu read-only na 3 dni.',
+            'Od momentu, w którym dostajemy dostępy read-only, a nie od podpisania umowy. Po stronie klienta zostają dwie godziny wywiadu i nadanie dostępów na 3 dni; potem mija 5 do 7 dni roboczych do przekazania raportu.',
     },
     {
-        question: 'Ile kosztuje audyt e-commerce?',
+        question: 'Czy cena audytu jest stała?',
         answer:
-            '3 000 zł netto. Kwota jest stała, ustalana z góry na rozmowie wstępnej, i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.',
+            'Tak. 3 000 zł netto to kwota znana przed startem prac, ustalana na rozmowie wstępnej po określeniu zakresu, i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.',
     },
     {
         question: 'Co dostaję po audycie?',
