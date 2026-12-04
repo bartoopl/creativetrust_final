@@ -360,7 +360,7 @@ export default function EcommerceAuditPage() {
                 </div>
             </Section>
 
-            <Section tint eyebrow="Krok po kroku" title="Jak wygląda audyt sklepu internetowego krok po kroku">
+            <Section eyebrow="Krok po kroku" title="Jak wygląda audyt sklepu internetowego krok po kroku">
                 <p className="ct-body" style={{ maxWidth: 860 }}>
                     Pięć kroków od pierwszej rozmowy do przekazania roadmapy. Każdy kończy się ustaleniem, które można sprawdzić, a nie ogólnym wnioskiem.
                 </p>
