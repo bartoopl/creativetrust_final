@@ -758,16 +758,17 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
     // no clicks. The links render server-side in the "Powiązane usługi" box above the
     // author; the anchor is the link title.
     'audyt-e-commerce-checklista': {
-        // GSC 4.12.2026: the post holds position 14 for „audyt sklepu internetowego"
-        // while the query sits in its title only in a different form. The overlay adds
-        // the phrase to the title, defines it in the intro and links to the service page.
-        title: 'Audyt e-commerce: checklista audytu sklepu internetowego',
+        // GSC 4.12.2026: the post holds position 14 for „audyt sklepu internetowego", so the
+        // title leads with the exact phrase but keeps the checklist angle — the service page
+        // owns the buying intent. The body already links to the service inline; the overlay
+        // only defines the phrase in the intro and adds the five steps.
+        title: 'Checklista audytu sklepu internetowego: co sprawdzić | CreativeTrust',
         description:
-            'Checklista audytu e-commerce: 15 punktów w czterech obszarach — oferta, marża, technologia i zespół. Zobacz, co obejmuje audyt sklepu internetowego.',
+            'Checklista audytu sklepu internetowego: co sprawdzić w ofercie, marży, technologii i pracy zespołu, żeby zobaczyć, gdzie sklep traci sprzedaż.',
         links: [
             {
                 href: '/uslugi/audyt-e-commerce',
-                title: 'Audyt e-commerce',
+                title: 'Audyt sklepu internetowego',
                 description: 'Sprawdzamy ofertę, marżę, technologię i zespół. Stała cena 3 000 zł netto, raport z priorytetami w 5-7 dni.',
             },
             {
@@ -797,18 +798,6 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                     { number: 'Analiza czterech obszarów: oferta i sprzedaż, marża, technologia i dane, operacje.' },
                     { number: 'Priorytety P1-P3: każdy wniosek z szacowanym wpływem na wynik i pracochłonnością.' },
                     { number: 'Przekazanie roadmapy: raport omawiamy na spotkaniu z zespołem.' },
-                    {
-                        p: ['Zakres, cenę i terminy znajdziesz na stronie ', { text: 'audyt sklepu internetowego', href: '/uslugi/audyt-e-commerce' }, '.'],
-                    },
-                ],
-            },
-            {
-                // The last section before the FAQ: the second contextual link to the service.
-                beforeHeading: 'Audyt e-commerce a audyt SEO i audyt UX',
-                blocks: [
-                    {
-                        p: ['Jeśli po checkliście wiadomo, że problemów jest więcej niż czasu, następnym krokiem jest ', { text: 'audyt sklepu internetowego', href: '/uslugi/audyt-e-commerce' }, ' z roadmapą i priorytetami.'],
-                    },
                 ],
             },
         ],
@@ -945,7 +934,12 @@ function toPortableText(blocks: AuthoredBlock[], keyPrefix: string): PortableBlo
     });
 }
 
-const linkedHrefs = (blocks: PortableBlock[]) => new Set(blocks.flatMap((block) => block.markDefs?.map(({ href }) => href) ?? []));
+const linkedHrefs = (blocks: PortableBlock[]) =>
+    new Set(
+        blocks
+            .flatMap((block) => block.markDefs?.map(({ href }) => href) ?? [])
+            .filter((href): href is string => typeof href === 'string'),
+    );
 
 function applySection(
     content: PortableBlock[],

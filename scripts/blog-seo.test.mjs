@@ -324,9 +324,12 @@ const sanityAudit = () => ({
     content: AUDIT_H2.flatMap((heading) => [block('h2', heading), block('normal', `Treść: ${heading}`)]),
 });
 
-test('the e-commerce audit article carries „audyt sklepu internetowego" in the title', () => {
+test('the e-commerce audit article leads with the checklist for „audyt sklepu internetowego"', () => {
     const post = applyBlogPostFixes(AUDIT, sanityAudit());
-    assert.match(post.seoTitle, /^Audyt e-commerce: checklista audytu sklepu internetowego$/);
+    // The service page owns the buying intent for „audyt e-commerce"; the article keeps the
+    // informational/checklist angle and takes the exact query it already ranks 14th for.
+    assert.match(post.seoTitle, /^Checklista audytu sklepu internetowego: co sprawdzić \| CreativeTrust$/);
+    assert.doesNotMatch(post.seoTitle, /^Audyt e-commerce/, 'must not open with the service page head term');
     assert.ok([...post.seoDescription].length <= 160, `${post.seoDescription.length} chars`);
     assert.equal(post.title, 'Audyt e-commerce: checklista — co obejmuje i ile kosztuje', 'H1 stays as in Payload');
 });
@@ -342,12 +345,14 @@ test('the e-commerce audit article defines the query and walks the five steps', 
     assert.equal(steps.length, 5);
 });
 
-test('both contextual links use the „audyt sklepu internetowego" anchor', () => {
-    const { content } = applyBlogPostFixes(AUDIT, sanityAudit());
-    assert.deepEqual(linksTo(content, '/uslugi/audyt-e-commerce'), ['audyt sklepu internetowego', 'audyt sklepu internetowego']);
-    const anchors = AUDIT_H2.map((heading) => content.findIndex((b) => b.style === 'h2' && text(b) === heading));
-    const [firstLink, lastLink] = content.map((b, i) => (b.markDefs?.some((m) => m.href === '/uslugi/audyt-e-commerce') ? i : -1)).filter((i) => i >= 0);
-    assert.ok(firstLink < anchors[4] && lastLink > anchors[5], 'one link before the cost section, one after the mistakes section');
+test('the overlay adds no links: the article body already links to the service inline', () => {
+    // SEO 4.12.2026: the Payload body carries an inline link to /uslugi/audyt-e-commerce with
+    // the exact anchor, so inserting more is duplication. The related-services box anchor is
+    // the one the overlay controls, and it must read like the query.
+    const post = applyBlogPostFixes(AUDIT, sanityAudit());
+    assert.deepEqual(linksTo(post.content, '/uslugi/audyt-e-commerce'), []);
+    const box = getBlogSeoConfig(AUDIT).links.find((link) => link.href === '/uslugi/audyt-e-commerce');
+    assert.equal(box.title, 'Audyt sklepu internetowego');
 });
 
 test('the audit overlay yields to a renamed heading', () => {
