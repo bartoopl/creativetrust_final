@@ -44,8 +44,7 @@ const pages = [
         title: 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust',
         // One constant used by metadata, OpenGraph and Twitter (see the page source).
         titleVar: 'PAGE_TITLE',
-        description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
-        descMax: 180,
+        description: 'Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż.',
     },
     {
         route: '/uslugi/zarzadzanie-e-commerce',
@@ -137,6 +136,14 @@ test('the content/ai twins carry the same title and description', () => {
         assert.ok(source.includes(`title: "${page.title}"`), `${page.route} md title`);
         assert.ok(source.includes(`description: "${page.description}"`), `${page.route} md description`);
     }
+});
+
+test('the audit service page description keeps the price and the delivery time', () => {
+    const page = pages.find(({ route }) => route === '/uslugi/audyt-e-commerce');
+    assert.ok(page, 'audit page is covered by the SERP limits');
+    assert.ok(page.description.includes('3 000 zł netto'), 'publishes the price up front');
+    assert.ok(page.description.includes('5–7 dni'), 'publishes the delivery time');
+    assert.ok(page.description.length <= 155, `description is ${page.description.length} chars`);
 });
 
 test('the audit service page title leads with "audyt e-commerce" and keeps the brand', () => {

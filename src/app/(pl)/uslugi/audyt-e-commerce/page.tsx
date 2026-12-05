@@ -22,6 +22,13 @@ const canonicalUrl = `${SITE_URL}/uslugi/audyt-e-commerce`;
 const PAGE_TITLE = 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust';
 
 /** Published audit fee, kept in `publishedPrices` too (see site-services.ts and webmcp.test.mjs). */
+/**
+ * SERP description, single source of truth for metadata/OpenGraph/Twitter: 154 chars,
+ * price and delivery time up front (competitors hide the price behind a form), the
+ * benefit framed in the closing sentence.
+ */
+const PAGE_DESCRIPTION = 'Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż.';
+
 const AUDIT_NAME = 'Audyt e-commerce';
 const AUDIT_PRICE = '3 000 zł netto';
 
@@ -29,11 +36,11 @@ export const metadata: Metadata = {
     title: { absolute: PAGE_TITLE },
     // Price and the delivery time up front: at position 10-20 the description decides the click,
     // and competitors keep their price behind a form.
-    description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
+    description: PAGE_DESCRIPTION,
     alternates: pageAlternates('/uslugi/audyt-e-commerce', 'pl', SITE_URL),
     openGraph: {
         title: PAGE_TITLE,
-        description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
+        description: PAGE_DESCRIPTION,
         url: canonicalUrl,
         siteName: 'CreativeTrust',
         locale: 'pl_PL',
@@ -42,7 +49,7 @@ export const metadata: Metadata = {
     twitter: {
         card: 'summary_large_image',
         title: PAGE_TITLE,
-        description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
+        description: PAGE_DESCRIPTION,
     },
 };
 
@@ -232,7 +239,7 @@ const faqs = [    {
     {
         question: 'Czy cena audytu jest stała?',
         answer:
-            'Tak. 3 000 zł netto to kwota znana przed startem prac, ustalana na rozmowie wstępnej po określeniu zakresu, i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.',
+            'Tak. Audyt kosztuje 3 000 zł netto — cena jest stała, podana z góry i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.',
     },
     {
         question: 'Co dostaję po audycie?',
@@ -288,7 +295,7 @@ export default function EcommerceAuditPage() {
             <Section border={false}>
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">
-                        Koszt audytu to stała kwota ustalana z góry na rozmowie wstępnej, odliczana w pierwszym miesiącu stałej współpracy. Klient nie musi zmieniać platformy ani wchodzić w abonament, żeby dostać plan.
+                        Audyt kosztuje {AUDIT_PRICE}. To stała cena podana z góry, odliczana w pierwszym miesiącu stałej współpracy. Klient nie musi zmieniać platformy ani wchodzić w abonament, żeby dostać plan.
                     </p>
                 </div>
             </Section>
@@ -345,7 +352,7 @@ export default function EcommerceAuditPage() {
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-col gap-5" style={proseStyle}>
                         <p className="ct-body">
-                            Audyt kosztuje {AUDIT_PRICE}. Kwota jest stała i ustalana z góry na rozmowie wstępnej, po ustaleniu zakresu. Klient zna ją przed startem prac i nie ma rozliczania godzin ani dopłat za dodatkowe ustalenia.
+                            Audyt kosztuje {AUDIT_PRICE}. Cena jest stała i znana z góry, niezależnie od zakresu prac. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.
                         </p>
                         <p className="ct-body">
                             Koszt audytu jest odliczany w pierwszym miesiącu stałej współpracy. Jeśli klient wdraża rekomendacje samodzielnie, roadmapa zostaje u niego i nie ma dalszych zobowiązań.
