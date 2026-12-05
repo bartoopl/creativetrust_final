@@ -41,9 +41,10 @@ const pages = [
         route: '/uslugi/audyt-e-commerce',
         file: 'src/app/(pl)/uslugi/audyt-e-commerce/page.tsx',
         md: 'content/ai/uslugi/audyt-e-commerce.md',
-        title: 'Audyt sklepu internetowego (e-commerce) – raport w 5–7 dni | CreativeTrust',
+        title: 'Audyt e-commerce sklepu: raport w 5–7 dni | CreativeTrust',
+        // One constant used by metadata, OpenGraph and Twitter (see the page source).
+        titleVar: 'PAGE_TITLE',
         description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
-        titleMax: 80,
         descMax: 180,
     },
     {
@@ -110,7 +111,22 @@ test('SERP limits: title <= 60 and description <= 155 on the twelve service page
 test('every page source uses the approved title and description verbatim', () => {
     for (const page of pages) {
         const source = read(page.file);
-        assert.ok(source.includes(`title: { absolute: '${page.title}' }`), `${page.route} title`);
+        if (page.titleVar) {
+            assert.ok(
+                source.includes(`const ${page.titleVar} = '${page.title}'`),
+                `${page.route} declares ${page.titleVar} with the approved title`
+            );
+            assert.ok(
+                source.includes(`title: { absolute: ${page.titleVar} }`),
+                `${page.route} metadata uses ${page.titleVar}`
+            );
+            assert.ok(
+                source.includes(`title: ${page.titleVar}`),
+                `${page.route} OpenGraph/Twitter use ${page.titleVar}`
+            );
+        } else {
+            assert.ok(source.includes(`title: { absolute: '${page.title}' }`), `${page.route} title`);
+        }
         assert.ok(source.includes(page.description), `${page.route} description`);
     }
 });
@@ -121,4 +137,12 @@ test('the content/ai twins carry the same title and description', () => {
         assert.ok(source.includes(`title: "${page.title}"`), `${page.route} md title`);
         assert.ok(source.includes(`description: "${page.description}"`), `${page.route} md description`);
     }
+});
+
+test('the audit service page title leads with "audyt e-commerce" and keeps the brand', () => {
+    const page = pages.find(({ route }) => route === '/uslugi/audyt-e-commerce');
+    assert.ok(page, 'audit page is covered by the SERP limits');
+    assert.ok(page.title.toLowerCase().includes('audyt e-commerce'), 'leads with the target phrase');
+    assert.ok(page.title.endsWith('| CreativeTrust'), 'keeps the brand suffix');
+    assert.ok(page.title.length <= 60, `title is ${page.title.length} chars`);
 });
