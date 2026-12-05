@@ -27,6 +27,6 @@ Brief: ticket SEO #2 (2026-12-05), decyzje użytkownika z 2026-12-05.
 ## Progress
 
 - [x] plan
-- [ ] kod + testy
-- [ ] walidacja (npm test, typecheck, check:redirects, check:design, eslint)
+- [x] kod + testy — c3f0637
+- [x] walidacja (npm test 303/303, typecheck, check:redirects 120/120, check:design, eslint)
 - [ ] review / merge (użytkownik)
