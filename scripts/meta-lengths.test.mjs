@@ -41,7 +41,7 @@ const pages = [
         route: '/uslugi/audyt-e-commerce',
         file: 'src/app/(pl)/uslugi/audyt-e-commerce/page.tsx',
         md: 'content/ai/uslugi/audyt-e-commerce.md',
-        title: 'Audyt e-commerce sklepu: raport w 5–7 dni | CreativeTrust',
+        title: 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust',
         // One constant used by metadata, OpenGraph and Twitter (see the page source).
         titleVar: 'PAGE_TITLE',
         description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
@@ -142,7 +142,7 @@ test('the content/ai twins carry the same title and description', () => {
 test('the audit service page title leads with "audyt e-commerce" and keeps the brand', () => {
     const page = pages.find(({ route }) => route === '/uslugi/audyt-e-commerce');
     assert.ok(page, 'audit page is covered by the SERP limits');
-    assert.ok(page.title.toLowerCase().includes('audyt e-commerce'), 'leads with the target phrase');
+    assert.ok(page.title.toLowerCase().includes('audyt sklepu e-commerce'), 'leads with the service phrase');
     assert.ok(page.title.endsWith('| CreativeTrust'), 'keeps the brand suffix');
     assert.ok(page.title.length <= 60, `title is ${page.title.length} chars`);
 });
