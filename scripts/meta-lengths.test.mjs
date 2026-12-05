@@ -158,6 +158,10 @@ test('the AI automation page description leads with the process, keeps the diagn
     const price = source.match(/const DIAGNOSIS_PRICE = '([^']+)'/)?.[1] ?? '';
     assert.ok(price.length > 0, 'the page declares a single diagnosis price constant');
     assert.ok(page.description.includes(price), 'the description quotes the same price string as DIAGNOSIS_PRICE');
+    for (const rel of [page.file, page.md]) {
+        // The diagnosis fee is not deducted from the rollout: the user decided so on 2026-12-05.
+        assert.doesNotMatch(read(rel), /odliczan/i, `${rel} must not promise the diagnosis fee back`);
+    }
 });
 
 test('the AI automation twin mirrors every section heading of the page', () => {
