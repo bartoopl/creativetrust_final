@@ -42,9 +42,15 @@ katalogiem z `servicesFor(locale)` i ogniwem „Wszystkie usługi” na końcu.
 
 ## Progress
 
-- [ ] plan + draft PR
-- [ ] kod
-- [ ] test
-- [ ] walidacja (npm test, typecheck, check:redirects, check:design, eslint)
-- [ ] weryfikacja na szerokości telefonu (390 px)
+- [x] plan + draft PR — 85b3b0d
+- [x] kod (Header.tsx: rozwijana sekcja „Usługi”, katalog z `servicesFor`, landings z `landingsFor`)
+- [x] test — `scripts/mobile-menu.test.mjs` (5 asercji)
+- [x] walidacja (npm test 311/311, typecheck, check:redirects 120/120, check:design, eslint czysto)
+- [x] weryfikacja na 390 px przez CDP: arkusz otwarty, „Usługi” 57 px, panel rozwija 15 ogniw
+      (6 usług + 9 landings + „Wszystkie usługi”), wszystkie klikalne; zrzuty w komentarzu PR
 - [ ] review / merge (użytkownik)
+
+## Uwaga do review
+
+Panel rozwinięty ma ~893 px, więc arkusz trzeba przewinąć. Gdyby to było za długo,
+wystarczy odfiltrować `landingsFor(locale)` — sekcja usług zostaje bez zmian.

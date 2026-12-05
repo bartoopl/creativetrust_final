@@ -7,6 +7,7 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import NotchedButton from './ui/NotchedButton';
 import MegaMenu from './MegaMenu';
+import { landingsFor, servicesFor } from '@/lib/site-services';
 import Wordmark from './ui/Wordmark';
 import { createHoverIntent, type HoverIntent } from '@/lib/hover-intent';
 import { alternatePathFor, type Locale } from '@/lib/i18n';
@@ -26,6 +27,7 @@ const copy = {
         ],
         services: { href: '/uslugi', label: 'Usługi' },
         allServices: { href: '/uslugi', label: 'Wszystkie usługi' },
+        landings: 'Konkretne potrzeby',
         contact: { href: '/kontakt', label: 'Kontakt' },
         home: '/',
         processHref: '/#proces',
@@ -52,6 +54,7 @@ const copy = {
         ],
         services: { href: '/en/services', label: 'Services' },
         allServices: { href: '/en/services', label: 'All services' },
+        landings: 'Landing pages',
         contact: { href: '/en/contact', label: 'Contact' },
         home: '/en',
         processHref: '/en#proces',
@@ -66,6 +69,9 @@ const copy = {
         closeMenu: 'Close menu',
     },
 };
+
+/** One row of the mobile sheet: a comfortable touch target with a hairline under it. */
+const mobileRow: React.CSSProperties = { fontSize: 18, fontWeight: 500, color: 'var(--text)', padding: '16px 0', borderBottom: '1px solid var(--line)', minHeight: 56 };
 
 const switchLabel = {
     pl: { code: 'EN', name: 'English', aria: 'Switch to English' },
@@ -98,6 +104,9 @@ export default function Header({ locale }: { locale: Locale }) {
     const t = copy[locale];
     const navItems = t.nav;
     const [mobileOpen, setMobileOpen] = useState(false);
+    // Second level of the mobile sheet: the service catalogue, collapsed by default.
+    const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+    const mobileServicesTriggerRef = useRef<HTMLButtonElement>(null);
     const [sheetTop, setSheetTop] = useState(0);
     const [scrolled, setScrolled] = useState(false);
     const stripRef = useRef<HTMLDivElement>(null);
@@ -178,7 +187,10 @@ export default function Header({ locale }: { locale: Locale }) {
 
     const toggleMobile = () => {
         // Pin the sheet to the header's live bottom edge (the announcement strip may still be on screen).
-        if (!mobileOpen) setSheetTop(headerRef.current?.getBoundingClientRect().bottom ?? 0);
+        if (!mobileOpen) {
+            setSheetTop(headerRef.current?.getBoundingClientRect().bottom ?? 0);
+            setMobileServicesOpen(false);
+        }
         setMobileOpen((v) => !v);
     };
 
@@ -321,13 +333,65 @@ export default function Header({ locale }: { locale: Locale }) {
                         style={{ position: 'fixed', top: sheetTop, bottom: 0, left: 0, right: 0, background: '#fff', zIndex: 130, padding: '8px var(--pad-x) 32px', overflowY: 'auto', overscrollBehavior: 'contain', borderTop: '1px solid var(--line)' }}
                         className="flex flex-col md:hidden"
                     >
-                        {[
-                            ...t.lead.map(({ href, long }) => ({ href, label: long })),
-                            t.allServices,
-                            ...navItems,
-                            t.contact,
-                        ].map((item) => (
-                            <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="flex items-center justify-between" style={{ fontSize: 18, fontWeight: 500, color: 'var(--text)', padding: '16px 0', borderBottom: '1px solid var(--line)' }}>
+                        {t.lead.map(({ href, long }) => (
+                            <Link key={href} href={href} onClick={() => setMobileOpen(false)} className="flex items-center justify-between" style={mobileRow}>
+                                {long}
+                                <span className="ct-mono" style={{ color: 'var(--muted-2)', fontSize: 13 }}>→</span>
+                            </Link>
+                        ))}
+
+                        {/* Second level: the same catalogue the desktop panel renders, from one source. */}
+                        <div style={{ borderBottom: '1px solid var(--line)' }}>
+                            <button
+                                ref={mobileServicesTriggerRef}
+                                type="button"
+                                aria-expanded={mobileServicesOpen}
+                                aria-controls="mobile-services"
+                                onClick={() => setMobileServicesOpen((open) => !open)}
+                                className="flex w-full items-center justify-between"
+                                style={{ ...mobileRow, background: 'transparent', border: 'none', borderBottom: '1px solid var(--line)', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', touchAction: 'manipulation' }}
+                            >
+                                {t.services.label}
+                                <ChevronDown size={16} aria-hidden="true" style={{ color: 'var(--muted-2)', transform: mobileServicesOpen ? 'rotate(180deg)' : 'none', transition: 'transform .15s ease' }} />
+                            </button>
+
+                            {mobileServicesOpen && (
+                                <div id="mobile-services" style={{ paddingBottom: 8 }}>
+                                    <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                                        {/* The two lead offers already sit above, so the catalogue skips them. */}
+                                        {servicesFor(locale)
+                                            .filter((service) => !t.lead.some(({ href }) => href === service.href))
+                                            .map((service) => (
+                                                <li key={service.href}>
+                                                    <Link href={service.href} onClick={() => setMobileOpen(false)} className="flex flex-col gap-1" style={{ padding: '10px 0', color: 'var(--text)' }}>
+                                                        <span className="ct-meta" style={{ color: 'var(--accent)' }}>{service.accent}</span>
+                                                        <span style={{ fontSize: 16, fontWeight: 500, lineHeight: 1.3 }}>{service.title}</span>
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                    </ul>
+
+                                    <p className="ct-eyebrow" style={{ margin: '8px 0 0', color: 'var(--muted)' }}>{t.landings}</p>
+                                    <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                                        {landingsFor(locale).map((landing) => (
+                                            <li key={landing.href}>
+                                                <Link href={landing.href} onClick={() => setMobileOpen(false)} style={{ display: 'block', padding: '8px 0', fontSize: 13.5, fontWeight: 500, color: 'var(--muted)' }}>
+                                                    {landing.title}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    <Link href={t.allServices.href} onClick={() => setMobileOpen(false)} className="flex items-center justify-between" style={{ borderTop: '1px solid var(--line)', marginTop: 6, padding: '14px 0 6px', fontSize: 15, fontWeight: 500, color: 'var(--accent)' }}>
+                                        {t.allServices.label}
+                                        <span className="ct-mono" style={{ fontSize: 13 }}>→</span>
+                                    </Link>
+                                </div>
+                            )}
+                        </div>
+
+                        {[...navItems, t.contact].map((item) => (
+                            <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="flex items-center justify-between" style={mobileRow}>
                                 {item.label}
                                 <span className="ct-mono" style={{ color: 'var(--muted-2)', fontSize: 13 }}>→</span>
                             </Link>
