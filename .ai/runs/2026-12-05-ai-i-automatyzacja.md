@@ -1,0 +1,47 @@
+# Nowa usługa: wdrożenie AI i automatyzacji w firmach (strona usługowa + bliźniak)
+
+Gałąź: `feat/usluga-ai-i-automatyzacja`
+Brief: `shared/seo/briefy/wdrozenie-ai-i-automatyzacji.md` (SEO, 2026-12-05).
+Decyzja użytkownika: cennik wariant B — cena diagnozy podana, wdrożenie wyceniane po diagnozie.
+
+## Cel
+
+Jedna strona usługowa `/uslugi/ai-i-automatyzacja` + bliźniak Markdown, z ceną diagnozy
+podaną wprost, schemą Service/FAQPage/BreadcrumbList i linkowaniem wewnętrznym w obie strony.
+Artykuły klastra (3 szt.) idą osobnym ticketem.
+
+## Zakres
+
+- `src/app/(pl)/uslugi/ai-i-automatyzacja/page.tsx`: `PAGE_TITLE` (53 zn.) i `PAGE_DESCRIPTION`
+  jako jedno źródło prawdy dla metadata / OpenGraph / Twitter; sekcje wg briefu §4:
+  pieniądze przed narzędziami, 5 kroków, przypadki użycia, „czego nie robimy",
+  bezpieczeństwo (RODO / AI Act / dane w UE / odpowiedzialność), cennik, FAQ, CTA.
+- `content/ai/uslugi/ai-i-automatyzacja.md`: bliźniak pod llms.txt i agentów (title/description
+  verbatim z page).
+- `src/lib/site-services.ts`: wpis w `services` (slug `ai-i-automatyzacja`, accent `Automatyzacja`).
+  Nie dodaję do `LEAD_SERVICE_SLUGS` ani `BUILD_SERVICE_SLUGS`.
+- `src/lib/markdown/pages.ts`: rejestracja route (bliźniak `.md` obsługiwany przez `/md/[...path]`).
+- `src/lib/sitemap.ts`: `STATIC_ROUTES` + `STATIC_LASTMOD` (nowa strona nie może wypaść z sitemapy).
+- Linkowanie: `/uslugi/marketing-automation`, `/uslugi/zarzadzanie-e-commerce`,
+  `/uslugi/audyt-e-commerce` → nowa strona, anchor „wdrożenie AI i automatyzacji";
+  ze strony nowej → 4 powiązane (marketing automation, audyt e-commerce, zarządzanie, baza wiedzy).
+- Testy: `meta-lengths` (title ≤60, desc ≤155, twin verbatim), `sitemap` (liczba tras usług),
+  `seo-internal-links` (fraza w title/H1 + 3 linki z anchorami).
+
+## Non-goals
+
+- Bez artykułów klastra, bez strony EN (nie ma `servicesEn` dla tej usługi), bez zmian w
+  `LEAD_SERVICE_SLUGS` / `BUILD_SERVICE_SLUGS`, bez `robots.txt`, bez merge'a.
+
+## Braki danych (nie zmyślam)
+
+- Czas trwania diagnozy i wdrożenia — brief go nie podaje, więc strona nie obiecuje terminów.
+- Liczby z realnych wdrożeń (oszczędność zł/mies. na proces) — brak, w kodzie komentarz TODO.
+- Kwota diagnozy 3 000 zł netto to propozycja SEO (spójna z `AUDIT_PRICE`), do potwierdzenia.
+
+## Progress
+
+- [x] plan
+- [ ] kod + testy
+- [ ] walidacja (npm test, typecheck, check:redirects, check:design)
+- [ ] review / merge (użytkownik)
