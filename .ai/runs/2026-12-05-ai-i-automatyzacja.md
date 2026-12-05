@@ -57,3 +57,12 @@ Artykuły klastra (3 szt.) idą osobnym ticketem.
 - Bliźniak: sekcja „Gdzie szukać dalej" + nowe nagłówki, test pilnuje, że każda sekcja strony
   ma odpowiednik `##` w bliźniaku.
 - Walidacja rundy 2: `npm test` 306/306, typecheck OK, check:redirects 120/120, check:design OK, eslint czysto.
+
+## Runda 3 — decyzja użytkownika o cenie (2026-12-05)
+
+- Kwota potwierdzona: diagnoza 3 000 zł netto. Zdanie o odliczaniu od wdrożenia usunięte
+  ze strony (FAQ, cennik ×2, hero-facts), z bliźniaka oraz z `ai_summary` — to była dopiska,
+  nie decyzja użytkownika.
+- `publishedPrices`: wpis `Diagnoza procesów AI` / 3 000 zł netto / `/uslugi/ai-i-automatyzacja`,
+  żeby WebMCP podawał cenę zamiast „quoted individually". Wdrożenie bez widełek.
+- Walidacja rundy 3: `npm test` 306/306, typecheck OK, check:redirects 120/120, check:design OK, eslint czysto.
