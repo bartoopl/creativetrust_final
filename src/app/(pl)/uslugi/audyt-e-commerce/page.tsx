@@ -14,18 +14,25 @@ import { pageAlternates } from '@/lib/i18n';
 
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-e-commerce`;
 
+/**
+ * SERP title, single source of truth for metadata/OpenGraph/Twitter: 57 chars,
+ * "audyt e-commerce" first (the phrase this page has to win), brand last so
+ * Google does not cut it off.
+ */
+const PAGE_TITLE = 'Audyt e-commerce sklepu: raport w 5–7 dni | CreativeTrust';
+
 /** Published audit fee, kept in `publishedPrices` too (see site-services.ts and webmcp.test.mjs). */
 const AUDIT_NAME = 'Audyt e-commerce';
 const AUDIT_PRICE = '3 000 zł netto';
 
 export const metadata: Metadata = {
-    title: { absolute: 'Audyt sklepu internetowego (e-commerce) – raport w 5–7 dni | CreativeTrust' },
+    title: { absolute: PAGE_TITLE },
     // Price and the delivery time up front: at position 10-20 the description decides the click,
     // and competitors keep their price behind a form.
     description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
     alternates: pageAlternates('/uslugi/audyt-e-commerce', 'pl', SITE_URL),
     openGraph: {
-        title: 'Audyt sklepu internetowego (e-commerce) – raport w 5–7 dni | CreativeTrust',
+        title: PAGE_TITLE,
         description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
         url: canonicalUrl,
         siteName: 'CreativeTrust',
@@ -34,7 +41,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Audyt sklepu internetowego (e-commerce) – raport w 5–7 dni | CreativeTrust',
+        title: PAGE_TITLE,
         description: 'Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż.',
     },
 };
