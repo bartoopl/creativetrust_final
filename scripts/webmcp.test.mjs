@@ -66,6 +66,12 @@ test('the e-commerce audit publishes its price, outsourced management stays quot
     const websiteAudit = parse(await tools().get_pricing.execute({ service: 'audyt-strony-internetowej' }));
     assert.deepEqual(websiteAudit.prices.map((p) => p.price), ['1 500 zł netto']);
 
+    const automation = parse(await tools().get_pricing.execute({ service: 'ai-i-automatyzacja' }));
+    assert.deepEqual(automation.prices.map((p) => p.name), ['Diagnoza procesów AI']);
+    assert.deepEqual(automation.prices.map((p) => p.price), ['3 000 zł netto']);
+    assert.equal(automation.currency, 'PLN');
+    assert.equal(automation.net, true);
+
     for (const rel of [
         '../src/app/(pl)/uslugi/zarzadzanie-e-commerce/page.tsx',
         '../content/ai/uslugi/zarzadzanie-e-commerce.md',

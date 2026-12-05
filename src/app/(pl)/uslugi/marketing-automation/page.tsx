@@ -198,6 +198,10 @@ export default function MarketingAutomationPage() {
                         </Link>
                         .
                     </p>
+                    <p className="ct-body">
+                        Automatyzacja wychodząca poza marketing — obieg dokumentów, obsługa zapytań, raportowanie — to osobna usługa:{' '}
+                        <Link href="/uslugi/ai-i-automatyzacja" style={linkStyle}>wdrożenie AI i automatyzacji</Link>.
+                    </p>
                 </div>
             </Section>
 

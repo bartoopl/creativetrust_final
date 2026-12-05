@@ -47,6 +47,15 @@ const pages = [
         description: 'Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż.',
     },
     {
+        route: '/uslugi/ai-i-automatyzacja',
+        file: 'src/app/(pl)/uslugi/ai-i-automatyzacja/page.tsx',
+        md: 'content/ai/uslugi/ai-i-automatyzacja.md',
+        title: 'Wdrożenie AI i automatyzacji w firmie | CreativeTrust',
+        // One constant used by metadata, OpenGraph and Twitter (see the page source).
+        titleVar: 'PAGE_TITLE',
+        description: 'Od procesu do wdrożenia. Diagnoza procesów za 3 000 zł netto, wdrożenie wyceniamy po diagnozie. Agenci AI, automatyzacje i integracje, efekt w złotówkach.',
+    },
+    {
         route: '/uslugi/zarzadzanie-e-commerce',
         file: 'src/app/(pl)/uslugi/zarzadzanie-e-commerce/page.tsx',
         md: 'content/ai/uslugi/zarzadzanie-e-commerce.md',
@@ -95,8 +104,8 @@ const pages = [
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replaceAll("\\'", "'");
 
-test('SERP limits: title <= 60 and description <= 155 on the twelve service pages', () => {
-    assert.equal(pages.length, 12);
+test('SERP limits: title <= 60 and description <= 155 on the thirteen service pages', () => {
+    assert.equal(pages.length, 13);
     for (const page of pages) {
         const titleMax = page.titleMax ?? 60;
         const descMax = page.descMax ?? 155;
@@ -135,6 +144,35 @@ test('the content/ai twins carry the same title and description', () => {
         const source = read(page.md);
         assert.ok(source.includes(`title: "${page.title}"`), `${page.route} md title`);
         assert.ok(source.includes(`description: "${page.description}"`), `${page.route} md description`);
+    }
+});
+
+test('the AI automation page description leads with the process, keeps the diagnosis price and quotes the constant', () => {
+    const page = pages.find(({ route }) => route === '/uslugi/ai-i-automatyzacja');
+    assert.ok(page, 'AI automation page is covered by the SERP limits');
+    assert.ok(page.description.startsWith('Od procesu do wdrożenia.'), 'opens with the process, not the service name');
+    assert.ok(page.description.includes('3 000 zł netto'), 'publishes the diagnosis price up front');
+    assert.ok(page.description.includes('wdrożenie wyceniamy po diagnozie'), 'states that the rollout is quoted after the diagnosis');
+    assert.ok(page.description.length <= 155, `description is ${page.description.length} chars`);
+    const source = read(page.file);
+    const price = source.match(/const DIAGNOSIS_PRICE = '([^']+)'/)?.[1] ?? '';
+    assert.ok(price.length > 0, 'the page declares a single diagnosis price constant');
+    assert.ok(page.description.includes(price), 'the description quotes the same price string as DIAGNOSIS_PRICE');
+    for (const rel of [page.file, page.md]) {
+        // The diagnosis fee is not deducted from the rollout: the user decided so on 2026-12-05.
+        assert.doesNotMatch(read(rel), /odliczan/i, `${rel} must not promise the diagnosis fee back`);
+    }
+});
+
+test('the AI automation twin mirrors every section heading of the page', () => {
+    const page = pages.find(({ route }) => route === '/uslugi/ai-i-automatyzacja');
+    assert.ok(page, 'AI automation page is covered by the SERP limits');
+    const source = read(page.file);
+    const headings = [...source.matchAll(/<Section[^>]*?title="([^"]+)"/g)].map((match) => match[1]);
+    assert.ok(headings.length >= 6, `expected at least six sections, found ${headings.length}`);
+    const twin = read(page.md);
+    for (const heading of headings) {
+        assert.ok(twin.includes(`## ${heading}`), `twin is missing the section: ${heading}`);
     }
 });
 

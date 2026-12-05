@@ -210,6 +210,10 @@ export default function EcommerceManagementPage() {
                         Wdrożenia techniczne, sklepy i migracje prowadzi ten sam zespół: zobacz{' '}
                         <Link href="/uslugi/e-commerce" style={linkStyle}>e-commerce i rozwój sklepu</Link>.
                     </p>
+                    <p className="ct-body">
+                        Powtarzalne procesy w firmie — obieg dokumentów, oferty, raportowanie — automatyzujemy osobno: zobacz{' '}
+                        <Link href="/uslugi/ai-i-automatyzacja" style={linkStyle}>wdrożenie AI i automatyzacji</Link>.
+                    </p>
                 </div>
             </Section>
 

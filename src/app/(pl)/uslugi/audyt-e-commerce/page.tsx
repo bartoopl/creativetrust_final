@@ -395,7 +395,8 @@ export default function EcommerceAuditPage() {
                 <div className="mt-10">
                     <p className="ct-body" style={{ maxWidth: 860 }}>
                         Wszystkie trzy dokumenty są pisane tak, żeby dało się z nimi pracować bez nas. To świadoma decyzja: audyt ma zostawić plan, nie uzależnienie. Wdrożenia z roadmapy, w tym migracje i rozwój sklepu, prowadzimy w ramach{' '}
-                        <Link href="/uslugi/e-commerce" style={linkStyle}>e-commerce</Link>.
+                        <Link href="/uslugi/e-commerce" style={linkStyle}>e-commerce</Link>. Jeśli roadmapa wskazuje na ręczną pracę i obieg dokumentów, właściwym krokiem jest{' '}
+                        <Link href="/uslugi/ai-i-automatyzacja" style={linkStyle}>wdrożenie AI i automatyzacji</Link>.
                     </p>
                 </div>
             </Section>

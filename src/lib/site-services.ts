@@ -35,6 +35,7 @@ export const services: Service[] = [
     { slug: 'strony-www', href: '/uslugi/strony-www', title: 'Strony internetowe', description: 'Strony firmowe, landing pages i portale: UX, SEO i wydajność.', accent: 'Konwersja' },
     { slug: 'audyt-strony-internetowej', href: '/uslugi/audyt-strony-internetowej', title: 'Audyt strony internetowej', description: 'Treść, konwersja, technika i SEO: raport z priorytetami i plan przebudowy.', accent: 'Diagnoza' },
     { slug: 'marketing-automation', href: '/uslugi/marketing-automation', title: 'Marketing Automation', description: 'SALESmanago, lejki, CRM i personalizacja.', accent: 'Automatyzacja' },
+    { slug: 'ai-i-automatyzacja', href: '/uslugi/ai-i-automatyzacja', title: 'Wdrożenie AI i automatyzacji', description: 'Od procesu i jego kosztu do działającego wdrożenia: agenci AI, automatyzacje i integracje.', accent: 'Automatyzacja' },
     { slug: 'social-media', href: '/uslugi/social-media', title: 'Social Media', description: 'Strategia, content, kampanie i raportowanie.', accent: 'Widoczność' },
 ];
 
@@ -142,6 +143,7 @@ export const publishedPrices: PublishedPrice[] = [
     { service: 'strony-www', name: 'Serwis rozbudowany', price: 'wycena indywidualna', source: '/uslugi/tworzenie-stron-www-cennik' },
     { service: 'audyt-e-commerce', name: 'Audyt e-commerce', price: '3 000 zł netto', source: '/uslugi/audyt-e-commerce' },
     { service: 'audyt-strony-internetowej', name: 'Audyt strony internetowej', price: '1 500 zł netto', source: '/uslugi/audyt-strony-internetowej' },
+    { service: 'ai-i-automatyzacja', name: 'Diagnoza procesów AI', price: '3 000 zł netto', source: '/uslugi/ai-i-automatyzacja' },
 ];
 
 /** English labels of the published prices; amounts unchanged (net, PLN), source is the English pricing page. */
