@@ -85,3 +85,18 @@ test('the service pages link back to the checklists', () => {
         assert.ok(source.includes(checklist), `${page}: missing ${checklist}`);
     }
 });
+
+test('the AI automation service page carries the service phrase and is linked from the three related pages', () => {
+    const page = 'app/(pl)/uslugi/ai-i-automatyzacja/page.tsx';
+    const source = readFileSync(join(SRC, page), 'utf8');
+    const title = source.match(/const PAGE_TITLE = '([^']+)'/)?.[1] ?? '';
+    assert.ok(title.toLowerCase().includes('wdrożenie ai i automatyzacji'), `title must carry the service phrase: ${title}`);
+    assert.match(source, /Wdrożenie AI i automatyzacji w firmie: od procesu do/, 'H1 must carry the service phrase');
+    for (const from of ['marketing-automation', 'zarzadzanie-e-commerce', 'audyt-e-commerce']) {
+        const other = readFileSync(join(SRC, `app/(pl)/uslugi/${from}/page.tsx`), 'utf8');
+        assert.ok(
+            other.includes('<Link href="/uslugi/ai-i-automatyzacja" style={linkStyle}>wdrożenie AI i automatyzacji</Link>'),
+            `${from}: missing descriptive link to the new service page`
+        );
+    }
+});

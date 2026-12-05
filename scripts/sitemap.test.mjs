@@ -40,7 +40,7 @@ test('all 30 service routes are accounted for: listed, or noindex and excluded',
     const serviceRoutes = [...STATIC_ROUTES, ...EXCLUDED_ROUTES].filter(
         (route) => route === '/uslugi' || route.startsWith('/uslugi/') || route === '/en/services' || route.startsWith('/en/services/'),
     );
-    assert.equal(serviceRoutes.length, 30);
+    assert.equal(serviceRoutes.length, 31);
     const entries = sitemapEntries(fixture, {});
     const locs = entries.map((entry) => entry.loc);
     for (const route of EXCLUDED_ROUTES) assert.ok(!locs.includes(route), `${route} is noindex and must stay out`);

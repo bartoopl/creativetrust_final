@@ -47,6 +47,15 @@ const pages = [
         description: 'Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż.',
     },
     {
+        route: '/uslugi/ai-i-automatyzacja',
+        file: 'src/app/(pl)/uslugi/ai-i-automatyzacja/page.tsx',
+        md: 'content/ai/uslugi/ai-i-automatyzacja.md',
+        title: 'Wdrożenie AI i automatyzacji w firmie | CreativeTrust',
+        // One constant used by metadata, OpenGraph and Twitter (see the page source).
+        titleVar: 'PAGE_TITLE',
+        description: 'Zaczynamy od procesów i liczb, kończymy na działającym wdrożeniu: agenci AI, automatyzacje, integracje. Efekt mierzymy w złotówkach.',
+    },
+    {
         route: '/uslugi/zarzadzanie-e-commerce',
         file: 'src/app/(pl)/uslugi/zarzadzanie-e-commerce/page.tsx',
         md: 'content/ai/uslugi/zarzadzanie-e-commerce.md',
@@ -95,8 +104,8 @@ const pages = [
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replaceAll("\\'", "'");
 
-test('SERP limits: title <= 60 and description <= 155 on the twelve service pages', () => {
-    assert.equal(pages.length, 12);
+test('SERP limits: title <= 60 and description <= 155 on the thirteen service pages', () => {
+    assert.equal(pages.length, 13);
     for (const page of pages) {
         const titleMax = page.titleMax ?? 60;
         const descMax = page.descMax ?? 155;

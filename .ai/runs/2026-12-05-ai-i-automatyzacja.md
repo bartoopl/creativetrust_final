@@ -42,6 +42,6 @@ Artykuły klastra (3 szt.) idą osobnym ticketem.
 ## Progress
 
 - [x] plan
-- [ ] kod + testy
-- [ ] walidacja (npm test, typecheck, check:redirects, check:design)
+- [x] kod + testy
+- [x] walidacja (npm test 304/304, typecheck, check:redirects 120/120, check:design, eslint na diffie)
 - [ ] review / merge (użytkownik)
