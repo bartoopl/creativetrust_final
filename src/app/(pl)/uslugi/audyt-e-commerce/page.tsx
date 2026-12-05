@@ -16,10 +16,10 @@ const canonicalUrl = `${SITE_URL}/uslugi/audyt-e-commerce`;
 
 /**
  * SERP title, single source of truth for metadata/OpenGraph/Twitter: 57 chars,
- * "audyt e-commerce" first (the phrase this page has to win), brand last so
- * Google does not cut it off.
+ * the service phrase "audyt sklepu e-commerce" first (it carries both members
+ * and is the phrase this page has to win), brand last so Google keeps it.
  */
-const PAGE_TITLE = 'Audyt e-commerce sklepu: raport w 5–7 dni | CreativeTrust';
+const PAGE_TITLE = 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust';
 
 /** Published audit fee, kept in `publishedPrices` too (see site-services.ts and webmcp.test.mjs). */
 const AUDIT_NAME = 'Audyt e-commerce';
