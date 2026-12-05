@@ -153,7 +153,6 @@ const security = [
 const diagnosisFacts = [
     { label: 'Diagnoza procesów', value: DIAGNOSIS_PRICE },
     { label: 'Wdrożenie', value: 'wycena po diagnozie' },
-    { label: 'Diagnoza przy wdrożeniu', value: 'odliczana od wyceny' },
     { label: 'Pierwszy krok', value: '15 minut rozmowy' },
 ];
 
@@ -161,7 +160,7 @@ const faqs = [
     {
         question: 'Ile kosztuje wdrożenie AI i automatyzacji?',
         answer:
-            `Diagnoza procesów kosztuje ${DIAGNOSIS_PRICE} i jest odliczana od wdrożenia. Samo wdrożenie wyceniamy po diagnozie: znamy wtedy procesy, systemy i skalę, więc cena jest konkretna, a nie widełkami na wyczucie.`,
+            `Diagnoza procesów kosztuje ${DIAGNOSIS_PRICE}. To stała cena za etap: lista procesów z kosztem i kolejność wdrożeń. Samo wdrożenie wyceniamy po diagnozie: znamy wtedy procesy, systemy i skalę, więc cena jest konkretna, a nie widełkami na wyczucie.`,
     },
     {
         question: 'Ile trwa wdrożenie?',
@@ -263,7 +262,7 @@ export default function AiIAutomatyzacjaPage() {
                         Wdrożenie AI i automatyzacji w firmie zaczyna się od diagnozy procesów, nie od wyboru modelu ani platformy. W diagnozie liczymy, ile firmę kosztuje dziś praca, którą da się skrócić — i dopiero na tej podstawie decydujemy, co wdrażać i w jakiej kolejności.
                     </p>
                     <p className="ct-body">
-                        Diagnoza procesów kosztuje {DIAGNOSIS_PRICE} i jest odliczana od wdrożenia. Samo wdrożenie wyceniamy po diagnozie, kiedy znamy procesy, systemy i skalę. Na stronie nie ma widełek „od”, bo przy zmiennym zakresie byłyby liczbą bez znaczenia.
+                        Diagnoza procesów kosztuje {DIAGNOSIS_PRICE}. Samo wdrożenie wyceniamy po diagnozie, kiedy znamy procesy, systemy i skalę. Na stronie nie ma widełek „od”, bo przy zmiennym zakresie byłyby liczbą bez znaczenia.
                     </p>
                 </div>
             </Section>
@@ -338,13 +337,13 @@ export default function AiIAutomatyzacjaPage() {
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-col gap-5" style={proseStyle}>
                         <p className="ct-body">
-                            Diagnoza procesów kosztuje {DIAGNOSIS_PRICE}. To stała cena za etap, w którym powstaje lista procesów z kosztem i kolejność wdrożeń. Kwota diagnozy jest odliczana od wdrożenia.
+                            Diagnoza procesów kosztuje {DIAGNOSIS_PRICE}. To stała cena za etap, w którym powstaje lista procesów z kosztem i kolejność wdrożeń.
                         </p>
                         <p className="ct-body">
                             Wdrożenie wyceniamy po diagnozie: znamy wtedy procesy, systemy i skalę, więc wycena ma zakres i daty. Nie sprzedajemy abonamentu na narzędzie i nie pobieramy opłat za licencje — licencje kupujecie na siebie.
                         </p>
                     </div>
-                    <div className="ct-grid-lines grid-cols-2 md:grid-cols-4" style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+                    <div className="ct-grid-lines grid-cols-2 md:grid-cols-3" style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
                         {diagnosisFacts.map(({ label, value }) => (
                             <div key={label} className="flex flex-col gap-2" style={{ padding: '20px 22px' }}>
                                 <span className="ct-meta">{label}</span>

@@ -143,6 +143,7 @@ export const publishedPrices: PublishedPrice[] = [
     { service: 'strony-www', name: 'Serwis rozbudowany', price: 'wycena indywidualna', source: '/uslugi/tworzenie-stron-www-cennik' },
     { service: 'audyt-e-commerce', name: 'Audyt e-commerce', price: '3 000 zł netto', source: '/uslugi/audyt-e-commerce' },
     { service: 'audyt-strony-internetowej', name: 'Audyt strony internetowej', price: '1 500 zł netto', source: '/uslugi/audyt-strony-internetowej' },
+    { service: 'ai-i-automatyzacja', name: 'Diagnoza procesów AI', price: '3 000 zł netto', source: '/uslugi/ai-i-automatyzacja' },
 ];
 
 /** English labels of the published prices; amounts unchanged (net, PLN), source is the English pricing page. */

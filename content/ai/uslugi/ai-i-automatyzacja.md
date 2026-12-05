@@ -4,7 +4,7 @@ description: "Od procesu do wdrożenia. Diagnoza procesów za 3 000 zł netto, w
 date: "2026-12-05"
 canonical: "https://www.creativetrust.pl/uslugi/ai-i-automatyzacja"
 lang: "pl-PL"
-ai_summary: "CreativeTrust wdraża AI i automatyzacje w firmach, zaczynając od procesu i jego kosztu, a nie od narzędzia. Diagnoza procesów kosztuje 3 000 zł netto i jest odliczana od wdrożenia; samo wdrożenie jest wyceniane po diagnozie, kiedy znany jest zakres, systemy i skala. Zakres: mapowanie procesów z kosztem w złotówkach (godziny × stawka × wolumen), wybór dwóch albo trzech procesów o największym zwrocie, projekt rozwiązania, wdrożenie i integracja z ERP, CRM, sklepem i obiegiem dokumentów, adopcja w zespole i pomiar przed/po. Typowe obszary: oferty i zapytania, obieg dokumentów, raportowanie sprzedaży, obsługa e-commerce. Firma nie sprzedaje licencji, nie wdraża AI bez zmierzonego problemu i nie obiecuje redukcji etatów bez pomiaru."
+ai_summary: "CreativeTrust wdraża AI i automatyzacje w firmach, zaczynając od procesu i jego kosztu, a nie od narzędzia. Diagnoza procesów kosztuje 3 000 zł netto; samo wdrożenie jest wyceniane po diagnozie, kiedy znany jest zakres, systemy i skala. Zakres: mapowanie procesów z kosztem w złotówkach (godziny × stawka × wolumen), wybór dwóch albo trzech procesów o największym zwrocie, projekt rozwiązania, wdrożenie i integracja z ERP, CRM, sklepem i obiegiem dokumentów, adopcja w zespole i pomiar przed/po. Typowe obszary: oferty i zapytania, obieg dokumentów, raportowanie sprzedaży, obsługa e-commerce. Firma nie sprzedaje licencji, nie wdraża AI bez zmierzonego problemu i nie obiecuje redukcji etatów bez pomiaru."
 target_audience:
   - "Właściciele i zarządy firm usługowych, produkcyjnych i e-commerce, w których zespół traci godziny na powtarzalną pracę"
   - "Firmy, które chcą policzyć koszt procesu przed decyzją o automatyzacji"
@@ -23,7 +23,7 @@ semantic_keywords:
 
 Wdrożenie AI i automatyzacji w firmie zaczyna się od procesu i jego kosztu, a nie od wyboru modelu czy platformy. W diagnozie liczymy, ile firmę kosztuje dziś praca, którą da się skrócić, i dopiero na tej podstawie decydujemy, co wdrażać i w jakiej kolejności. Narzędzie wybieramy na końcu — i tylko wtedy, gdy zwraca się w mierzalnym czasie.
 
-Diagnoza procesów kosztuje 3 000 zł netto i jest odliczana od wdrożenia. Samo wdrożenie jest wyceniane po diagnozie, kiedy znamy procesy, systemy i skalę. Na stronie nie ma widełek „od”, bo przy zmiennym zakresie byłyby liczbą bez znaczenia.
+Diagnoza procesów kosztuje 3 000 zł netto. Samo wdrożenie jest wyceniane po diagnozie, kiedy znamy procesy, systemy i skalę. Na stronie nie ma widełek „od”, bo przy zmiennym zakresie byłyby liczbą bez znaczenia.
 
 ## Jak liczymy zwrot z wdrożenia AI w firmie
 
@@ -75,7 +75,7 @@ Automatyzacja nie zwalnia z RODO ani z AI Act. Zanim proces ruszy, wiadomo, jaki
 
 ## Ile kosztuje wdrożenie AI i automatyzacji?
 
-Diagnoza procesów kosztuje 3 000 zł netto. To stała cena za etap, w którym powstaje lista procesów z kosztem i kolejność wdrożeń. Kwota diagnozy jest odliczana od wdrożenia.
+Diagnoza procesów kosztuje 3 000 zł netto. To stała cena za etap, w którym powstaje lista procesów z kosztem i kolejność wdrożeń.
 
 Wdrożenie jest wyceniane po diagnozie: znamy wtedy procesy, systemy i skalę, więc wycena ma zakres i daty. Nie sprzedajemy abonamentu na narzędzie i nie pobieramy opłat za licencje — licencje firma kupuje na siebie.
 
@@ -87,7 +87,7 @@ Szkolenie kończy się wiedzą, wdrożenie — działającym procesem i pomiarem
 
 ### Ile kosztuje wdrożenie AI i automatyzacji?
 
-Diagnoza procesów kosztuje 3 000 zł netto i jest odliczana od wdrożenia. Samo wdrożenie wyceniamy po diagnozie: znamy wtedy procesy, systemy i skalę, więc cena jest konkretna, a nie widełkami na wyczucie.
+Diagnoza procesów kosztuje 3 000 zł netto. To stała cena za etap: lista procesów z kosztem i kolejność wdrożeń. Samo wdrożenie wyceniamy po diagnozie: znamy wtedy procesy, systemy i skalę, więc cena jest konkretna, a nie widełkami na wyczucie.
 
 ### Ile trwa wdrożenie?
 
