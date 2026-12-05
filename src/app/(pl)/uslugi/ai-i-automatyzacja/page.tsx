@@ -17,12 +17,12 @@ const canonicalUrl = `${SITE_URL}/uslugi/ai-i-automatyzacja`;
  */
 const PAGE_TITLE = 'Wdrożenie AI i automatyzacji w firmie | CreativeTrust';
 
-/** Description, one source of truth for metadata/OpenGraph/Twitter and the content/ai twin. */
-const PAGE_DESCRIPTION = 'Zaczynamy od procesów i liczb, kończymy na działającym wdrożeniu: agenci AI, automatyzacje, integracje. Efekt mierzymy w złotówkach.';
-
 /** Entry fee for the diagnosis; the implementation is quoted after it (variant B, decision 2026-12-05). */
 const SERVICE_NAME = 'Wdrożenie AI i automatyzacji';
 const DIAGNOSIS_PRICE = '3 000 zł netto';
+
+/** Description, one source of truth for metadata/OpenGraph/Twitter and the content/ai twin: 154 chars. */
+const PAGE_DESCRIPTION = 'Od procesu do wdrożenia. Diagnoza procesów za 3 000 zł netto, wdrożenie wyceniamy po diagnozie. Agenci AI, automatyzacje i integracje, efekt w złotówkach.';
 
 export const metadata: Metadata = {
     title: { absolute: PAGE_TITLE },
@@ -84,23 +84,55 @@ const processSteps = [
     },
 ];
 
-/** Where automation pays back fastest; no client numbers here, because we publish only measured results. */
+/**
+ * Where automation pays back fastest: process, who does it today, what changes after the rollout and how we
+ * measure it. No client figures here: we publish only measured results, so the numbers stay out until a real
+ * implementation gives us data (see the TODO in the section below).
+ */
 const useCases = [
     {
         title: 'Oferty i zapytania',
-        text: 'Wyceniane zapytania to zwykle kilkanaście minut pracy na jedno. Automatyzacja skraca ten czas i pilnuje, żeby żadne zapytanie nie zostało bez odpowiedzi.',
+        process:
+            'Zapytanie trafia na skrzynkę i trzeba je wycenić: zebrać dane od klienta, policzyć, przygotować ofertę, wysłać ją z kompletem załączników i przypilnować odpowiedzi.',
+        today:
+            'Wycena i wysyłka to praca handlowca wykonywana ręcznie, między innymi zadaniami. Czas na jedno zapytanie i liczbę zapytań w miesiącu ustalamy w diagnozie z Waszych danych.',
+        after:
+            'Dane z zapytania trafiają do jednego formularza, oferta powstaje z szablonu, a system pilnuje terminu odpowiedzi i podpowiada brakujące informacje.',
+        measure:
+            'Liczba zapytań obsłużonych w tym samym czasie pracy zespołu i odsetek zapytań z odpowiedzią w założonym terminie.',
     },
     {
         title: 'Obieg dokumentów',
-        text: 'Faktury, umowy i zamówienia przepisywane z maila do systemu: przenoszenie danych, kontrola kompletności i przypomnienia o terminach.',
+        process:
+            'Faktury, umowy i zamówienia przychodzą mailem i trzeba je przepisać do systemu, sprawdzić kompletność i dopilnować terminów płatności.',
+        today:
+            'Przepisywanie i kontrola to praca osoby od administracji, wykonywana dokument po dokumencie. Wolumen dokumentów w miesiącu i czas na jeden dokument bierzemy z diagnozy.',
+        after:
+            'Dokument jest odczytywany i wprowadzany automatycznie, brakujące pola wracają do nadawcy, a terminy trafiają do kalendarza z przypomnieniem.',
+        measure:
+            'Liczba dokumentów wprowadzonych bez ręcznej poprawki i czas od wpływu dokumentu do zaksięgowania.',
     },
     {
         title: 'Raportowanie sprzedaży',
-        text: 'Jeden raport zamiast arkuszy składanych ręcznie w każdy poniedziałek. Dane te same co w systemach, więc dyskusja idzie o decyzjach, nie o liczbach.',
+        process:
+            'Raport sprzedaży powstaje z arkuszy i eksportów z kilku systemów, składanych ręcznie w stałym cyklu.',
+        today:
+            'Raport przygotowuje jedna osoba, łącząc eksporty i sprawdzając, czy liczby się zgadzają. Ile godzin to zajmuje miesięcznie, pokaże diagnoza.',
+        after:
+            'Dane płyną z systemów do jednego raportu według stałej definicji, więc dyskusja idzie o decyzjach, a nie o tym, czy liczby są poprawne.',
+        measure:
+            'Czas od zamknięcia okresu do raportu i liczba poprawek po publikacji.',
     },
     {
         title: 'Obsługa e-commerce',
-        text: 'Opisy produktów, kategoryzacja, odpowiedzi na powtarzalne pytania i obsługa zwrotów. Największy efekt tam, gdzie katalog rośnie szybciej niż zespół.',
+        process:
+            'Katalog rośnie szybciej niż zespół: opisy produktów, kategoryzacja, odpowiedzi na powtarzalne pytania i obsługa zwrotów.',
+        today:
+            'Opisy i kategoryzację robi się ręcznie, a powtarzalne pytania odbierają czas zespołowi obsługi. Skalę katalogu i liczbę zwrotów bierzemy z Waszych danych.',
+        after:
+            'Opisy powstają z danych produktu według szablonu, kategoryzacja jest podpowiadana, a powtarzalne pytania obsługuje agent z eskalacją do człowieka.',
+        measure:
+            'Liczba produktów w katalogu na osobę i odsetek pytań obsłużonych bez udziału człowieka.',
     },
 ];
 
@@ -209,7 +241,7 @@ export default function AiIAutomatyzacjaPage() {
 
             <PageHero
                 eyebrow="Wdrożenie AI i automatyzacji"
-                title={<>Wdrożenie AI i automatyzacji w firmie: od procesu do <span style={{ color: 'var(--accent)' }}>narzędzia.</span></>}
+                title={<>Wdrożenie AI i automatyzacji: od procesu do <span style={{ color: 'var(--accent)' }}>narzędzia.</span></>}
                 description="Zaczynamy od procesu i jego kosztu. Narzędzie wybieramy na końcu — i tylko wtedy, gdy zwraca się w mierzalnym czasie."
                 cta={{ label: 'Pierwsza rozmowa 15 minut', href: '/kontakt' }}
                 ctaSecondary={{ label: 'Ile to kosztuje', href: '#cena' }}
@@ -228,7 +260,7 @@ export default function AiIAutomatyzacjaPage() {
             <Section border={false}>
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">
-                        Wdrożenie zaczyna się od diagnozy procesów, nie od wyboru modelu ani platformy. W diagnozie liczymy, ile firmę kosztuje dziś praca, którą da się skrócić — i dopiero na tej podstawie decydujemy, co wdrażać i w jakiej kolejności.
+                        Wdrożenie AI i automatyzacji w firmie zaczyna się od diagnozy procesów, nie od wyboru modelu ani platformy. W diagnozie liczymy, ile firmę kosztuje dziś praca, którą da się skrócić — i dopiero na tej podstawie decydujemy, co wdrażać i w jakiej kolejności.
                     </p>
                     <p className="ct-body">
                         Diagnoza procesów kosztuje {DIAGNOSIS_PRICE} i jest odliczana od wdrożenia. Samo wdrożenie wyceniamy po diagnozie, kiedy znamy procesy, systemy i skalę. Na stronie nie ma widełek „od”, bo przy zmiennym zakresie byłyby liczbą bez znaczenia.
@@ -236,7 +268,7 @@ export default function AiIAutomatyzacjaPage() {
                 </div>
             </Section>
 
-            <Section eyebrow="Jak liczymy zwrot" title="Zaczynamy od pieniędzy, nie od narzędzi">
+            <Section eyebrow="Metoda" title="Jak liczymy zwrot z wdrożenia AI w firmie">
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-col gap-5" style={proseStyle}>
                         <p className="ct-body">
@@ -260,10 +292,30 @@ export default function AiIAutomatyzacjaPage() {
             </Section>
 
             <Section id="zakres" tint eyebrow="Gdzie się zwraca" title="Cztery procesy, od których najczęściej zaczynamy">
-                <NumberedGrid cols={4} items={useCases} />
+                <div className="ct-grid-lines grid-cols-1 md:grid-cols-2" style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+                    {useCases.map((item, i) => (
+                        <div key={item.title} className="flex flex-col gap-4" style={{ padding: 28 }}>
+                            <span className="ct-mono" style={{ fontSize: 12, fontWeight: 500, color: 'var(--muted)' }}>
+                                {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 500, lineHeight: 1.3 }}>{item.title}</h3>
+                            {[
+                                ['Proces', item.process],
+                                ['Dziś', item.today],
+                                ['Po wdrożeniu', item.after],
+                                ['Jak mierzymy', item.measure],
+                            ].map(([label, text]) => (
+                                <div key={label} className="flex flex-col gap-1">
+                                    <span className="ct-meta">{label}</span>
+                                    <p className="ct-body" style={{ margin: 0 }}>{text}</p>
+                                </div>
+                            ))}
+                        </div>
+                    ))}
+                </div>
                 <div className="mt-8">
                     <p className="ct-body" style={{ maxWidth: 860 }}>
-                        {/* TODO: liczby z realnych wdrożeń (oszczędność w zł/mies. na proces) — brak danych od SEO, patrz raport PR. */}
+                        {/* TODO: liczby z realnych wdrożeń (czas dziś, wolumen, oszczędność w zł/mies.) — nie publikujemy liczb niezmierzonych; dane do uzupełnienia po pierwszym realnym wdrożeniu. */}
                         Kolejność wynika z kosztu procesu, nie z branży. Dlatego diagnoza jest wspólna dla firmy usługowej, producenta i sklepu — zmienia się tylko lista procesów.
                     </p>
                 </div>

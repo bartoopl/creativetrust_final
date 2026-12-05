@@ -91,7 +91,12 @@ test('the AI automation service page carries the service phrase and is linked fr
     const source = readFileSync(join(SRC, page), 'utf8');
     const title = source.match(/const PAGE_TITLE = '([^']+)'/)?.[1] ?? '';
     assert.ok(title.toLowerCase().includes('wdrożenie ai i automatyzacji'), `title must carry the service phrase: ${title}`);
-    assert.match(source, /Wdrożenie AI i automatyzacji w firmie: od procesu do/, 'H1 must carry the service phrase');
+    assert.match(source, /title={<\u003eWdrożenie AI i automatyzacji: od procesu do/, 'H1 must carry the service phrase');
+    assert.ok(!source.includes('Wdrożenie AI i automatyzacji w firmie: od procesu do'), 'H1 must not repeat "w firmie" from the title');
+    const firstParagraph = source.match(/<p className="ct-body">\s*([^<]+)/)?.[1] ?? '';
+    assert.ok(firstParagraph.includes('w firmie'), 'the first paragraph carries "w firmie"');
+    const firstH2 = source.match(/<Section eyebrow="Metoda" title="([^"]+)"/)?.[1] ?? '';
+    assert.ok(firstH2.includes('w firmie'), 'the first H2 carries "w firmie"');
     for (const from of ['marketing-automation', 'zarzadzanie-e-commerce', 'audyt-e-commerce']) {
         const other = readFileSync(join(SRC, `app/(pl)/uslugi/${from}/page.tsx`), 'utf8');
         assert.ok(

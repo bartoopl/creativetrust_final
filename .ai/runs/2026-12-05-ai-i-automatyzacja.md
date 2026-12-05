@@ -45,3 +45,15 @@ Artykuły klastra (3 szt.) idą osobnym ticketem.
 - [x] kod + testy
 - [x] walidacja (npm test 304/304, typecheck, check:redirects 120/120, check:design, eslint na diffie)
 - [ ] review / merge (użytkownik)
+
+## Runda 2 — poprawki z review SEO (2026-12-05)
+
+- `PAGE_DESCRIPTION` = wersja z ceną i obietnicą procesu (154 zn.), cena czytana ze stałej `DIAGNOSIS_PRICE`.
+- H1 skrócony do `Wdrożenie AI i automatyzacji: od procesu do narzędzia` (bez „w firmie" — ta fraza
+  zostaje w tytule, pierwszym akapicie i pierwszym H2).
+- Przypadki użycia: 4 procesy × (proces / dziś / po wdrożeniu / jak mierzymy); zero liczb,
+  miejsca na dane oznaczone komentarzem TODO.
+- `content/ai/uslugi.md`: nowa usługa dopisana do listy (skrót jednozdaniowy).
+- Bliźniak: sekcja „Gdzie szukać dalej" + nowe nagłówki, test pilnuje, że każda sekcja strony
+  ma odpowiednik `##` w bliźniaku.
+- Walidacja rundy 2: `npm test` 306/306, typecheck OK, check:redirects 120/120, check:design OK, eslint czysto.

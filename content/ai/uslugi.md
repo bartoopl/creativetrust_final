@@ -38,6 +38,10 @@ CreativeTrust projektuje i buduje sklepy oraz strony internetowe — także jako
 3. **[Marketing Automation](https://www.creativetrust.pl/uslugi/marketing-automation.md)** — SALESmanago i scenariusze, które zarabiają na bazie klientów: koszyki, rekomendacje, reaktywacja.
 4. **[Social Media](https://www.creativetrust.pl/uslugi/social-media.md)** — content, kampanie i społeczność spięte z kalendarzem sprzedaży i ofertą.
 
+## AI i automatyzacja
+
+1. **[Wdrożenie AI i automatyzacji](https://www.creativetrust.pl/uslugi/ai-i-automatyzacja.md)** — diagnoza procesów za 3 000 zł netto, potem wdrożenie agentów AI, automatyzacji i integracji wyceniane po diagnozie.
+
 ## Strony CreativeTrust pod konkretne potrzeby
 
 Dla konkretnych pytań CreativeTrust przygotował osobne strony:

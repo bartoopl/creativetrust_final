@@ -1,6 +1,6 @@
 ---
 title: "Wdrożenie AI i automatyzacji w firmie | CreativeTrust"
-description: "Zaczynamy od procesów i liczb, kończymy na działającym wdrożeniu: agenci AI, automatyzacje, integracje. Efekt mierzymy w złotówkach."
+description: "Od procesu do wdrożenia. Diagnoza procesów za 3 000 zł netto, wdrożenie wyceniamy po diagnozie. Agenci AI, automatyzacje i integracje, efekt w złotówkach."
 date: "2026-12-05"
 canonical: "https://www.creativetrust.pl/uslugi/ai-i-automatyzacja"
 lang: "pl-PL"
@@ -19,13 +19,13 @@ semantic_keywords:
   - "diagnoza procesów"
 ---
 
-# Wdrożenie AI i automatyzacji w firmie: od procesu do narzędzia
+# Wdrożenie AI i automatyzacji: od procesu do narzędzia
 
 Wdrożenie AI i automatyzacji w firmie zaczyna się od procesu i jego kosztu, a nie od wyboru modelu czy platformy. W diagnozie liczymy, ile firmę kosztuje dziś praca, którą da się skrócić, i dopiero na tej podstawie decydujemy, co wdrażać i w jakiej kolejności. Narzędzie wybieramy na końcu — i tylko wtedy, gdy zwraca się w mierzalnym czasie.
 
 Diagnoza procesów kosztuje 3 000 zł netto i jest odliczana od wdrożenia. Samo wdrożenie jest wyceniane po diagnozie, kiedy znamy procesy, systemy i skalę. Na stronie nie ma widełek „od”, bo przy zmiennym zakresie byłyby liczbą bez znaczenia.
 
-## Zaczynamy od pieniędzy, nie od narzędzi
+## Jak liczymy zwrot z wdrożenia AI w firmie
 
 Koszt procesu to cztery liczby: czas, stawka, wolumen i koszt błędu. Dopiero z nich powstaje kwota, którą proces zjada co miesiąc — i punkt odniesienia dla pomiaru po wdrożeniu.
 
@@ -50,10 +50,12 @@ Każdy krok kończy się ustaleniem, które można sprawdzić: listą procesów 
 
 Kolejność wynika z kosztu procesu, nie z branży. Dlatego diagnoza jest wspólna dla firmy usługowej, producenta i sklepu — zmienia się tylko lista procesów.
 
-- Oferty i zapytania. Wyceniane zapytania to zwykle kilkanaście minut pracy na jedno. Automatyzacja skraca ten czas i pilnuje, żeby żadne zapytanie nie zostało bez odpowiedzi.
-- Obieg dokumentów. Faktury, umowy i zamówienia przepisywane z maila do systemu: przenoszenie danych, kontrola kompletności i przypomnienia o terminach.
-- Raportowanie sprzedaży. Jeden raport zamiast arkuszy składanych ręcznie w każdy poniedziałek. Dane te same co w systemach, więc dyskusja idzie o decyzjach, nie o liczbach.
-- Obsługa e-commerce. Opisy produktów, kategoryzacja, odpowiedzi na powtarzalne pytania i obsługa zwrotów. Największy efekt tam, gdzie katalog rośnie szybciej niż zespół.
+Każdy przypadek opisujemy w czterech krokach: proces, praca dziś, stan po wdrożeniu i sposób pomiaru. Nie podajemy tu liczb z cudzych wdrożeń — publikujemy tylko wyniki, które sami zmierzyliśmy.
+
+- **Oferty i zapytania.** Proces: zapytanie trafia na skrzynkę i trzeba je wycenić — zebrać dane od klienta, policzyć, przygotować ofertę, wysłać ją z kompletem załączników i przypilnować odpowiedzi. Dziś: wycena i wysyłka to praca handlowca wykonywana ręcznie, między innymi zadaniami; czas na jedno zapytanie i liczbę zapytań w miesiącu ustalamy w diagnozie z danych firmy. Po wdrożeniu: dane z zapytania trafiają do jednego formularza, oferta powstaje z szablonu, a system pilnuje terminu odpowiedzi i podpowiada brakujące informacje. Jak mierzymy: liczba zapytań obsłużonych w tym samym czasie pracy zespołu i odsetek zapytań z odpowiedzią w założonym terminie.
+- **Obieg dokumentów.** Proces: faktury, umowy i zamówienia przychodzą mailem i trzeba je przepisać do systemu, sprawdzić kompletność i dopilnować terminów płatności. Dziś: przepisywanie i kontrola to praca osoby od administracji, wykonywana dokument po dokumencie; wolumen dokumentów w miesiącu i czas na jeden dokument bierzemy z diagnozy. Po wdrożeniu: dokument jest odczytywany i wprowadzany automatycznie, brakujące pola wracają do nadawcy, a terminy trafiają do kalendarza z przypomnieniem. Jak mierzymy: liczba dokumentów wprowadzonych bez ręcznej poprawki i czas od wpływu dokumentu do zaksięgowania.
+- **Raportowanie sprzedaży.** Proces: raport sprzedaży powstaje z arkuszy i eksportów z kilku systemów, składanych ręcznie w stałym cyklu. Dziś: raport przygotowuje jedna osoba, łącząc eksporty i sprawdzając, czy liczby się zgadzają; ile godzin to zajmuje miesięcznie, pokaże diagnoza. Po wdrożeniu: dane płyną z systemów do jednego raportu według stałej definicji, więc dyskusja idzie o decyzjach, a nie o tym, czy liczby są poprawne. Jak mierzymy: czas od zamknięcia okresu do raportu i liczba poprawek po publikacji.
+- **Obsługa e-commerce.** Proces: katalog rośnie szybciej niż zespół — opisy produktów, kategoryzacja, odpowiedzi na powtarzalne pytania i obsługa zwrotów. Dziś: opisy i kategoryzację robi się ręcznie, a powtarzalne pytania odbierają czas zespołowi obsługi; skalę katalogu i liczbę zwrotów bierzemy z danych firmy. Po wdrożeniu: opisy powstają z danych produktu według szablonu, kategoryzacja jest podpowiadana, a powtarzalne pytania obsługuje agent z eskalacją do człowieka. Jak mierzymy: liczba produktów w katalogu na osobę i odsetek pytań obsłużonych bez udziału człowieka.
 
 ## Czego nie robimy
 
@@ -102,3 +104,10 @@ Nie. Wdrożenie prowadzimy my; zespół musi znać proces i powiedzieć, co dzi�
 ### Jak zmierzymy, że się opłaciło?
 
 Punktem odniesienia jest koszt procesu z diagnozy: godziny × stawka × wolumen. Po wdrożeniu mierzymy te same liczby w tym samym okresie i porównujemy. Jeśli oszczędność się nie pojawia, mówimy to wprost w raporcie — to też wynik.
+
+## Gdzie szukać dalej
+
+- [Marketing automation](https://www.creativetrust.pl/uslugi/marketing-automation.md) — automatyzacja marketingu: lejki, segmentacja i scenariusze w SALESmanago.
+- [Audyt e-commerce](https://www.creativetrust.pl/uslugi/audyt-e-commerce.md) — gdy pytanie dotyczy sklepu: sprzedaż, marża, technologia i czas zespołu w jednym raporcie.
+- [Zarządzanie e-commerce](https://www.creativetrust.pl/uslugi/zarzadzanie-e-commerce.md) — stała współpraca: prowadzenie e-commerce z zewnątrz, wdrożenia i raportowanie.
+- [Marketing automation: pojęcia](https://www.creativetrust.pl/baza-wiedzy/marketing-automation.md) — podstawy pojęć, jeśli automatyzacja ma dotyczyć komunikacji i bazy klientów.

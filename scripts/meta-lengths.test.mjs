@@ -53,7 +53,7 @@ const pages = [
         title: 'Wdrożenie AI i automatyzacji w firmie | CreativeTrust',
         // One constant used by metadata, OpenGraph and Twitter (see the page source).
         titleVar: 'PAGE_TITLE',
-        description: 'Zaczynamy od procesów i liczb, kończymy na działającym wdrożeniu: agenci AI, automatyzacje, integracje. Efekt mierzymy w złotówkach.',
+        description: 'Od procesu do wdrożenia. Diagnoza procesów za 3 000 zł netto, wdrożenie wyceniamy po diagnozie. Agenci AI, automatyzacje i integracje, efekt w złotówkach.',
     },
     {
         route: '/uslugi/zarzadzanie-e-commerce',
@@ -144,6 +144,31 @@ test('the content/ai twins carry the same title and description', () => {
         const source = read(page.md);
         assert.ok(source.includes(`title: "${page.title}"`), `${page.route} md title`);
         assert.ok(source.includes(`description: "${page.description}"`), `${page.route} md description`);
+    }
+});
+
+test('the AI automation page description leads with the process, keeps the diagnosis price and quotes the constant', () => {
+    const page = pages.find(({ route }) => route === '/uslugi/ai-i-automatyzacja');
+    assert.ok(page, 'AI automation page is covered by the SERP limits');
+    assert.ok(page.description.startsWith('Od procesu do wdrożenia.'), 'opens with the process, not the service name');
+    assert.ok(page.description.includes('3 000 zł netto'), 'publishes the diagnosis price up front');
+    assert.ok(page.description.includes('wdrożenie wyceniamy po diagnozie'), 'states that the rollout is quoted after the diagnosis');
+    assert.ok(page.description.length <= 155, `description is ${page.description.length} chars`);
+    const source = read(page.file);
+    const price = source.match(/const DIAGNOSIS_PRICE = '([^']+)'/)?.[1] ?? '';
+    assert.ok(price.length > 0, 'the page declares a single diagnosis price constant');
+    assert.ok(page.description.includes(price), 'the description quotes the same price string as DIAGNOSIS_PRICE');
+});
+
+test('the AI automation twin mirrors every section heading of the page', () => {
+    const page = pages.find(({ route }) => route === '/uslugi/ai-i-automatyzacja');
+    assert.ok(page, 'AI automation page is covered by the SERP limits');
+    const source = read(page.file);
+    const headings = [...source.matchAll(/<Section[^>]*?title="([^"]+)"/g)].map((match) => match[1]);
+    assert.ok(headings.length >= 6, `expected at least six sections, found ${headings.length}`);
+    const twin = read(page.md);
+    for (const heading of headings) {
+        assert.ok(twin.includes(`## ${heading}`), `twin is missing the section: ${heading}`);
     }
 });
 
