@@ -1,6 +1,6 @@
 ---
 title: "Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust"
-description: "Audyt sklepu internetowego: sprzedaż, UX, SEO, analityka i infrastruktura. Raport z roadmapą w 5–7 dni roboczych, stała cena 3 000 zł netto. Sprawdź, gdzie tracisz sprzedaż."
+description: "Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż."
 date: "2026-11-10"
 canonical: "https://www.creativetrust.pl/uslugi/audyt-e-commerce"
 lang: "pl-PL"
@@ -24,7 +24,7 @@ semantic_keywords:
 
 Audyt e-commerce to przegląd sklepu z perspektywy zarządzania: sprzedaży, marży, technologii i czasu pracy zespołu. Trwa 5-7 dni roboczych i kończy się raportem z roadmapą, czyli listą napraw w kolejności wpływu na zysk.
 
-Koszt audytu to stała kwota ustalana z góry na rozmowie wstępnej, odliczana w pierwszym miesiącu stałej współpracy. Klient nie musi zmieniać platformy ani wchodzić w abonament, żeby dostać plan.
+Audyt kosztuje 3 000 zł netto. To stała cena podana z góry, odliczana w pierwszym miesiącu stałej współpracy. Klient nie musi zmieniać platformy ani wchodzić w abonament, żeby dostać plan.
 
 ## Czym jest audyt e-commerce
 
@@ -57,7 +57,7 @@ Nie prosimy o prawo zapisu ani o hasła do systemów finansowych. Po audycie dos
 
 ## Ile kosztuje audyt e-commerce?
 
-Audyt kosztuje 3 000 zł netto. Kwota jest stała i ustalana z góry na rozmowie wstępnej, po ustaleniu zakresu. Klient zna ją przed startem prac i nie ma rozliczania godzin ani dopłat za dodatkowe ustalenia.
+Audyt kosztuje 3 000 zł netto. Cena jest stała i znana z góry, niezależnie od zakresu prac. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.
 
 Koszt audytu jest odliczany w pierwszym miesiącu stałej współpracy. Jeśli klient wdraża rekomendacje samodzielnie, roadmapa zostaje u niego i nie ma dalszych zobowiązań.
 
@@ -148,7 +148,7 @@ Tak. Większość sklepów działa na platformie SaaS i właśnie tam najczęśc
 
 ### Czy cena audytu jest stała?
 
-Tak. 3 000 zł netto to kwota znana przed startem prac, ustalana na rozmowie wstępnej po określeniu zakresu, i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.
+Tak. Audyt kosztuje 3 000 zł netto — cena jest stała, podana z góry i odliczana w pierwszym miesiącu stałej współpracy. Nie rozliczamy godzin ani nie dopłacacie za dodatkowe ustalenia.
 
 ### Co dostaję po audycie?
 

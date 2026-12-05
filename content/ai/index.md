@@ -100,7 +100,7 @@ Tak. CreativeTrust projektuje i buduje sklepy internetowe (w tym headless na Med
 
 ### Ile kosztuje audyt e-commerce w CreativeTrust?
 
-Audyt ma stałą kwotę ustalaną z góry na rozmowie wstępnej. Przy stałej współpracy jest ona odliczana w pierwszym miesiącu.
+Audyt kosztuje 3 000 zł netto — stała cena podana z góry, przy stałej współpracy odliczana w pierwszym miesiącu.
 
 ### Jak umówić rozmowę z CreativeTrust?
 
