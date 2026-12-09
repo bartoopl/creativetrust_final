@@ -49,9 +49,9 @@ Dodać na stronie zapis do newslettera e-commerce (nowości, gospodarka, rynek e
 
 ### Phase 1: Logika i API
 
-- [ ] 1.1 Walidacja zapisu i treści maili (`src/lib/newsletter.ts`) z testami
-- [ ] 1.2 Kolekcja Payload `newsletter-subscribers` i migracja
-- [ ] 1.3 Endpoint `/api/newsletter`
+- [x] 1.1 Walidacja zapisu i treści maili (`src/lib/newsletter.ts`) z testami — 5200069
+- [x] 1.2 Kolekcja Payload `newsletter-subscribers` i migracja — b714db5
+- [x] 1.3 Endpoint `/api/newsletter` — 2f46f6b
 
 ### Phase 2: Sekcja na stronie
 
