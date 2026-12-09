@@ -33,21 +33,30 @@ metodologii oraz `ItemList` w JSON-LD. Strona ma być cytowalnym źródłem ceny
 - `dateModified` z overlayu zamiast `_updatedAt` z CMS — inaczej data w schemie i w
   nagłówku zostałaby stara po tej zmianie.
 
+## Decyzje wykonawcze
+
+- Tabela sortowana rosnąco po cenie wejściowej (brief podawał kolejność niesortowaną).
+- Lead i opis mówią „10 ofert, 9 dostawców" / „Ceny 10 ofert": Psychologia w Marketingu ma dwa wiersze,
+  więc „10 dostawców" z briefu byłoby nieprawdą. Mediana liczona po 9 podmiotach, jak w briefie.
+- `pricesEn`/EN: brak — artykuł jest tylko po polsku.
+- `dateModified` z overlayu (`dateModified` w configu) zamiast `_updatedAt`, bo CMS nie zmienia daty
+  przy zmianie samego overlayu.
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: Dane
 
-- [ ] 1.1 Moduł `audit-prices.ts`: 10 wierszy, statystyki, ItemList
+- [x] 1.1 Dane w `blog-seo.ts`: 10 wierszy, statystyki, ItemList — c998927
 
 ### Phase 2: Treść i schema
 
-- [ ] 2.1 `blog-seo.ts`: lead, tabela, metodologia, description, dateModified
-- [ ] 2.2 Blog `page.tsx`: dateModified + ItemList w JSON-LD
-- [ ] 2.3 Strona usługi: link zwrotny do artykułu
+- [x] 2.1 `blog-seo.ts`: lead, tabela, metodologia, description, dateModified — c998927
+- [x] 2.2 Blog `page.tsx`: dateModified + ItemList w JSON-LD — c998927
+- [x] 2.3 Strona usługi: link zwrotny do artykułu — c998927
 
 ### Phase 3: Testy i walidacja
 
-- [ ] 3.1 `scripts/audit-prices.test.mjs`
+- [x] 3.1 `scripts/audit-prices.test.mjs` — 129cce2
 - [ ] 3.2 Walidacja (test, typecheck, redirects, design, eslint) + PR
