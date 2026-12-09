@@ -55,8 +55,8 @@ Dodać na stronie zapis do newslettera e-commerce (nowości, gospodarka, rynek e
 
 ### Phase 2: Sekcja na stronie
 
-- [ ] 2.1 Komponent `HomeNewsletter` z copy PL/EN i formularzem
-- [ ] 2.2 Wpięcie sekcji w stronę główną i analityka
+- [x] 2.1 Komponent `HomeNewsletter` z copy PL/EN i formularzem — 69f651d
+- [x] 2.2 Wpięcie sekcji w stronę główną i analityka — 02af7ee
 
 ### Phase 3: Bramka
 
