@@ -61,5 +61,6 @@ test('the blog page falls back to the CMS FAQ section', () => {
 
     assert.match(page, /extractFaq\(post\.content/);
     assert.match(page, /faqItems\.length >= 2 \? buildFaqSchema\(faqItems\)/);
-    assert.match(page, /faqSchema \? \[blogSchema, breadcrumbSchema, faqSchema\]/);
+    assert.match(page, /faqSchema\s*\?\s*\[blogSchema, breadcrumbSchema, faqSchema, \.\.\.extraSchemas\]/, 'the FAQ schema ships when the post has one');
+    assert.match(page, /\[blogSchema, breadcrumbSchema, \.\.\.extraSchemas\]/, 'extra schemas (the price ItemList) ride along');
 });

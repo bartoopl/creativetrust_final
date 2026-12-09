@@ -86,8 +86,13 @@ export default async function BlogPostPage({
         month: 'long',
         year: 'numeric'
     }).format(publishDate);
-    // Shown when the post was edited at least a day after publishing.
-    const updated = post._updatedAt ? new Date(post._updatedAt) : null;
+    // Shown when the post was edited at least a day after publishing. The overlay can
+    // date its own change: `_updatedAt` only moves when the CMS copy itself is saved.
+    const updated = seoConfig?.dateModified
+        ? new Date(seoConfig.dateModified)
+        : post._updatedAt
+          ? new Date(post._updatedAt)
+          : null;
     const formattedUpdate =
         updated && !Number.isNaN(updated.getTime()) && updated.getTime() - publishDate.getTime() > 24 * 60 * 60 * 1000
             ? new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }).format(updated)
@@ -99,7 +104,7 @@ export default async function BlogPostPage({
         description: post.excerpt || post.seoDescription,
         url: canonicalUrl,
         datePublished: post.publishedAt,
-        dateModified: post._updatedAt || post.publishedAt,
+        dateModified: seoConfig?.dateModified || post._updatedAt || post.publishedAt,
         image: post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined,
         author: author
             ? {
@@ -122,10 +127,17 @@ export default async function BlogPostPage({
     const faqSchema = faqItems.length >= 2 ? buildFaqSchema(faqItems) : null;
 
     const hasRelated = Boolean(post.relatedPosts && post.relatedPosts.length > 0);
+    const extraSchemas = seoConfig?.extraSchemas ?? [];
 
     return (
         <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
-            <SchemaScript schema={faqSchema ? [blogSchema, breadcrumbSchema, faqSchema] : [blogSchema, breadcrumbSchema]} />
+            <SchemaScript
+                schema={
+                    faqSchema
+                        ? [blogSchema, breadcrumbSchema, faqSchema, ...extraSchemas]
+                        : [blogSchema, breadcrumbSchema, ...extraSchemas]
+                }
+            />
             <header style={{ padding: 'clamp(40px, 6vw, 80px) var(--pad-x) clamp(32px, 4vw, 48px)' }}>
                 <div className="mx-auto flex flex-col gap-6" style={{ maxWidth: 880 }}>
                     <nav aria-label="Ścieżka" className="flex flex-wrap items-center gap-x-2 gap-y-1" style={{ fontSize: 14, color: 'var(--muted-2)' }}>
@@ -168,7 +180,10 @@ export default async function BlogPostPage({
                         <div className="flex flex-wrap items-center gap-x-2" style={{ fontSize: 14, color: 'var(--muted-2)' }}>
                             <time dateTime={post.publishedAt}>{formattedDate}</time>
                             {formattedUpdate && (
-                                <span>· Zaktualizowano <time dateTime={post._updatedAt}>{formattedUpdate}</time></span>
+                                <span>
+                                    · Zaktualizowano{' '}
+                                    <time dateTime={seoConfig?.dateModified || post._updatedAt}>{formattedUpdate}</time>
+                                </span>
                             )}
                             {post.estimatedReadingTime && <span>· {post.estimatedReadingTime} min czytania</span>}
                         </div>
