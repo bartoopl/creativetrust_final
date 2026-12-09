@@ -6,6 +6,7 @@ import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { KnowledgeBase, PortfolioProjects, Posts } from './payload/collections/content';
 import { Media } from './payload/collections/Media';
+import { NewsletterSubscribers } from './payload/collections/NewsletterSubscribers';
 import { editorFeatures } from './payload/editor';
 import { payloadMcp } from './payload/mcp';
 import { Authors, BlogCategories, ServiceCategories, Technologies, Users } from './payload/collections/taxonomies';
@@ -20,7 +21,7 @@ export default buildConfig({
         importMap: { baseDir: path.resolve(dirname) },
         meta: { titleSuffix: ' — CreativeTrust CMS' },
     },
-    collections: [Posts, KnowledgeBase, PortfolioProjects, Technologies, ServiceCategories, BlogCategories, Authors, Media, Users],
+    collections: [Posts, KnowledgeBase, PortfolioProjects, Technologies, ServiceCategories, BlogCategories, Authors, Media, NewsletterSubscribers, Users],
     editor: lexicalEditor({ features: editorFeatures }),
     secret: process.env.PAYLOAD_SECRET || '',
     typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

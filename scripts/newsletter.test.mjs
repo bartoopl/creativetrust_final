@@ -55,3 +55,16 @@ test('the subscriber confirmation follows the locale and promises the mini-audit
     assert.match(en.text, /3 visible problems/);
     assert.match(en.text, /unsubscribe/);
 });
+
+test('subscribers live in an editors-only Payload collection with a migration', async () => {
+    const { readFileSync } = await import('node:fs');
+    const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+    const collection = read('src/payload/collections/NewsletterSubscribers.ts');
+    assert.match(collection, /slug: 'newsletter-subscribers'/);
+    assert.match(collection, /access: \{ read: editorsOnly, create: editorsOnly, update: editorsOnly, delete: editorsOnly \}/);
+    assert.match(read('src/payload.config.ts'), /NewsletterSubscribers, Users\]/);
+    const index = read('src/migrations/index.ts');
+    const name = index.match(/name: '(\d+_\d+_newsletter_subscribers)'/)?.[1];
+    assert.ok(name, 'migration registered in src/migrations/index.ts');
+    assert.match(read(`src/migrations/${name}.ts`), /CREATE UNIQUE INDEX "newsletter_subscribers_email_idx"/);
+});
