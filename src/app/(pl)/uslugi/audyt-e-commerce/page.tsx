@@ -196,6 +196,15 @@ const checklists = [
     },
 ];
 
+/** The price guide next to the checklists: the article that carries the sourced price table. */
+const relatedReading = [
+    {
+        href: '/blog/ile-kosztuje-audyt-e-commerce',
+        title: 'Ile kosztuje audyt e-commerce',
+        description: 'Ceny 10 ofert 9 dostawców z 9 grudnia 2026, mediana 3 500 zł i nasze 3 000 zł netto — każda kwota z linkiem do źródła.',
+    },
+];
+
 const faqs = [    {
         question: 'Czym ten audyt różni się od audytu UX albo SEO?',
         answer:
@@ -416,6 +425,10 @@ export default function EcommerceAuditPage() {
                 <div className="mt-8">
                     <RelatedLinks links={checklists} eyebrow="Checklisty" heading="Wybierz obszar, który najbardziej boli" ariaLabel="Checklisty audytu" />
                 </div>
+            </Section>
+
+            <Section border={false}>
+                <RelatedLinks links={relatedReading} eyebrow="Zobacz też" heading="Ile kosztuje audyt na tle rynku" ariaLabel="Zobacz też" />
             </Section>
 
             <Section tint>

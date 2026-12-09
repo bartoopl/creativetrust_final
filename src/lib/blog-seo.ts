@@ -1,3 +1,181 @@
+/**
+ * The audit-price comparison on `/blog/ile-kosztuje-audyt-e-commerce`, and the
+ * `ItemList` JSON-LD built from it. One source for both: the table the reader sees
+ * and the schema a crawler reads cannot drift apart.
+ *
+ * Every row is a provider's own published entry price (net), read from its pricing
+ * page on {@link PRICE_CHECK_DATE} for the SEO brief of 2026-12-09. Nothing here is
+ * estimated; a price without a source does not belong in the list.
+ */
+export type AuditPriceRow = {
+    /** Provider name as printed in the table. */
+    provider: string;
+    /** What the provider's own page says the offer covers. */
+    scope: string;
+    /** The price exactly as the provider publishes it, "od" (from) kept. */
+    price: string;
+    /** A single published price; absent for "from" and range offers. */
+    amount?: number;
+    /** The lowest published price of a "from" or range offer. */
+    lowPrice?: number;
+    /** The provider page the price was read from. */
+    url: string;
+};
+
+/** ISO date every price below was checked on. */
+export const PRICE_CHECK_DATE = '2026-12-09';
+
+/** The same date as the table header and the article print it. */
+export const PRICE_CHECK_LABEL = '9 grudnia 2026';
+
+/** Sorted by entry price, so the table reads as the range the lead describes. */
+export const AUDIT_PRICE_ROWS: readonly AuditPriceRow[] = [
+    {
+        provider: 'E2G',
+        scope: 'Audyt e-commerce i marketplace: ekspresowy, standard, kompleksowy',
+        price: 'od 800 zł (ekspresowy), od 1 800 zł (standard), od 3 500 zł (kompleksowy)',
+        lowPrice: 800,
+        url: 'https://e2g.pl/audyty-e-commerce-i-marketplace-analiza-i-rekomendacje',
+    },
+    {
+        provider: 'Synapsite',
+        scope: 'Audyt UX i konwersji sklepu (koszyk, checkout, powroty); audyt SEO osobno 790 zł',
+        price: '1 290 zł',
+        amount: 1290,
+        url: 'https://synapsite.pl/uslugi/audyt-sklepu-ecommerce',
+    },
+    {
+        provider: 'Endora',
+        scope: 'SEO, UX i ścieżka zakupowa, technologia, procesy, bezpieczeństwo',
+        price: 'od 2 000 zł',
+        lowPrice: 2000,
+        url: 'https://endora.pl/uslugi/audyt-e-commerce',
+    },
+    {
+        provider: 'CreativeTrust',
+        scope: 'Sprzedaż i oferta, marża, technologia i dane, operacje; raport i roadmapa w 5–7 dni',
+        price: '3 000 zł',
+        amount: 3000,
+        url: 'https://www.creativetrust.pl/uslugi/audyt-e-commerce',
+    },
+    {
+        provider: 'JustIdea',
+        scope: 'Audyt UX sklepu, ok. 10 dni roboczych',
+        price: '3 500 zł',
+        amount: 3500,
+        url: 'https://justidea.agency/pl/uslugi/sklepy-internetowe/audyt-ux-sklepu-internetowego',
+    },
+    {
+        provider: 'Podrez',
+        scope: 'Audyt SEO: standard, z konsultacją, rozszerzony — od 3 900 zł do 16 900 zł',
+        price: 'od 3 900 zł',
+        lowPrice: 3900,
+        url: 'https://podrez.pl/audyt-seo',
+    },
+    {
+        provider: 'Webmetric',
+        scope: 'Audyt e-commerce',
+        price: '3 960 zł',
+        amount: 3960,
+        url: 'https://webmetric.com/cennik',
+    },
+    {
+        provider: 'Strategic Mind',
+        scope: 'Audyt sprzedaży online: lejek, marketing, UX, koszyk, retencja',
+        price: '5 720–14 400 zł',
+        lowPrice: 5720,
+        url: 'https://strategicmind.pl/audyt-ecommerce',
+    },
+    {
+        provider: 'Psychologia w Marketingu',
+        scope: 'Analiza sklepu do 10 produktów',
+        price: 'od 8 900 zł',
+        lowPrice: 8900,
+        url: 'https://psychologiawmarketingu.pl/audyt-e-commerce',
+    },
+    {
+        provider: 'Psychologia w Marketingu',
+        scope: 'Analiza sklepu powyżej 10 produktów',
+        price: 'od 14 900 zł',
+        lowPrice: 14900,
+        url: 'https://psychologiawmarketingu.pl/audyt-e-commerce',
+    },
+];
+
+/** The published fee the comparison is written around. */
+export const OWN_AUDIT_PRICE = 3000;
+
+export type AuditPriceStats = {
+    /** One entry price per provider, ascending. */
+    starting: number[];
+    median: number;
+    /** Lowest and highest entry price in the table, across all rows. */
+    lowest: number;
+    highest: number;
+    /** CreativeTrust's published fee. */
+    ours: number;
+    /** Negative when the fee sits below the median. */
+    belowMedian: number;
+    /** Rounded percentage of the fee against the median, e.g. -14. */
+    belowMedianPercent: number;
+};
+
+/**
+ * Entry prices, one per provider (the "from" price when the offer has a range), so a
+ * provider with two rows counts once — exactly as the median printed in the article.
+ */
+export function auditPriceStats(rows: readonly AuditPriceRow[] = AUDIT_PRICE_ROWS): AuditPriceStats {
+    const perProvider = new Map<string, number>();
+    for (const row of rows) {
+        const value = row.amount ?? row.lowPrice;
+        if (value === undefined) continue;
+        const current = perProvider.get(row.provider);
+        if (current === undefined || value < current) perProvider.set(row.provider, value);
+    }
+
+    const starting = [...perProvider.values()].sort((a, b) => a - b);
+    const middle = Math.floor(starting.length / 2);
+    const median =
+        starting.length % 2 === 0 ? Math.round((starting[middle - 1] + starting[middle]) / 2) : starting[middle];
+    const entries = rows.map((row) => row.amount ?? row.lowPrice).filter((value): value is number => value !== undefined);
+
+    return {
+        starting,
+        median,
+        lowest: Math.min(...entries),
+        highest: Math.max(...entries),
+        ours: perProvider.get('CreativeTrust') ?? OWN_AUDIT_PRICE,
+        belowMedian: (perProvider.get('CreativeTrust') ?? OWN_AUDIT_PRICE) - median,
+        belowMedianPercent: Math.round((((perProvider.get('CreativeTrust') ?? OWN_AUDIT_PRICE) - median) / median) * 100),
+    };
+}
+
+/** The `ItemList` emitted next to the article's `BlogPosting`. */
+export const auditPriceItemList: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Ceny audytu e-commerce w Polsce — ceny wejściowe, netto, sprawdzone ${PRICE_CHECK_LABEL}`,
+    numberOfItems: AUDIT_PRICE_ROWS.length,
+    itemListElement: AUDIT_PRICE_ROWS.map((row, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+            '@type': 'Offer',
+            name: `${row.provider}: ${row.scope}`,
+            url: row.url,
+            ...(row.amount !== undefined
+                ? { price: row.amount, priceCurrency: 'PLN' }
+                : {
+                      priceSpecification: {
+                          '@type': 'PriceSpecification',
+                          priceCurrency: 'PLN',
+                          lowPrice: row.lowPrice,
+                      },
+                  }),
+        },
+    })),
+};
+
 export type SeoLink = {
     href: string;
     title: string;
@@ -69,6 +247,14 @@ type BlogSeoConfig = {
     paragraphs?: ParagraphFix[];
     /** Rendered as H2 + H3 questions and emitted as FAQPage JSON-LD. */
     faq?: FaqSection;
+    /**
+     * ISO date of this overlay's change. Without it the header date and the
+     * `dateModified` in JSON-LD come from the CMS `_updatedAt`, which does not
+     * move when only the overlay changes the page.
+     */
+    dateModified?: string;
+    /** Extra JSON-LD emitted with the post, e.g. the audit-price `ItemList`. */
+    extraSchemas?: Array<Record<string, unknown>>;
 };
 
 type PortableBlock = {
@@ -85,6 +271,45 @@ type BlogPostFields = {
     seoTitle?: string | null;
     seoDescription?: string | null;
     content?: PortableBlock[] | null;
+};
+
+/**
+ * The audit-price table on `/blog/ile-kosztuje-audyt-e-commerce`. Rows, numbers and
+ * the schema come from `audit-prices.ts`, so the prose cannot quote a median the
+ * table does not show.
+ */
+/** 3500 → "3 500": Polish grouping with a plain space, independent of the ICU build. */
+const pl = (value: number): string => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+/** -14 → "−14%": the typographic minus the article uses, not a hyphen. */
+const signedPercent = (value: number): string => `${value < 0 ? '−' : ''}${Math.abs(value)}%`;
+
+const auditPriceSection = (): AuthoredBlock[] => {
+    const stats = auditPriceStats();
+    const source = (url: string) => [{ text: url.replace(/^https?:\/\/(www\.)?/, ''), href: url }];
+
+    return [
+        { h2: 'Ile kosztuje audyt e-commerce w 2026 roku?' },
+        {
+            p: 'Widełki na rynku są szerokie, bo „audyt e-commerce” oznacza dziś trzy różne usługi: przegląd techniczny sklepu, audyt SEO katalogu i audyt biznesowy obejmujący marżę oraz operacje. Cena zależy od tego, którą z nich kupujesz.',
+        },
+        { p: `Ceny sprawdzone ${PRICE_CHECK_LABEL}, netto (wariant wejściowy u każdego dostawcy):` },
+        {
+            table: {
+                head: ['Wykonawca', 'Zakres według opisu dostawcy', 'Cena netto (wejściowa)', 'Źródło'],
+                rows: AUDIT_PRICE_ROWS.map((row) => [row.provider, row.scope, row.price, source(row.url)]),
+            },
+        },
+        {
+            p: 'To nie jest ranking. To punkty odniesienia, żebyś wiedział, gdzie w widełkach stoi oferta, którą dostałeś. Kwoty dotyczą różnych zakresów, więc porównywanie ich wprost jest błędem, do którego wrócę niżej.',
+        },
+        {
+            p: `Mediana cen wejściowych to ${pl(stats.median)} zł. Nasze ${pl(stats.ours)} zł leży ${pl(Math.abs(stats.belowMedian))} zł poniżej mediany (${signedPercent(stats.belowMedianPercent)}). Rozstęp: od ${pl(stats.lowest)} zł do ${pl(stats.highest)} zł wejściowo, a pełne widełki rynkowe sięgają 16 900 zł.`,
+        },
+        {
+            p: 'Nasza cena to 3 000 zł netto za audyt czterech obszarów: sprzedaży i oferty, marży, technologii i danych oraz operacji. Bez dopłat za liczbę pytań i bez rozliczania godzin. Kwota jest odliczana w pierwszym miesiącu stałej współpracy, jeśli ją podejmiesz.',
+        },
+    ];
 };
 
 const blogSeoConfig: Record<string, BlogSeoConfig> = {
@@ -803,16 +1028,45 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
         ],
     },
     'ile-kosztuje-audyt-e-commerce': {
+        // SEO brief 2026-12-09: the article is the page LLMs quote for "ile kosztuje
+        // audyt e-commerce", so the table grew from 3 to 10 offers and every price
+        // now carries its source and the date it was checked. The fee and the
+        // "odliczane w pierwszym miesiącu" rule stay as they were.
+        description:
+            'Audyt e-commerce kosztuje w Polsce od 800 do 14 900 zł netto. Mediana 3 500 zł, nasz audyt 3 000 zł. Ceny 10 ofert sprawdzone 9.12.2026.',
+        dateModified: PRICE_CHECK_DATE,
+        extraSchemas: [auditPriceItemList],
         links: [
             {
                 href: '/uslugi/audyt-e-commerce',
-                title: 'Audyt e-commerce',
+                title: 'Audyt e-commerce 3 000 zł',
                 description: 'Wiesz już, ile kosztuje audyt i co obejmuje. Zobacz, jak wygląda nasz: zakres, cena i termin.',
             },
             {
                 href: '/uslugi/zarzadzanie-e-commerce',
                 title: 'Zarządzanie e-commerce',
                 description: 'Gdy audyt pokaże, że problem jest stały, a nie jednorazowy: prowadzimy sklep za Ciebie.',
+            },
+        ],
+        paragraphs: [
+            {
+                from: 'Audyt e-commerce kosztuje w Polsce od około 3 000 do 16 900 zł netto. Dolna granica to przegląd jednego sklepu z jednym magazynem i kilkoma integracjami, górna to katalog z dziesiątkami tysięcy adresów, wieloma rynkami i historią migracji.',
+                to: `Audyt e-commerce kosztuje w Polsce od ${pl(auditPriceStats().lowest)} do ${pl(auditPriceStats().highest)} zł netto (${AUDIT_PRICE_ROWS.length} ofert, ${auditPriceStats().starting.length} dostawców, sprawdzone ${PRICE_CHECK_LABEL}). Mediana to ${pl(auditPriceStats().median)} zł, a nasz audyt 3 000 zł netto — ${Math.abs(auditPriceStats().belowMedian)} zł poniżej mediany. Dolna granica to przegląd jednego sklepu z jednym magazynem i kilkoma integracjami, górna to katalog z dziesiątkami tysięcy adresów, wieloma rynkami i historią migracji.`,
+            },
+        ],
+        sections: [
+            {
+                replace: 'Ile kosztuje audyt e-commerce w 2026 roku?',
+                blocks: auditPriceSection(),
+            },
+            {
+                beforeHeading: 'Co podnosi cenę audytu e-commerce?',
+                blocks: [
+                    { h2: 'Jak sprawdziliśmy ceny' },
+                    {
+                        p: `Każdą cenę wzięliśmy z cennika na stronie dostawcy, w wariancie wejściowym, netto — ${PRICE_CHECK_LABEL}. Nie porównujemy zakresów jeden do jednego, bo jedna oferta to audyt UX, inna audyt SEO, a inna cały sklep. Kwoty pokazują punkt startowy każdej oferty, nie jej cenę końcową.`,
+                    },
+                ],
             },
         ],
     },
