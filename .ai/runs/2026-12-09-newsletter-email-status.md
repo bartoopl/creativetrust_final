@@ -24,6 +24,8 @@ Po wdrożeniu #71 zapis do newslettera na produkcji nie wysłał ani maila do ze
 
 ## Progress
 
+PR: #72
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: Status maili
@@ -33,4 +35,4 @@ Po wdrożeniu #71 zapis do newslettera na produkcji nie wysłał ani maila do ze
 
 ### Phase 2: Bramka
 
-- [ ] 2.1 typecheck, testy, check:design, build
+- [x] 2.1 typecheck, testy, check:design, build — 50cf434
