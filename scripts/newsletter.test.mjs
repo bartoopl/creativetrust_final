@@ -1,0 +1,57 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { normalizeShopUrl, subscriberConfirmation, teamNotification, validateNewsletterSignup, NEWSLETTER_REPLIES } from '../src/lib/newsletter.ts';
+
+test('a store address is normalised to https without a trailing slash or hash', () => {
+    assert.equal(normalizeShopUrl('sklep.pl'), 'https://sklep.pl');
+    assert.equal(normalizeShopUrl('  WWW.Sklep.PL/ '), 'https://www.sklep.pl');
+    assert.equal(normalizeShopUrl('http://sklep.pl/kategoria/'), 'http://sklep.pl/kategoria');
+    assert.equal(normalizeShopUrl('https://sklep.com.pl/buty?kolor=czarny#top'), 'https://sklep.com.pl/buty?kolor=czarny');
+});
+
+test('anything that is not a public store address is rejected', () => {
+    for (const raw of ['', '   ', 'sklep', 'localhost:3000', 'http://127.0.0.1', 'ftp://sklep.pl', 'javascript:alert(1)', 'https://user:pass@sklep.pl', 'sklep .pl', 'x'.repeat(301) + '.pl', 42, null, undefined]) {
+        assert.equal(normalizeShopUrl(raw), null, String(raw));
+    }
+});
+
+test('a valid signup is accepted with a lower-cased e-mail and the page locale', () => {
+    const result = validateNewsletterSignup({ email: ' Jan@Sklep.PL ', shopUrl: 'sklep.pl', consent: true, locale: 'en' });
+    assert.deepEqual(result, { ok: true, signup: { email: 'jan@sklep.pl', shopUrl: 'https://sklep.pl', locale: 'en' } });
+    const pl = validateNewsletterSignup({ email: 'jan@sklep.pl', shopUrl: 'sklep.pl', consent: true, locale: 'de' });
+    assert.equal(pl.ok && pl.signup.locale, 'pl');
+});
+
+test('the first failing field is reported', () => {
+    assert.deepEqual(validateNewsletterSignup({ email: 'nie-email', shopUrl: 'sklep.pl', consent: true }), { ok: false, error: 'email' });
+    assert.deepEqual(validateNewsletterSignup({ email: '<b>x</b>@sklep.pl', shopUrl: 'sklep.pl', consent: true }), { ok: false, error: 'email' });
+    assert.deepEqual(validateNewsletterSignup({ email: 'jan@sklep.pl', shopUrl: 'localhost', consent: true }), { ok: false, error: 'shopUrl' });
+    assert.deepEqual(validateNewsletterSignup({ email: 'jan@sklep.pl', shopUrl: 'sklep.pl', consent: 'true' }), { ok: false, error: 'consent' });
+    assert.deepEqual(validateNewsletterSignup(null), { ok: false, error: 'email' });
+});
+
+test('every error has a reply in both languages', () => {
+    for (const locale of ['pl', 'en']) {
+        for (const key of ['spam', 'email', 'shopUrl', 'consent', 'failed', 'sent']) {
+            assert.ok(NEWSLETTER_REPLIES[locale][key], `${locale}.${key}`);
+        }
+    }
+});
+
+test('the team e-mail names the store to audit and the three-problem scope', () => {
+    const { subject, text } = teamNotification({ email: 'jan@sklep.pl', shopUrl: 'https://sklep.pl', locale: 'pl' }, '/');
+    assert.match(subject, /^\[Newsletter\] .*https:\/\/sklep\.pl$/);
+    assert.match(text, /jan@sklep\.pl/);
+    assert.match(text, /3 widoczne problemy/);
+    assert.match(teamNotification({ email: 'a@b.co', shopUrl: 'https://b.co', locale: 'en' }, '/en').subject, /^\[EN\] /);
+});
+
+test('the subscriber confirmation follows the locale and promises the mini-audit', () => {
+    const pl = subscriberConfirmation({ email: 'jan@sklep.pl', shopUrl: 'https://sklep.pl', locale: 'pl' });
+    assert.match(pl.text, /https:\/\/sklep\.pl/);
+    assert.match(pl.text, /3 widoczne problemy/);
+    assert.match(pl.text, /wypiszesz/);
+    const en = subscriberConfirmation({ email: 'a@b.co', shopUrl: 'https://b.co', locale: 'en' });
+    assert.match(en.text, /3 visible problems/);
+    assert.match(en.text, /unsubscribe/);
+});
