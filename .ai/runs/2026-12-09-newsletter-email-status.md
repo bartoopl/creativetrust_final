@@ -28,8 +28,8 @@ Po wdrożeniu #71 zapis do newslettera na produkcji nie wysłał ani maila do ze
 
 ### Phase 1: Status maili
 
-- [ ] 1.1 Pola statusu maili w kolekcji i migracja
-- [ ] 1.2 Zapis wyniku wysyłki w `/api/newsletter` z testami
+- [x] 1.1 Pola statusu maili w kolekcji i migracja — 0113c95
+- [x] 1.2 Zapis wyniku wysyłki w `/api/newsletter` z testami — 50cf434
 
 ### Phase 2: Bramka
 
