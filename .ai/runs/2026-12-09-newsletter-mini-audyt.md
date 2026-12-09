@@ -45,6 +45,8 @@ Dodać na stronie zapis do newslettera e-commerce (nowości, gospodarka, rynek e
 
 ## Progress
 
+PR: #71
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: Logika i API
@@ -60,4 +62,4 @@ Dodać na stronie zapis do newslettera e-commerce (nowości, gospodarka, rynek e
 
 ### Phase 3: Bramka
 
-- [ ] 3.1 typecheck, testy, lint, check:design, build
+- [x] 3.1 typecheck, testy, lint, check:design, build — 3e42442
