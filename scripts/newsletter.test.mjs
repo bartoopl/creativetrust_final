@@ -68,3 +68,13 @@ test('subscribers live in an editors-only Payload collection with a migration', 
     assert.ok(name, 'migration registered in src/migrations/index.ts');
     assert.match(read(`src/migrations/${name}.ts`), /CREATE UNIQUE INDEX "newsletter_subscribers_email_idx"/);
 });
+
+test('the API route validates, saves to the CMS and keeps a signup when the database fails', async () => {
+    const { readFileSync } = await import('node:fs');
+    const route = readFileSync(new URL('../src/app/api/newsletter/route.ts', import.meta.url), 'utf8');
+    assert.match(route, /validateAntispam\(/);
+    assert.match(route, /validateNewsletterSignup\(data\)/);
+    assert.match(route, /collection: 'newsletter-subscribers'/);
+    assert.match(route, /if \(!saved && !notified\)/);
+    assert.doesNotMatch(route, /console\.(log|error)\([^)]*signup\.email/);
+});
