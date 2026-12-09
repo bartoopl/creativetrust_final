@@ -8,6 +8,7 @@ import HomeVoices from './HomeVoices';
 import HomeClosing from './HomeClosing';
 import HomeCases from './HomeCases';
 import HomeBlog from './HomeBlog';
+import HomeNewsletter from './HomeNewsletter';
 import type { Locale } from '@/lib/i18n';
 
 /**
@@ -26,6 +27,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <HomeCases locale={locale} />
             <HomeVoices locale={locale} />
             <HomeBlog locale={locale} />
+            <HomeNewsletter locale={locale} />
             <HomeClosing locale={locale} />
         </div>
     );

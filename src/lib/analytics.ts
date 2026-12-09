@@ -65,7 +65,7 @@ gtag('consent', 'default', {
 })();
 `;
 
-export type LeadSource = 'contact_form' | 'landing_form' | 'email_click' | 'phone_click';
+export type LeadSource = 'contact_form' | 'landing_form' | 'newsletter' | 'email_click' | 'phone_click';
 
 export type ContactMethod = 'phone' | 'email';
 

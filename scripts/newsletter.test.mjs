@@ -78,3 +78,36 @@ test('the API route validates, saves to the CMS and keeps a signup when the data
     assert.match(route, /if \(!saved && !notified\)/);
     assert.doesNotMatch(route, /console\.(log|error)\([^)]*signup\.email/);
 });
+
+test('the homepage shows the newsletter section before the closing call to action', async () => {
+    const { readFileSync } = await import('node:fs');
+    const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+    const page = read('src/components/home/HomePage.tsx');
+    assert.ok(page.indexOf('<HomeNewsletter') > page.indexOf('<HomeBlog'), 'after the blog');
+    assert.ok(page.indexOf('<HomeNewsletter') < page.indexOf('<HomeClosing'), 'before the closing');
+    assert.match(read('src/components/home/HomeNewsletter.tsx'), /id="newsletter"/);
+});
+
+test('the form needs consent and reports a lead only after the API confirms the signup', async () => {
+    const { readFileSync } = await import('node:fs');
+    const form = readFileSync(new URL('../src/components/home/NewsletterForm.tsx', import.meta.url), 'utf8');
+    assert.match(form, /type="checkbox"[\s\S]*?required/);
+    assert.match(form, /fetch\('\/api\/newsletter'/);
+    const confirmed = form.indexOf('if (!response.ok || !data.success)');
+    const tracked = form.indexOf("trackFormLead('newsletter', 'newsletter_mini_audit')");
+    assert.ok(confirmed > -1 && tracked > confirmed);
+});
+
+test('the section copy promises the 3-problem mini-audit in both languages', async () => {
+    const { newsletterCopy } = await import('../src/components/home/newsletter-copy.ts');
+    for (const locale of ['pl', 'en']) {
+        const t = newsletterCopy[locale];
+        assert.equal(t.report.items.length, 3, locale);
+        assert.equal(t.title[1], '3 problem' + (locale === 'pl' ? 'y' : 's'));
+        assert.match(t.form.sentBody, /\{shop\}/, locale);
+        // Copy crosses the server/client boundary: plain data only.
+        assert.ok(Object.values(t.form).every((v) => typeof v !== 'function'), locale);
+    }
+    assert.equal(newsletterCopy.pl.form.policy.href, '/polityka-prywatnosci');
+    assert.equal(newsletterCopy.en.form.policy.href, '/en/privacy-policy');
+});
