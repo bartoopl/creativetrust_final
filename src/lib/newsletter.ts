@@ -127,3 +127,24 @@ Zespół CreativeTrust
 `,
     };
 }
+
+const MAX_ERROR = 500;
+
+/**
+ * Short, CMS-safe description of a failed send: nodemailer's code, the SMTP command and the
+ * server's reply (e.g. `EAUTH · AUTH PLAIN · 535 5.7.8 Authentication failed`). Never includes credentials.
+ */
+export function describeEmailError(error: unknown): string {
+    if (!error || typeof error !== 'object') return String(error ?? 'Nieznany błąd').slice(0, MAX_ERROR);
+    const e = error as { code?: unknown; command?: unknown; response?: unknown; message?: unknown };
+    const parts = [e.code, e.command, e.response ?? e.message]
+        .filter((part): part is string | number => (typeof part === 'string' && part.trim() !== '') || typeof part === 'number')
+        .map((part) => String(part).trim());
+    return (parts.length ? parts.join(' · ') : 'Nieznany błąd').slice(0, MAX_ERROR);
+}
+
+/** Names the missing SMTP variables, or null when the minimum (server, user, password) is set. */
+export function smtpConfigProblem(env: Record<string, string | undefined>): string | null {
+    const missing = ['EMAIL_SERVER', 'EMAIL_USER', 'EMAIL_PASSWORD'].filter((key) => !env[key]?.trim());
+    return missing.length ? `Brak konfiguracji SMTP na serwerze: ${missing.join(', ')}` : null;
+}
