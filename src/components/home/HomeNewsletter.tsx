@@ -19,9 +19,9 @@ export default function HomeNewsletter({ locale }: { locale: Locale }) {
 
                 <div className="grid w-full grid-cols-1 gap-1 lg:grid-cols-2">
                     <figure className="ct-frame flex flex-col" style={{ margin: 0 }} aria-label={t.report.label}>
-                        <div className="flex items-center justify-between gap-4" style={{ padding: '14px 20px', borderBottom: '1px solid var(--line)', background: 'var(--bg)' }}>
-                            <span className="ct-mono" style={{ fontSize: 13, color: 'var(--muted)' }}>{t.report.title}</span>
-                            <span className="ct-mono" style={{ fontSize: 12, color: 'var(--accent)' }}>● {t.report.badge}</span>
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1" style={{ padding: '14px 20px', borderBottom: '1px solid var(--line)', background: 'var(--bg)' }}>
+                            <span className="ct-mono" style={{ fontSize: 13, color: 'var(--muted)', whiteSpace: 'nowrap' }}>{t.report.title}</span>
+                            <span className="ct-mono" style={{ fontSize: 12, color: 'var(--accent)', whiteSpace: 'nowrap' }}>● {t.report.badge}</span>
                         </div>
                         <ol className="flex flex-col" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                             {t.report.items.map((item) => (
