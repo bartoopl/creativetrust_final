@@ -12,7 +12,7 @@ export const NewsletterSubscribers: CollectionConfig = {
     admin: {
         group: 'Newsletter',
         useAsTitle: 'email',
-        defaultColumns: ['email', 'shopUrl', 'auditStatus', 'locale', 'createdAt'],
+        defaultColumns: ['email', 'shopUrl', 'auditStatus', 'teamEmailSentAt', 'createdAt'],
         description: 'Zapisy z sekcji newslettera na stronie głównej. Każdy zapis to prośba o darmowy mini-audyt sklepu (3 widoczne problemy).',
     },
     access: { read: editorsOnly, create: editorsOnly, update: editorsOnly, delete: editorsOnly },
@@ -45,5 +45,15 @@ export const NewsletterSubscribers: CollectionConfig = {
         { name: 'consentAt', label: 'Zgoda na newsletter', type: 'date', required: true, admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
         { name: 'sourcePage', label: 'Strona zapisu', type: 'text', admin: { readOnly: true } },
         { name: 'notes', label: 'Notatki z audytu', type: 'textarea' },
+        {
+            type: 'collapsible',
+            label: 'Wysyłka maili',
+            admin: { initCollapsed: false, description: 'Wynik ostatniego zapisu. Puste daty i treść błędu = mail nie wyszedł; sprawdź zmienne EMAIL_* na serwerze.' },
+            fields: [
+                { name: 'teamEmailSentAt', label: 'Powiadomienie do zespołu wysłane', type: 'date', admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
+                { name: 'confirmationSentAt', label: 'Potwierdzenie do subskrybenta wysłane', type: 'date', admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
+                { name: 'emailError', label: 'Błąd wysyłki', type: 'textarea', admin: { readOnly: true } },
+            ],
+        },
     ],
 };
