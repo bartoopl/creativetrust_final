@@ -66,9 +66,9 @@ Give Google service-intent pages for "audyt sklepu internetowego": three new ser
 
 ### Phase 2: Linkowanie i nawigacja
 
-- [ ] 2.1 Audyt e-commerce: RelatedLinks, contextual paragraph, bridging FAQ
-- [ ] 2.2 Service navigation entries
-- [ ] 2.3 Blog checklist links and cluster link tests
+- [x] 2.1 Audyt e-commerce: RelatedLinks, contextual paragraph, bridging FAQ — 6f82a47
+- [x] 2.2 Service navigation entries — 4cd8bf4
+- [x] 2.3 Blog checklist links and cluster link tests — 9870077
 
 ### Phase 3: Weryfikacja
 
