@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import { SITE_URL } from '@/lib/schema';
+import { localeOpenGraph } from '@/lib/i18n';
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
         description: 'Audyt sklepu, zarządzanie e-commerce z zewnątrz oraz budowa sklepów i stron internetowych w jednym zespole.',
         url: SITE_URL,
         siteName: 'CreativeTrust',
-        locale: 'pl_PL',
+        ...localeOpenGraph('pl'),
         type: 'website',
     },
     twitter: {

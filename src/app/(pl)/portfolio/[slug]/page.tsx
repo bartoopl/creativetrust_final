@@ -10,6 +10,7 @@ import SchemaScript from '@/components/SchemaScript';
 import { GalleryTrigger, ProjectGallery } from '@/components/ProjectGallery';
 import { Project, ImageWithCaption, Technology } from '@/types';
 import { SITE_URL, buildBreadcrumbSchema, buildCreativeWorkSchema } from '@/lib/schema';
+import { selfAlternates } from '@/lib/i18n';
 import { portableTextToPlainText, type PortableTextBlock } from '@/lib/markdown/portable-text';
 import { projectCategories, projectSummary, projectTechnologies } from '@/lib/markdown/portfolio';
 import { servicesForCategories } from '@/lib/portfolio-services';
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         title: `${title} | Portfolio`,
         description,
         alternates: {
-            canonical: url,
+            ...selfAlternates(`/portfolio/${slug}`, SITE_URL),
             types: { 'text/markdown': `${url}.md` },
         },
         openGraph: {
