@@ -193,6 +193,146 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             p('Szerszy zakres, w tym integracje CRM i AI w kampaniach, opisujemy na stronie usługi ', { text: 'marketing automation dla firm', href: '/uslugi/marketing-automation' }, '.'),
         ]),
     },
+    // SEO expansion (2026-12-12): ranks 27–57 for „clarity” / „microsoft clarity”.
+    // The body leaves the CMS: answer first, table, FAQ, audit CTA.
+    clarity: {
+        headline: 'Microsoft Clarity – co to jest i jak działa?',
+        shortDescription: 'Microsoft Clarity to darmowe narzędzie do analizy zachowań użytkowników: mapy cieplne, nagrania sesji i sygnały frustracji.',
+        seoDescription:
+            'Microsoft Clarity – co to jest i jak działa? Mapy cieplne, nagrania sesji, rage clicks, instalacja krok po kroku i porównanie z Google Analytics 4.',
+        content: portableText([
+            p(
+                'Microsoft Clarity to darmowe narzędzie Microsoftu do analizy zachowań użytkowników na stronie internetowej. Pokazuje, gdzie ludzie klikają, jak daleko przewijają i w którym miejscu się gubią – za pomocą map cieplnych, nagrań sesji i automatycznie wykrywanych sygnałów frustracji, takich jak rage clicks.',
+            ),
+            p(
+                'Clarity nie zastępuje klasycznej analityki. Google Analytics odpowiada na pytanie „ile i skąd”, a Clarity na pytanie „dlaczego”: pozwala zobaczyć, co dokładnie robił użytkownik, zanim opuścił stronę albo porzucił formularz.',
+            ),
+
+            h2('Co to jest Microsoft Clarity'),
+            p(
+                'Clarity to narzędzie z grupy analityki behawioralnej (ang. behavioral analytics). Zbiera dane o interakcjach na stronie – kliknięciach, ruchach przewijania, przejściach między podstronami – i prezentuje je w formie wizualnej, zamiast samych liczb w tabelach. Działa w przeglądarce, po dodaniu krótkiego skryptu śledzącego do kodu strony.',
+            ),
+            p('Najczęściej korzystają z niego:'),
+            bullet({ text: 'właściciele sklepów internetowych', strong: true }, ' – żeby zobaczyć, gdzie klienci utykają na karcie produktu, w koszyku i w checkoutcie,'),
+            bullet({ text: 'zespoły marketingu', strong: true }, ' – żeby sprawdzić, czy landing page z kampanii prowadzi użytkownika do formularza,'),
+            bullet({ text: 'projektanci UX i deweloperzy', strong: true }, ' – żeby znaleźć elementy, które wyglądają na klikalne, ale nie działają, oraz błędy widoczne tylko na części urządzeń.'),
+
+            h2('Jak działa Microsoft Clarity'),
+            p(
+                'Po zainstalowaniu skryptu Clarity zapisuje przebieg wizyt: co użytkownik widział, w co kliknął, jak przewijał i gdzie zakończył sesję. Dane trafiają do panelu projektu, gdzie można je oglądać w trzech głównych widokach: pulpicie z podsumowaniem, mapach cieplnych i nagraniach. Dane można filtrować, np. po urządzeniu, źródle ruchu, kraju, adresie podstrony albo po tym, czy w sesji wystąpił sygnał frustracji.',
+            ),
+            p(
+                'Domyślnie Clarity maskuje treści wpisywane w pola formularzy, więc w nagraniach nie widać haseł, adresów e-mail ani danych do płatności. Poziom maskowania można zaostrzyć dla całej strony albo wybranych elementów.',
+            ),
+
+            h2('Najważniejsze funkcje Clarity'),
+            h3('Mapy cieplne (heatmaps)'),
+            p(
+                'Mapa kliknięć pokazuje, które elementy przyciągają najwięcej kliknięć, a mapa przewijania – do którego miejsca dociera dana część odwiedzających. Na mapach od razu widać, czy najważniejsza treść i przycisk CTA są w ogóle oglądane oraz czy użytkownicy klikają w elementy, które nie są linkami.',
+            ),
+            h3('Nagrania sesji'),
+            p(
+                'Nagranie odtwarza wizytę konkretnego użytkownika krok po kroku: ruch kursora, kliknięcia, przewijanie i przejścia między podstronami. To najszybszy sposób, żeby zrozumieć, dlaczego ktoś porzucił koszyk albo nie wysłał formularza – zamiast zgadywać na podstawie samych wskaźników.',
+            ),
+            h3('Sygnały frustracji: rage clicks, dead clicks, quick backs'),
+            p(
+                'Clarity automatycznie oznacza sesje, w których wystąpiły typowe objawy problemów. Rage clicks to wielokrotne, szybkie klikanie w ten sam element, dead clicks – kliknięcia, po których nic się nie dzieje, a quick backs – szybki powrót z podstrony, która nie spełniła oczekiwań. Do tego dochodzi nadmierne przewijanie i błędy JavaScript. Filtrując nagrania po tych sygnałach, w kilka minut trafiasz na sesje, które warto obejrzeć w pierwszej kolejności.',
+            ),
+            h3('Pulpit i segmenty'),
+            p(
+                'Pulpit zbiera najważniejsze metryki zachowań w jednym miejscu, a segmenty pozwalają zapisać filtry, do których wracasz regularnie, np. „użytkownicy mobilni z kampanii Google Ads, którzy weszli do koszyka”.',
+            ),
+
+            h2('Microsoft Clarity a Google Analytics 4'),
+            p(
+                'Oba narzędzia się uzupełniają i najlepiej działają razem. ',
+                { text: 'Google Analytics', href: '/baza-wiedzy/google-analytics' },
+                ' mierzy ruch, źródła i konwersje, a Clarity pokazuje zachowanie, które za tymi liczbami stoi. Clarity można połączyć z GA4, żeby z poziomu nagrań widzieć kontekst z analityki.',
+            ),
+            table(
+                ['Kryterium', 'Microsoft Clarity', 'Google Analytics 4'],
+                ['Główne pytanie', 'Dlaczego użytkownik zachował się tak, a nie inaczej?', 'Ilu użytkowników, skąd przyszli i ile było konwersji?'],
+                ['Rodzaj danych', 'Jakościowe: mapy cieplne, nagrania, sygnały frustracji', 'Ilościowe: zdarzenia, sesje, konwersje, przychód'],
+                ['Typowe zastosowanie', 'Diagnoza problemów UX na konkretnych podstronach', 'Ocena kanałów marketingowych i wyników sprzedaży'],
+                ['Nagrania sesji', 'Tak', 'Nie'],
+                ['Atrybucja kampanii', 'Podstawowe filtry źródła ruchu', 'Pełne raporty pozyskania i atrybucji'],
+                ['Koszt', 'Bezpłatne', 'Bezpłatna wersja standardowa, płatna GA4 360'],
+            ),
+            p(
+                'W praktyce schemat pracy wygląda tak: w GA4 znajdujesz podstronę lub krok ścieżki, na którym spada konwersja, a w Clarity oglądasz nagrania i mapy cieplne tej podstrony, żeby zrozumieć przyczynę.',
+            ),
+
+            h2('Jak zainstalować Microsoft Clarity'),
+            numbered('Zaloguj się na clarity.microsoft.com kontem Microsoft, Google lub Facebook i utwórz nowy projekt z adresem strony.'),
+            numbered(
+                'Dodaj kod śledzący: wklej skrypt do sekcji <head> strony, użyj ',
+                { text: 'Google Tag Managera', href: '/baza-wiedzy/google-tag-manager' },
+                ' albo gotowej integracji dla swojej platformy (np. wtyczki do WordPressa).',
+            ),
+            numbered('Skonfiguruj zgodę na cookies: w Unii Europejskiej Clarity powinno zbierać dane zgodnie z wyborem użytkownika w banerze zgód, tak jak pozostałe narzędzia analityczne.'),
+            numbered('Ustaw maskowanie treści, jeśli na stronie pojawiają się dane osobowe poza polami formularzy.'),
+            numbered('Połącz projekt z Google Analytics 4 i odczekaj, aż pojawią się pierwsze nagrania – zwykle to kwestia kilku godzin od wdrożenia.'),
+
+            h2('Jak analizować dane z Clarity'),
+            p('Najwięcej daje praca z konkretnym pytaniem zamiast oglądania przypadkowych nagrań:'),
+            bullet({ text: 'Zacznij od podstron z pieniędzmi', strong: true }, ' – karta produktu, koszyk, checkout, formularz kontaktowy, landing page z kampanii.'),
+            bullet({ text: 'Filtruj po sygnałach frustracji', strong: true }, ' – sesje z rage clicks i dead clicks najszybciej pokazują błędy i mylące elementy.'),
+            bullet({ text: 'Porównuj urządzenia', strong: true }, ' – mapa przewijania na telefonie często wygląda zupełnie inaczej niż na komputerze.'),
+            bullet({ text: 'Zapisuj wnioski jako hipotezy', strong: true }, ' – np. „użytkownicy nie widzą kosztów dostawy przed koszykiem” – i sprawdzaj je zmianą na stronie.'),
+            bullet({ text: 'Wracaj po zmianie', strong: true }, ' – porównaj mapy i sygnały frustracji przed i po wdrożeniu poprawki.'),
+            p(
+                'Typowe problemy, które wychodzą w nagraniach, opisujemy w artykule ',
+                { text: 'dlaczego klienci porzucają koszyki i jak temu zapobiec', href: '/blog/dlaczego-klienci-porzucaja-koszyki-i-jak-temu-zapobiec' },
+                ', a pełną listę kontrolną UX – w ',
+                { text: 'checkliście audytu UX sklepu internetowego', href: '/blog/audyt-ux-sklepu-internetowego-checklista' },
+                '.',
+            ),
+
+            h2('Zalety i ograniczenia Clarity'),
+            h3('Zalety'),
+            bullet('Narzędzie jest bezpłatne, więc można je wdrożyć bez budżetu i bez zobowiązań.'),
+            bullet('Mapy cieplne i nagrania w jednym panelu, bez łączenia kilku usług.'),
+            bullet('Automatyczne wykrywanie sygnałów frustracji skraca czas szukania problemów.'),
+            bullet('Proste wdrożenie: skrypt, Google Tag Manager albo gotowa integracja.'),
+            h3('Ograniczenia'),
+            bullet('To nie jest narzędzie do atrybucji i raportowania sprzedaży – do tego potrzebujesz GA4 lub danych ze sklepu.'),
+            bullet('Nagrania pokazują zachowanie, ale nie powód podany przez użytkownika; wnioski trzeba weryfikować zmianą i pomiarem.'),
+            bullet('Wymaga poprawnie skonfigurowanej zgody na cookies i przemyślanego maskowania danych.'),
+            bullet('Przy dużym ruchu bez planu analizy łatwo utonąć w nagraniach – potrzebne są segmenty i konkretne pytania.'),
+
+            h2('Clarity w audycie sklepu internetowego'),
+            p(
+                'Dane z Clarity są jednym ze źródeł, z których korzystamy w ',
+                { text: 'audycie e-commerce', href: '/uslugi/audyt-e-commerce' },
+                '. Łączymy je z analityką, danymi o zamówieniach i przeglądem zaplecza sklepu, żeby wskazać, gdzie sklep traci sprzedaż i co naprawić najpierw. Audyt kosztuje 3 000 zł netto, a raport z roadmapą dostajesz w 5–7 dni roboczych. Po Twojej stronie są 2 godziny wywiadu i nadanie dostępów w trybie tylko do odczytu – resztę pracy wykonujemy my.',
+            ),
+            p(
+                'Jeśli Clarity nie jest jeszcze wdrożone, w ramach audytu wskazujemy, jak je skonfigurować, żeby kolejne decyzje o zmianach na stronie opierały się na obserwacji zachowań, a nie na przeczuciu.',
+            ),
+
+            h2('FAQ'),
+            h3('Czy Microsoft Clarity jest darmowe?'),
+            p('Tak. Microsoft Clarity jest bezpłatne – mapy cieplne, nagrania sesji i sygnały frustracji są dostępne bez wykupywania planu.'),
+            h3('Czy Clarity spowalnia stronę?'),
+            p(
+                'Skrypt Clarity ładuje się asynchronicznie, więc nie blokuje wyświetlania treści. Jak każdy dodatkowy skrypt zewnętrzny warto go jednak uwzględnić przy pomiarze szybkości strony i ładować przez menedżer tagów lub po uzyskaniu zgody.',
+            ),
+            h3('Czy Microsoft Clarity jest zgodne z RODO?'),
+            p(
+                'Clarity może być używane zgodnie z RODO, jeśli zbiera dane po wyrażeniu zgody na cookies analityczne, ma włączone maskowanie danych osobowych, a polityka prywatności strony informuje o jego użyciu. Ostateczną ocenę zgodności warto skonsultować z osobą odpowiedzialną za ochronę danych w firmie.',
+            ),
+            h3('Czym Clarity różni się od Hotjara?'),
+            p(
+                'Oba narzędzia oferują mapy cieplne i nagrania sesji. Clarity jest w pełni bezpłatne i skupia się na analizie zachowań, a Hotjar ma płatne plany i dodatkowe moduły, np. ankiety i wywiady z użytkownikami. Wybór zależy od tego, czy potrzebujesz tylko obserwacji zachowań, czy także bezpośredniego feedbacku.',
+            ),
+            h3('Czy Clarity zastąpi Google Analytics?'),
+            p(
+                'Nie. Clarity pokazuje, jak użytkownicy zachowują się na stronie, ale nie zastępuje raportów o źródłach ruchu, konwersjach i przychodzie. Najlepiej używać obu narzędzi razem i połączyć je ze sobą.',
+            ),
+            h3('Jak szybko pojawiają się dane w Clarity?'),
+            p('Pierwsze nagrania pojawiają się zwykle w ciągu kilku godzin od poprawnego wdrożenia skryptu. Mapy cieplne nabierają wartości, gdy podstrona zbierze więcej wizyt.'),
+        ]),
+    },
     cps: {
         headline: 'CPS (Cost Per Sale) – co to jest i jak obliczyć',
         seoDescription:
