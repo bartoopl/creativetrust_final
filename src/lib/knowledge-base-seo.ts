@@ -18,7 +18,14 @@ type Block = {
     children: Array<{ _type: 'span'; _key: string; text: string; marks: string[] }>;
 };
 
-type Draft = { style: string; listItem?: 'bullet' | 'number'; parts: Inline[] };
+type TableCell = { spans: Array<{ _type: 'span'; _key: string; text: string; marks: string[] }>; markDefs: Block['markDefs'] };
+
+/** GFM-style table, rendered by PortableTextContent and the Markdown twin. */
+type Table = { _type: 'table'; _key: string; head: TableCell[]; rows: TableCell[][] };
+
+type Draft =
+    | { style: string; listItem?: 'bullet' | 'number'; parts: Inline[] }
+    | { table: { head: Inline[][]; rows: Inline[][][] } };
 
 /** A contextual paragraph placed before an existing block (matched on its text). */
 type LinkInsert = { beforeText: string; blocks: Draft[] };
@@ -29,7 +36,7 @@ type KnowledgeBaseOverride = {
     seoTitle?: string;
     seoDescription?: string;
     /** Replaces the CMS body entirely. */
-    content?: Block[];
+    content?: Array<Block | Table>;
     /**
      * Contextual paragraphs injected into the body (CMS or `content` above), matched
      * on the text of the block they precede. Used for a single core link per entry
@@ -43,22 +50,41 @@ const h3 = (text: string): Draft => ({ style: 'h3', parts: [text] });
 const p = (...parts: Inline[]): Draft => ({ style: 'normal', parts });
 const bullet = (...parts: Inline[]): Draft => ({ style: 'normal', listItem: 'bullet', parts });
 const numbered = (...parts: Inline[]): Draft => ({ style: 'normal', listItem: 'number', parts });
+/** One cell is a string or inline parts (links, bold). */
+const table = (head: Array<Inline | Inline[]>, ...rows: Array<Array<Inline | Inline[]>>): Draft => {
+    const cell = (value: Inline | Inline[]): Inline[] => (Array.isArray(value) ? value : [value]);
+    return { table: { head: head.map(cell), rows: rows.map((row) => row.map(cell)) } };
+};
+
+/** Inline parts → spans + the link definitions they point at; `key` keeps both unique. */
+function inline(parts: Inline[], key: string): TableCell {
+    const markDefs: Block['markDefs'] = [];
+    const spans = parts.map((part, spanIndex) => {
+        const value = typeof part === 'string' ? { text: part } : part;
+        const marks: string[] = value.strong ? ['strong'] : [];
+        if (value.href) {
+            const linkKey = `l${key}-${spanIndex}`;
+            markDefs.push({ _key: linkKey, _type: 'link', href: value.href });
+            marks.push(linkKey);
+        }
+        return { _type: 'span' as const, _key: `s${key}-${spanIndex}`, text: value.text, marks };
+    });
+    return { spans, markDefs };
+}
 
 /** Portable Text needs stable keys; position in the entry is enough for static content. */
-function portableText(drafts: Draft[]): Block[] {
-    return drafts.map(({ style, listItem, parts }, index) => {
-        const markDefs: Block['markDefs'] = [];
-        const children = parts.map((part, spanIndex) => {
-            const inline = typeof part === 'string' ? { text: part } : part;
-            const marks: string[] = inline.strong ? ['strong'] : [];
-            if (inline.href) {
-                const key = `l${index}-${spanIndex}`;
-                markDefs.push({ _key: key, _type: 'link', href: inline.href });
-                marks.push(key);
-            }
-            return { _type: 'span' as const, _key: `s${index}-${spanIndex}`, text: inline.text, marks };
-        });
-        return { _type: 'block', _key: `b${index}`, style, ...(listItem ? { listItem, level: 1 } : {}), markDefs, children };
+function portableText(drafts: Draft[]): Array<Block | Table> {
+    return drafts.map((draft, index) => {
+        if ('table' in draft) {
+            return {
+                _type: 'table',
+                _key: `b${index}`,
+                head: draft.table.head.map((cell, cellIndex) => inline(cell, `${index}h${cellIndex}`)),
+                rows: draft.table.rows.map((row, rowIndex) => row.map((cell, cellIndex) => inline(cell, `${index}r${rowIndex}c${cellIndex}`))),
+            };
+        }
+        const { spans: children, markDefs } = inline(draft.parts, String(index));
+        return { _type: 'block', _key: `b${index}`, style: draft.style, ...(draft.listItem ? { listItem: draft.listItem, level: 1 } : {}), markDefs, children };
     });
 }
 
@@ -368,13 +394,21 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
     },
 };
 
-const blockText = (block: Block) => (block.children ?? []).map((child) => child.text ?? '').join('').replace(/\s+/g, ' ').trim();
+type Content = Block | Table;
 
-const hasLink = (content: Block[], href: string) => content.some((block) => (block.markDefs ?? []).some((mark) => mark.href === href));
+const blockText = (block: Content) =>
+    ('children' in block ? block.children : []).map((child) => child.text ?? '').join('').replace(/\s+/g, ' ').trim();
+
+/** Every link in a block, table cells included. */
+const linksOf = (block: Content) =>
+    'children' in block ? block.markDefs ?? [] : [...block.head, ...block.rows.flat()].flatMap((cell) => cell.markDefs ?? []);
+
+const hasLink = (content: Content[], href: string) => content.some((block) => linksOf(block).some((mark) => mark.href === href));
 
 /** Renames generated keys so an insert never collides with the CMS block keys. */
-function rekey(blocks: Block[], prefix: string): Block[] {
+function rekey(blocks: Content[], prefix: string): Content[] {
     return blocks.map((block, index) => {
+        if (!('children' in block)) return { ...block, _key: `${prefix}-b${index}` };
         const renamed = new Map((block.markDefs ?? []).map((mark) => [mark._key, `${prefix}-${mark._key}`]));
         return {
             ...block,
@@ -390,12 +424,12 @@ function rekey(blocks: Block[], prefix: string): Block[] {
 }
 
 /** Inserts each paragraph before the block whose text it names; unknown text or an existing link is skipped. */
-function applyInserts(content: Block[] | null | undefined, inserts: LinkInsert[], prefix: string): Block[] | null | undefined {
+function applyInserts(content: Content[] | null | undefined, inserts: LinkInsert[], prefix: string): Content[] | null | undefined {
     if (!Array.isArray(content)) return content;
     let result = content;
     inserts.forEach((insert, index) => {
         const blocks = rekey(portableText(insert.blocks), `${prefix}-i${index}`);
-        const hrefs = blocks.flatMap((block) => (block.markDefs ?? []).map((mark) => mark.href));
+        const hrefs = blocks.flatMap((block) => linksOf(block).map((mark) => mark.href));
         if (hrefs.some((href) => hasLink(result, href))) return;
         const before = insert.beforeText.replace(/\s+/g, ' ').trim();
         const at = result.findIndex((block) => blockText(block) === before);
@@ -412,7 +446,7 @@ export function applyKnowledgeBaseSeo<T extends object>(slug: string, entry: T |
     const { inserts = [], ...fields } = override;
     // Inserts work on the body that will actually render: an override body when set,
     // otherwise the CMS body. `content` stays the CMS one when there is nothing to add.
-    const base = fields.content ?? (entry as { content?: Block[] }).content;
+    const base = fields.content ?? (entry as { content?: Content[] }).content;
     const content = inserts.length ? applyInserts(base, inserts, `kb-${slug}`) : fields.content;
     return { ...entry, ...fields, ...(content ? { content } : {}) };
 }

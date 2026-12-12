@@ -90,3 +90,12 @@ test('ssl stops competing with the article for „co to jest ssl”', () => {
     const words = entry.content.flatMap((block) => text(block).split(/\s+/)).length;
     assert.ok(words < 200, `a glossary definition, not a second article: ${words} words`);
 });
+
+test('the entry page emits FAQPage from the visible FAQ section', async () => {
+    const { extractFaq } = await import('../src/lib/faq.ts');
+    const { content } = applyKnowledgeBaseSeo('google-analytics', sanityEntry);
+    assert.ok(extractFaq(content).length >= 2);
+    const { readFile } = await import('node:fs/promises');
+    const page = await readFile(new URL('../src/app/(pl)/baza-wiedzy/[slug]/page.tsx', import.meta.url), 'utf8');
+    assert.match(page, /buildFaqSchema\(faqItems\)/);
+});
