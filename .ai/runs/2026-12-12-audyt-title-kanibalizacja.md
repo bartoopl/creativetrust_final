@@ -61,6 +61,8 @@ linki kontekstowe wysoko w treści.
 
 ## Progress
 
+PR: #78
+
 - [x] Phase 1 — title strony usługi
 - [x] Phase 2 — title posta checklistowego
 - [x] Phase 3 — linki kontekstowe
