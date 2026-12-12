@@ -11,6 +11,7 @@ import BlogPostCard from '@/components/BlogPostCard';
 import SchemaScript from '@/components/SchemaScript';
 import { resolveAuthor } from '@/lib/authors';
 import { SITE_URL, buildBreadcrumbSchema, buildProfilePageSchema } from '@/lib/schema';
+import { selfAlternates } from '@/lib/i18n';
 
 // Rendered on request from cached CMS data (src/lib/cms.ts); saving in the
 // admin refreshes it immediately, otherwise it is re-read hourly.
@@ -43,7 +44,7 @@ export async function generateMetadata({
         title: `${name} — autor | Blog`,
         description,
         // Own canonical: without it the page inherited the homepage's.
-        alternates: { canonical: url, types: { 'text/markdown': `${url}.md` } },
+        alternates: { ...selfAlternates(`/blog/autor/${slug}`, SITE_URL), types: { 'text/markdown': `${url}.md` } },
         openGraph: { title: `${name} — autor bloga CreativeTrust`, description, url, type: 'profile', locale: 'pl_PL' },
     };
 }

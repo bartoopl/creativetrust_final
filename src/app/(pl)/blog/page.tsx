@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { getBlogPosts, getBlogCategories, getFeaturedBlogPosts, urlFor } from '@/lib/cms';
 import { SITE_URL } from '@/lib/schema';
+import { selfAlternates } from '@/lib/i18n';
 import PageHero from '@/components/ui/PageHero';
 import BlogPostCard from '@/components/BlogPostCard';
 
@@ -11,7 +12,7 @@ import BlogPostCard from '@/components/BlogPostCard';
 export const metadata: Metadata = {
     title: 'Blog | Strategia, design, AI i automatyzacja',
     description: 'Artykuły o strategii marki, web designie, e-commerce i AI w marketingu. Konkretna wiedza — bez ogólników.',
-    alternates: { canonical: `${SITE_URL}/blog` },
+    alternates: selfAlternates('/blog', SITE_URL),
     openGraph: {
         title: 'Blog CreativeTrust | Strategia, design, AI',
         description: 'Artykuły o marketingu, designie, AI i e-commerce.',

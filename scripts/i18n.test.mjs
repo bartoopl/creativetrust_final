@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { ROUTE_PAIRS, alternatePathFor, localeFromPath, pageAlternates } from '../src/lib/i18n.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { ROUTE_PAIRS, alternatePathFor, localeFromPath, localeOpenGraph, pageAlternates, selfAlternates } from '../src/lib/i18n.ts';
 
 const SITE = 'https://www.creativetrust.pl';
 
@@ -51,4 +51,45 @@ test('pageAlternates gives a self canonical and reciprocal hreflang links', () =
     assert.deepEqual(en.languages, { 'pl-PL': `${SITE}/o-nas`, en: `${SITE}/en/about`, 'x-default': `${SITE}/o-nas` });
     assert.equal(pageAlternates('/', 'pl', SITE).canonical, SITE);
     assert.throws(() => pageAlternates('/blog', 'en', SITE));
+});
+
+test('localeOpenGraph gives pl_PL for Polish and en_GB with a Polish alternate for English', () => {
+    assert.deepEqual(localeOpenGraph('pl'), { locale: 'pl_PL' });
+    assert.equal(localeOpenGraph('pl').locale, 'pl_PL');
+    assert.deepEqual(localeOpenGraph('en'), { locale: 'en_GB', alternateLocale: ['pl_PL'] });
+});
+
+test('selfAlternates gives a self canonical with self-referencing pl-PL and x-default', () => {
+    const url = `${SITE}/blog/some-post`;
+    assert.deepEqual(selfAlternates('/blog/some-post', SITE), {
+        canonical: url,
+        languages: { 'pl-PL': url, 'x-default': url },
+    });
+    assert.equal(selfAlternates('/blog/', SITE).canonical, `${SITE}/blog`);
+});
+
+test('Polish home and both layouts set og:locale through localeOpenGraph', () => {
+    for (const file of ['src/app/(pl)/page.tsx', 'src/app/(pl)/layout.tsx', 'src/app/en/page.tsx', 'src/app/en/layout.tsx']) {
+        assert.match(readFileSync(file, 'utf8'), /localeOpenGraph\('(pl|en)'\)/, file);
+    }
+});
+
+test('Polish-only templates declare self-referencing hreflang', () => {
+    for (const file of [
+        'src/app/(pl)/blog/page.tsx',
+        'src/app/(pl)/blog/[slug]/page.tsx',
+        'src/app/(pl)/blog/kategoria/[slug]/page.tsx',
+        'src/app/(pl)/blog/autor/[slug]/page.tsx',
+        'src/app/(pl)/baza-wiedzy/page.tsx',
+        'src/app/(pl)/baza-wiedzy/[slug]/page.tsx',
+        'src/app/(pl)/portfolio/[slug]/page.tsx',
+    ]) {
+        assert.match(readFileSync(file, 'utf8'), /selfAlternates\(/, file);
+    }
+});
+
+test('home hero H1 starts with the brand name in both languages', () => {
+    const hero = readFileSync('src/components/home/HomeHero.tsx', 'utf8');
+    assert.match(hero, /title: \['CreativeTrust — prowadzimy e‑commerce/);
+    assert.match(hero, /title: \['CreativeTrust — we run e‑commerce/);
 });

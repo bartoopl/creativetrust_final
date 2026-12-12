@@ -15,6 +15,7 @@ import { getBlogSeoConfig } from '@/lib/blog-seo';
 import { extractFaq } from '@/lib/faq';
 import type { PortableTextBlock } from '@/lib/markdown/portable-text';
 import { SITE_URL, buildBlogPostingSchema, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
+import { selfAlternates } from '@/lib/i18n';
 import { resolveAuthor } from '@/lib/authors';
 
 // Rendered on request from cached CMS data (src/lib/cms.ts); saving in the
@@ -43,9 +44,7 @@ export async function generateMetadata({
     return {
         title: seoConfig?.title ? { absolute: seoConfig.title } : post.seoTitle || `${post.title} - Blog`,
         description: seoConfig?.description || post.seoDescription || post.excerpt || '',
-        alternates: {
-            canonical: `${SITE_URL}/blog/${slug}`,
-        },
+        alternates: selfAlternates(`/blog/${slug}`, SITE_URL),
         openGraph: {
             title: seoConfig?.title || post.seoTitle || post.title,
             description: seoConfig?.description || post.seoDescription || post.excerpt || '',

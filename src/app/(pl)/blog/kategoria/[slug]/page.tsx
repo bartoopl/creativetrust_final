@@ -2,6 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { SITE_URL } from '@/lib/schema';
+import { selfAlternates } from '@/lib/i18n';
 import PageHero from '@/components/ui/PageHero';
 import NotchedButton from '@/components/ui/NotchedButton';
 import BlogPostCard from '@/components/BlogPostCard';
@@ -38,7 +39,7 @@ export async function generateMetadata({
         title: `${category.title} - Blog`,
         description: category.description || `Artykuły z kategorii ${category.title}`,
         // Own canonical: without it the page inherited the homepage's.
-        alternates: { canonical: `${SITE_URL}/blog/kategoria/${slug}` },
+        alternates: selfAlternates(`/blog/kategoria/${slug}`, SITE_URL),
     };
 }
 

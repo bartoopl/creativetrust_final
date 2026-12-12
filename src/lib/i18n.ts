@@ -76,3 +76,30 @@ export function pageAlternates(plPath: string, locale: Locale, siteUrl: string) 
         },
     };
 }
+
+/** Open Graph locale codes (underscore form, unlike hreflang). */
+export const OG_LOCALE: Record<Locale, string> = { pl: 'pl_PL', en: 'en_GB' };
+
+/**
+ * `openGraph.locale` (+ `alternateLocale` on English pages, which always have a
+ * Polish twin) to spread into a page's `openGraph`. A page-level `openGraph`
+ * replaces the layout's whole object, so every page that sets one needs this.
+ */
+export function localeOpenGraph(locale: Locale): { locale: string; alternateLocale?: string[] } {
+    return locale === 'en'
+        ? { locale: OG_LOCALE.en, alternateLocale: [OG_LOCALE.pl] }
+        : { locale: OG_LOCALE.pl };
+}
+
+/**
+ * Next.js `alternates` for a Polish-only page (blog, knowledge base, project pages):
+ * a self canonical plus self-referencing `pl-PL` and `x-default` hreflang, so
+ * search engines read it as Polish-only rather than "translation missing".
+ */
+export function selfAlternates(path: string, siteUrl: string) {
+    const abs = path === '/' ? siteUrl : `${siteUrl}${normalize(path)}`;
+    return {
+        canonical: abs,
+        languages: { [HREFLANG.pl]: abs, 'x-default': abs },
+    };
+}

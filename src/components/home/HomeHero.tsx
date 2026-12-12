@@ -13,7 +13,7 @@ import {
 const copy = {
     pl: {
         eyebrow: 'Audyt, zarządzanie i budowa e-commerce',
-        title: ['Prowadzimy e‑commerce marek, które chcą rosnąć ', 'z zyskiem.'],
+        title: ['CreativeTrust — prowadzimy e‑commerce marek, które chcą rosnąć ', 'z zyskiem.'],
         lead: 'Audytujemy sklepy i prowadzimy e-commerce z zewnątrz. Projektujemy też i budujemy sklepy oraz strony internetowe — tak, jak sami chcielibyśmy nimi zarządzać.',
         audit: { href: AUDIT_FORM_HREF, label: 'Zamów audyt e-commerce' },
         management: { href: MANAGEMENT_HREF, label: 'Jak zarządzamy e-commerce' },
@@ -25,7 +25,7 @@ const copy = {
     },
     en: {
         eyebrow: 'E-commerce audits, management and builds',
-        title: ['We run e‑commerce for brands that want to grow ', 'profitably.'],
+        title: ['CreativeTrust — we run e‑commerce for brands that want to grow ', 'profitably.'],
         lead: 'We audit online stores and manage e-commerce from the outside. We also design and build online stores and websites — the way we would want to manage them ourselves.',
         audit: { href: AUDIT_FORM_HREF_EN, label: 'Order an e-commerce audit' },
         management: { href: MANAGEMENT_HREF_EN, label: 'How we manage e-commerce' },

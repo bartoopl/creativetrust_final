@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import PortableTextContent from '@/components/PortableTextContent';
 import SchemaScript from '@/components/SchemaScript';
 import { SITE_URL, buildBreadcrumbSchema, buildDefinedTermSchema, buildFaqSchema } from '@/lib/schema';
+import { selfAlternates } from '@/lib/i18n';
 import { extractFaq } from '@/lib/faq';
 import type { PortableTextBlock } from '@/lib/markdown/portable-text';
 
@@ -33,9 +34,7 @@ export async function generateMetadata({
     return {
         title: entry.seoTitle || `${entry.title} - Baza wiedzy`,
         description: entry.seoDescription || entry.shortDescription,
-        alternates: {
-            canonical: `${SITE_URL}/baza-wiedzy/${slug}`,
-        },
+        alternates: selfAlternates(`/baza-wiedzy/${slug}`, SITE_URL),
         openGraph: {
             title: entry.seoTitle || entry.title,
             description: entry.seoDescription || entry.shortDescription,
