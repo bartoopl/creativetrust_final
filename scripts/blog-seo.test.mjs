@@ -11,7 +11,7 @@ const block = (style, text) => ({
     children: [{ _type: 'span', _key: 's', text, marks: [] }],
 });
 
-const text = (b) => b.children.map((child) => child.text).join('');
+const text = (b) => (b.children ?? []).map((child) => child.text).join('');
 const headings = (content, style) => content.filter((b) => b.style === style).map(text);
 
 test('posts without fixes pass through untouched', () => {
@@ -214,8 +214,12 @@ test('the SSL article links to the glossary entry and replaces the Sanity body',
     assert.ok(!content.some((b) => text(b).startsWith('Treść: ')), 'no Sanity paragraph is left over');
     assert.equal(new Set(content.map((b) => b._key)).size, content.length);
     for (const b of content) {
-        assert.deepEqual(b.children.flatMap((child) => child.marks).sort(), b.markDefs.map((def) => def._key).sort());
+        // Table cells carry their own spans + markDefs.
+        for (const cell of b._type === 'table' ? [...b.head, ...b.rows.flat()] : [b]) {
+            assert.deepEqual((cell.children ?? cell.spans).flatMap((child) => child.marks).sort(), cell.markDefs.map((def) => def._key).sort());
+        }
     }
+    assert.ok(content.some((b) => b._type === 'table'), 'the DV/OV/EV comparison table');
 });
 
 const B2B_SHORT_ANSWER =

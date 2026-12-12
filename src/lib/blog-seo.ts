@@ -489,6 +489,40 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 p: 'Niezależnie od poziomu weryfikacji certyfikat może obejmować jedną domenę, domenę ze wszystkimi subdomenami (wildcard, np. *.firma.pl) albo kilka różnych domen (multi-domain). Każdy ma ograniczony czas ważności i trzeba go odnawiać – najlepiej automatycznie.',
             },
 
+            {
+                p: 'Najważniejsze różnice między rodzajami certyfikatów zebraliśmy w tabeli:',
+            },
+            {
+                table: {
+                    head: ['Cecha', 'DV (Domain Validation)', 'OV (Organization Validation)', 'EV (Extended Validation)'],
+                    rows: [
+                        ['Co sprawdza urząd certyfikacji', 'Kontrolę nad domeną', 'Domenę i istnienie firmy', 'Domenę oraz szczegółowo dane i status firmy'],
+                        ['Czas wydania', 'Zwykle kilka minut, automatycznie', 'Zwykle kilka dni roboczych', 'Najdłużej – wymaga dokumentów firmy'],
+                        ['Dane firmy w certyfikacie', 'Nie', 'Tak', 'Tak'],
+                        ['Poziom szyfrowania', 'Taki sam jak OV i EV', 'Taki sam jak DV i EV', 'Taki sam jak DV i OV'],
+                        ['Koszt', 'Często bezpłatny', 'Płatny', 'Płatny'],
+                        ['Dla kogo', 'Blogi, strony firmowe, większość sklepów', 'Firmy, które chcą pokazać, kto stoi za stroną', 'Organizacje z wymogami formalnymi, np. finansowe'],
+                    ],
+                },
+            },
+            {
+                p: [
+                    'Certyfikat zawsze wystawia się dla konkretnej ',
+                    { text: 'domeny', href: '/baza-wiedzy/domena' },
+                    ', dlatego przy zmianie adresu strony albo dodaniu subdomeny (np. sklep.firma.pl) trzeba sprawdzić, czy obecny certyfikat ją obejmuje.',
+                ],
+            },
+
+            { h2: 'Darmowy czy płatny certyfikat SSL?' },
+            {
+                p: 'Dla większości stron wystarczy darmowy certyfikat DV. Szyfruje połączenie dokładnie tak samo jak płatny, przeglądarki ufają mu w ten sam sposób, a hosting zwykle odnawia go automatycznie. Różnica między darmowym a płatnym certyfikatem nie dotyczy bezpieczeństwa transmisji, tylko zakresu weryfikacji, wsparcia i dodatkowych usług dostawcy.',
+            },
+            { p: 'Po płatny certyfikat warto sięgnąć, gdy:' },
+            { bullet: 'chcesz, żeby w szczegółach certyfikatu widniała nazwa firmy (OV lub EV),' },
+            { bullet: 'wymaga tego regulamin partnera, operatora płatności albo wewnętrzna polityka bezpieczeństwa,' },
+            { bullet: 'hosting nie obsługuje darmowych certyfikatów lub ich automatycznego odnawiania,' },
+            { bullet: 'potrzebujesz wsparcia dostawcy przy instalacji na kilku serwerach albo nietypowej konfiguracji.' },
+
             { h2: 'Czy SSL jest potrzebny? 4 powody, by go włączyć' },
             { p: 'Tak. SSL to dziś standard, a nie dodatek – także na stronach, które niczego nie sprzedają. Oto 4 powody:' },
             { h3: '1. Bezpieczeństwo danych' },
@@ -522,6 +556,15 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             },
             {
                 p: [
+                    'Zmiana adresów z http na https to dla Google przeprowadzka strony, więc obowiązują te same zasady co przy innych migracjach – opisujemy je w artykule ',
+                    { text: 'migracja sklepu bez utraty SEO', href: '/blog/migracja-sklepu-bez-utraty-seo' },
+                    '. O tym, jak szybkość strony przekłada się na wyniki, piszemy w tekście o ',
+                    { text: 'Core Web Vitals w e-commerce', href: '/blog/core-web-vitals-w-ecommerce' },
+                    '.',
+                ],
+            },
+            {
+                p: [
                     'Bezpieczeństwo, szybkość i SEO planujemy razem już na etapie projektu – zobacz, jak wygląda nasze ',
                     { text: 'tworzenie stron www', href: '/uslugi/strony-www' },
                     '.',
@@ -538,6 +581,55 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 number: 'Popraw zasoby wczytywane przez http (obrazy, skrypty), żeby uniknąć ostrzeżeń o treści mieszanej (mixed content).',
             },
             { number: 'Zaktualizuj adres strony w Google Search Console, Google Analytics i mapie witryny.' },
+
+            { h2: 'Jak sprawdzić certyfikat SSL strony?' },
+            {
+                p: 'Podstawową weryfikację zrobisz w przeglądarce, bez dodatkowych narzędzi:',
+            },
+            { number: 'Otwórz stronę i kliknij ikonę obok adresu w pasku przeglądarki.' },
+            { number: 'Wybierz informację o połączeniu, a następnie szczegóły certyfikatu.' },
+            { number: 'Sprawdź, dla jakich domen wystawiono certyfikat – powinna się tam znaleźć zarówno wersja z www, jak i bez.' },
+            { number: 'Zobacz, kto go wystawił (urząd certyfikacji) i do kiedy jest ważny.' },
+            {
+                p: 'Przy okazji wpisz adres strony z http:// na początku i bez www – w każdym wariancie przeglądarka powinna trafić na tę samą stronę z https. Dokładniejszy obraz konfiguracji, np. obsługiwanych wersji TLS i kompletności łańcucha certyfikatów, dają zewnętrzne testery serwerów SSL.',
+            },
+
+            { h2: 'Najczęstsze błędy przy wdrożeniu SSL' },
+            {
+                p: 'Sam certyfikat to dopiero początek. Najwięcej problemów pojawia się po jego włączeniu, gdy strona działa już na https, ale nie wszystko zostało dokończone:',
+            },
+            {
+                bullet: 'Treść mieszana (mixed content) – strona ładuje się przez https, ale obrazy, skrypty albo czcionki wciąż przez http. Przeglądarka blokuje część zasobów albo usuwa kłódkę.',
+            },
+            {
+                bullet: 'Brak przekierowań 301 – wersje http i https (oraz z www i bez www) działają równolegle, a Google widzi kilka kopii tej samej strony.',
+            },
+            {
+                bullet: 'Przekierowania łańcuchowe – adres przechodzi przez kilka przekierowań po kolei, co spowalnia stronę i utrudnia indeksowanie.',
+            },
+            {
+                bullet: 'Niepełny łańcuch certyfikatów – na komputerze strona działa, ale część urządzeń zgłasza błąd, bo serwer nie przesyła certyfikatu pośredniego.',
+            },
+            {
+                bullet: 'Certyfikat nie obejmuje wszystkich adresów – działa dla firma.pl, ale nie dla www.firma.pl albo subdomeny sklepu.',
+            },
+            {
+                bullet: 'Wygaśnięcie certyfikatu – automatyczne odnawianie przestało działać po zmianie serwera lub DNS i nikt tego nie zauważył.',
+            },
+            {
+                p: 'Każdy z tych błędów da się wykryć w kilka minut: wystarczy przejrzeć konsolę przeglądarki, sprawdzić, dokąd prowadzą wersje adresu z http i bez www, oraz ustawić przypomnienie o dacie ważności certyfikatu.',
+            },
+
+            { h2: 'SSL w audycie strony i sklepu' },
+            {
+                p: [
+                    'Konfigurację SSL, przekierowania i szybkość strony sprawdzamy w ramach ',
+                    { text: 'audytu e-commerce', href: '/uslugi/audyt-e-commerce' },
+                    ' – obok sprzedaży, UX, SEO i analityki. Audyt kosztuje 3 000 zł netto, a raport z roadmapą poprawek dostajesz w 5–7 dni roboczych. Po Twojej stronie są 2 godziny wywiadu i nadanie dostępów w trybie tylko do odczytu. Jeśli prowadzisz stronę firmową, a nie sklep, zobacz, co obejmuje ',
+                    { text: 'audyt strony internetowej', href: '/uslugi/audyt-strony-internetowej' },
+                    '.',
+                ],
+            },
 
             { h2: 'FAQ' },
             { h3: 'Co oznacza skrót SSL?' },
@@ -561,9 +653,33 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 p: 'TLS to nowsza, bezpieczniejsza wersja protokołu SSL. Wszystkie wersje SSL są dziś wyłączone w przeglądarkach, a połączenia HTTPS korzystają z TLS 1.2 lub 1.3. Potocznie wciąż jednak mówi się „certyfikat SSL”.',
             },
 
+            { h3: 'Czy SSL jest potrzebny na stronie bez formularzy i sklepu?' },
+            {
+                p: 'Tak. Nawet strona wizytówka bez formularzy jest oznaczana przez przeglądarki jako „Niezabezpieczona”, jeśli nie ma SSL. Certyfikat chroni też przed podmianą treści po drodze, np. wstrzyknięciem reklam w publicznej sieci Wi-Fi.',
+            },
+            { h3: 'Czy subdomena potrzebuje osobnego certyfikatu SSL?' },
+            {
+                p: 'To zależy od certyfikatu. Zwykły certyfikat obejmuje wskazane w nim adresy, więc subdomenę trzeba do niego dodać albo wystawić dla niej osobny. Certyfikat wildcard (*.firma.pl) obejmuje wszystkie subdomeny pierwszego poziomu.',
+            },
+            { h3: 'Ile trwa włączenie certyfikatu SSL?' },
+            {
+                p: 'Darmowy certyfikat DV z panelu hostingu zwykle działa po kilku minutach. Certyfikaty OV i EV wymagają weryfikacji firmy, więc ich wydanie trwa dłużej. Do tego dochodzi czas na przekierowania i poprawę treści mieszanej.',
+            },
+            { h3: 'Co zrobić w Google Search Console po przejściu na HTTPS?' },
+            {
+                p: 'Dodaj wersję strony z https jako usługę (albo usługę domeny, która obejmuje wszystkie warianty adresu), prześlij aktualną mapę witryny i obserwuj raport indeksowania, aż Google przeniesie adresy na wersję https.',
+            },
+            { h3: 'Czy SSL spowalnia stronę?' },
+            {
+                p: 'W praktyce nie. Uzgodnienie szyfrowanego połączenia trwa ułamek sekundy, a HTTPS pozwala korzystać z szybszych protokołów HTTP/2 i HTTP/3. Częściej spowalniają stronę błędy wdrożenia, np. łańcuchy przekierowań.',
+            },
+
             { h2: 'Podsumowanie' },
             {
                 p: 'SSL szyfruje połączenie ze stroną, potwierdza jej tożsamość i jest dziś standardem: chroni dane, buduje zaufanie, pomaga w SEO i ułatwia spełnienie wymogów RODO. Większości stron wystarczy darmowy certyfikat DV z automatycznym odnawianiem. To jednak tylko jeden z elementów bezpieczeństwa – obok aktualizacji, bezpiecznego serwera i kopii zapasowych.',
+            },
+            {
+                p: 'Po włączeniu certyfikatu sprawdź jeszcze przekierowania, treść mieszaną i datę ważności, a przy każdej zmianie serwera, domeny lub hostingu wróć do tej listy. Dzięki temu kłódka w pasku adresu zostanie na stałe, a odwiedzający nie zobaczą ostrzeżeń, które zniechęcają ich do wejścia na stronę.',
             },
         ],
     },
