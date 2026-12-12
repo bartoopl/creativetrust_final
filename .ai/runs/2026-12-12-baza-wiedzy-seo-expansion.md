@@ -54,6 +54,10 @@ Zasady treści (twarde): cena wyłącznie „3 000 zł netto”, termin wyłącz
 - Override `content` przejmuje body z CMS: edycje tych haseł w adminie przestaną działać, dopóki slug jest w overlayu (udokumentowane w pliku).
 - Render lokalny wymaga Postgresa (docker/colima).
 
+## Scope change (2026-12-12, prompt-dev-baza-wiedzy-2)
+
+Decyzja: test Google na 3 stronach zamiast 6. Hasła google-analytics, html i sales-manago wracają do stanu z `main` (briefy 2/3/4 odłożone). Doszły: część 2 (12 linków kontekstowych z 11 artykułów), część 3 (linki między hasłami + anchor CTA „audyt sklepu internetowego za 3 000 zł netto”) i część 4 (AEO: definicja 40–60 słów, akapity ≤4 zdania, FAQ 40–60 słów, encja CreativeTrust, DefinedTerm sameAs, 1 źródło zewnętrzne na stronę, FAQ w HTML bez JS). Briefy 1/5/6 nadal niedostępne na maszynie wykonującej.
+
 ## Progress
 
 PR: #76
@@ -78,3 +82,10 @@ PR: #76
 
 - [x] 3.1 Test linków i wymagań treści — e6de8a5
 - [x] 3.2 Pełna bramka i render lokalny — e6de8a5 (build/typecheck/test/check:* zielone; lint: 4 błędy w nieruszanych plikach; render komponentami bez DB)
+
+### Phase 4: Zmiana zakresu – test Google (3 strony)
+
+- [x] 4.1 Wycofanie google-analytics, html, sales-manago do main — 07afe98
+- [x] 4.2 Część 2: linki kontekstowe z 11 artykułów — a29f5ca
+- [x] 4.3 Części 1, 3, 4: AEO Clarity, CPS, SSL + linki między hasłami — eea1040
+- [x] 4.4 Bramka, render HTML stron, linki na żywo — eea1040
