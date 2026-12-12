@@ -51,6 +51,8 @@ export const organizationSchema: JsonLd = {
                 'https://www.linkedin.com/company/creativetrust',
                 'https://www.facebook.com/creativetrustpl/',
                 'https://www.instagram.com/creativetrust_/',
+                // Google Business Profile (share link from the profile).
+                'https://share.google/jtUZ3D1HVqySYOlRG',
             ],
         },
         {

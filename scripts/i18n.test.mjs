@@ -87,3 +87,9 @@ test('Polish-only templates declare self-referencing hreflang', () => {
         assert.match(readFileSync(file, 'utf8'), /selfAlternates\(/, file);
     }
 });
+
+test('home hero H1 starts with the brand name in both languages', () => {
+    const hero = readFileSync('src/components/home/HomeHero.tsx', 'utf8');
+    assert.match(hero, /title: \['CreativeTrust — prowadzimy e‑commerce/);
+    assert.match(hero, /title: \['CreativeTrust — we run e‑commerce/);
+});

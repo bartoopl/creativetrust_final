@@ -278,3 +278,9 @@ test('NIP passes the official checksum', async () => {
     const sum = weights.reduce((acc, w, i) => acc + w * digits[i], 0);
     assert.equal(sum % 11, digits[9]);
 });
+
+test('Organization sameAs includes the Google Business Profile', async () => {
+    const { organizationSchema } = await import('../src/lib/schema.ts');
+    const org = organizationSchema['@graph'].find((node) => node['@type'] === 'Organization');
+    assert.ok(org.sameAs.includes('https://share.google/jtUZ3D1HVqySYOlRG'));
+});
