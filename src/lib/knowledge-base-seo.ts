@@ -663,17 +663,46 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
     },
     html: {
         headline: 'HTML – co to jest i jak działa?',
+        shortDescription: 'HTML (HyperText Markup Language) to język znaczników, który opisuje strukturę treści na stronach internetowych.',
         seoDescription:
             'HTML – co to jest i jak działa? Budowa dokumentu, najważniejsze znaczniki oraz różnice między HTML, CSS i JavaScript. Podstawy tworzenia stron internetowych.',
         content: portableText([
+            p(
+                'HTML (HyperText Markup Language) to język znaczników, w którym zapisuje się strukturę stron internetowych. Za pomocą znaczników (tagów) oznacza, czym jest dany fragment treści – nagłówkiem, akapitem, linkiem, obrazem czy formularzem – a przeglądarka na tej podstawie wyświetla stronę. HTML nie jest językiem programowania: nie wykonuje obliczeń ani logiki, tylko opisuje treść.',
+            ),
+
             h2('Co to jest HTML'),
             p(
                 'HTML (HyperText Markup Language) to podstawowy język znaczników do tworzenia i strukturyzowania treści na stronach internetowych. Opisuje strukturę strony za pomocą tagów, które definiują tekst, obrazy, linki, nagłówki, listy i formularze. W połączeniu z CSS i JavaScript pozwala budować nowoczesne, interaktywne strony.',
             ),
+            p(
+                'Nazwa dobrze opisuje, czym jest ten język. „HyperText” to tekst z odnośnikami, które prowadzą do innych dokumentów – na tym opiera się cały internet. „Markup Language” oznacza język znaczników: treść zostaje taka sama, a znaczniki dopisują do niej informację o jej roli. Aktualną wersję języka określa się potocznie jako HTML5; dziś standard jest rozwijany na bieżąco jako „żywy standard”, bez kolejnych numerów wersji.',
+            ),
+
+            h2('Jak działa HTML'),
+            p(
+                'Gdy wpisujesz adres strony, przeglądarka pobiera z serwera plik HTML i czyta go od góry do dołu. Na podstawie znaczników buduje drzewo elementów strony (DOM), a potem dociąga zasoby wskazane w kodzie: arkusze stylów CSS, skrypty JavaScript, obrazy i czcionki. Dopiero po połączeniu tych warstw widzisz gotową stronę.',
+            ),
+            p(
+                'Ten sam kod HTML czytają też roboty wyszukiwarek i czytniki ekranu używane przez osoby niewidome. Dlatego poprawna struktura dokumentu wpływa nie tylko na wygląd strony, ale też na jej widoczność w Google i dostępność.',
+            ),
+            p(
+                'Przeglądarki są wyrozumiałe dla błędów: brakujący znacznik zamykający czy źle zagnieżdżony element zwykle nie zatrzyma wyświetlania strony. To jednak pułapka – strona może wyglądać dobrze, a jednocześnie być źle odczytywana przez wyszukiwarkę lub czytnik ekranu. Poprawność kodu warto sprawdzać walidatorem HTML.',
+            ),
+
             h2('Budowa dokumentu HTML'),
             p('Każdy dokument zaczyna się od deklaracji <!DOCTYPE html>, a następnie ma dwie główne części:'),
             bullet('nagłówek (<head>) – metadane: tytuł, odnośniki do CSS i skryptów, tagi SEO,'),
             bullet('ciało (<body>) – wszystkie elementy widoczne na stronie.'),
+            p(
+                'Całość obejmuje znacznik <html> z atrybutem lang, który informuje przeglądarkę i wyszukiwarkę o języku strony, np. lang="pl". W sekcji <head> znajdują się m.in. kodowanie znaków (<meta charset="utf-8">), ustawienia widoku na urządzeniach mobilnych (<meta name="viewport">), tytuł strony (<title>) i ',
+                { text: 'meta description', href: '/baza-wiedzy/meta-description' },
+                '.',
+            ),
+            p(
+                'Większość znaczników występuje w parach: znacznik otwierający, np. <p>, i zamykający, np. </p>, a treść znajduje się między nimi. Niektóre elementy, jak <img> czy <br>, nie mają treści i nie wymagają znacznika zamykającego. Elementy można zagnieżdżać – np. link umieszcza się wewnątrz akapitu.',
+            ),
+
             h2('Najważniejsze znaczniki HTML'),
             p('Do codziennej pracy wystarczy kilka znaczników:'),
             bullet('nagłówki <h1>–<h6> – tytuły i podtytuły,'),
@@ -682,9 +711,24 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             bullet('tabele <table>, <tr>, <td>,'),
             bullet('formularze <form>, <input>, <button>.'),
             p('Znaczniki mogą mieć atrybuty, np. href dla linków, src dla obrazów oraz class i id do stylowania i skryptów.'),
+            p('Osobną grupą są znaczniki semantyczne, które opisują rolę całych sekcji strony:'),
+            table(
+                ['Znacznik', 'Do czego służy', 'Przykład użycia'],
+                ['<header>', 'Nagłówek strony lub sekcji', 'Logo i główne menu'],
+                ['<nav>', 'Blok nawigacji', 'Menu, okruszki (breadcrumbs)'],
+                ['<main>', 'Główna treść strony – jeden na stronę', 'Treść artykułu lub karty produktu'],
+                ['<article>', 'Samodzielna treść, którą można wyjąć z kontekstu', 'Wpis na blogu, opinia klienta'],
+                ['<section>', 'Tematyczna część dokumentu, zwykle z nagłówkiem', 'Sekcja „Cennik” lub „FAQ”'],
+                ['<aside>', 'Treść poboczna', 'Powiązane artykuły, ramka z informacją'],
+                ['<footer>', 'Stopka strony lub sekcji', 'Dane kontaktowe, linki prawne'],
+            ),
+
             h2('HTML, CSS i JavaScript – różnice'),
             p(
                 'HTML odpowiada za strukturę, CSS za wygląd, a JavaScript za interakcje. Razem tworzą nowoczesne strony: HTML opisuje treść, CSS ją formatuje, a JavaScript dodaje zachowanie.',
+            ),
+            p(
+                'Dobrą analogią jest dom: HTML to konstrukcja i podział na pomieszczenia, CSS – wykończenie i kolory ścian, a JavaScript – instalacja elektryczna, dzięki której coś się dzieje po naciśnięciu przycisku. Strona bez CSS nadal działa, choć wygląda surowo. Strona bez HTML nie istnieje.',
             ),
             p(
                 'Dalsze kroki: ',
@@ -695,6 +739,57 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
                 { text: 'tworzenie stron WWW', href: '/uslugi/strony-www' },
                 ' – jak prowadzimy projekt od struktury po wdrożenie.',
             ),
+
+            h2('HTML a SEO'),
+            p('Wyszukiwarki czytają kod HTML, żeby zrozumieć, o czym jest strona. Na widoczność w Google najbardziej wpływają:'),
+            bullet({ text: 'tytuł strony (<title>)', strong: true }, ' – wyświetlany jako nagłówek wyniku wyszukiwania,'),
+            bullet({ text: 'meta description', strong: true }, ' – opis, który Google może pokazać pod tytułem,'),
+            bullet({ text: 'hierarchia nagłówków', strong: true }, ' – jeden <h1> z głównym tematem i logicznie ułożone <h2> i <h3>,'),
+            bullet({ text: 'atrybut alt obrazów', strong: true }, ' – opis zdjęcia dla wyszukiwarki i czytników ekranu,'),
+            bullet({ text: 'linki <a href>', strong: true }, ' – prowadzą roboty do kolejnych podstron i pokazują zależności między nimi,'),
+            bullet({ text: 'dane strukturalne', strong: true }, ' – dodatkowy kod opisujący np. produkt, artykuł albo FAQ.'),
+            p(
+                'Jak wykorzystać linki w kodzie strony, opisujemy w artykule o ',
+                { text: 'linkowaniu wewnętrznym w SEO', href: '/blog/linkowanie-wewnetrzne-w-seo' },
+                '.',
+            ),
+
+            h2('HTML a dostępność strony'),
+            p(
+                'Poprawny HTML to podstawa dostępności, czyli możliwości korzystania ze strony przez osoby z niepełnosprawnościami, np. niewidome lub poruszające się wyłącznie za pomocą klawiatury. Czytnik ekranu odczytuje stronę na podstawie znaczników, więc to one decydują, czy użytkownik zrozumie jej strukturę.',
+            ),
+            bullet('Używaj znaczników zgodnie z ich rolą: przycisk jako <button>, link jako <a>, a nie klikalny <div>.'),
+            bullet('Każde pole formularza połącz z etykietą <label>, żeby było wiadomo, co w nie wpisać.'),
+            bullet('Dodawaj opis alt do obrazów, które niosą treść; obrazy dekoracyjne oznacz pustym alt="".'),
+            bullet('Nie przeskakuj poziomów nagłówków – po <h2> powinien przyjść <h3>, a nie <h5>.'),
+            bullet('Ustaw atrybut lang, żeby czytnik ekranu użył właściwej wymowy.'),
+            p('Te same zasady pomagają wyszukiwarkom, więc dostępny kod jest zwykle także kodem lepszym dla SEO.'),
+
+            h2('Czy trzeba znać HTML, żeby mieć stronę?'),
+            p(
+                'Nie. Systemy CMS i page buildery generują kod HTML za Ciebie, więc treści można dodawać bez znajomości znaczników. Podstawy HTML przydają się jednak każdemu, kto zarządza stroną: pozwalają poprawić formatowanie wpisu, sprawdzić, czy nagłówki są ułożone poprawnie, dodać kod śledzący albo zrozumieć, co zgłasza narzędzie do audytu SEO. Przy większych projektach, gdzie liczą się szybkość i SEO, kod HTML pisze lub kontroluje zespół deweloperski.',
+            ),
+
+            h2('Kod strony w audycie sklepu internetowego'),
+            p(
+                'W ',
+                { text: 'audycie e-commerce', href: '/uslugi/audyt-e-commerce' },
+                ' sprawdzamy także warstwę techniczną sklepu: strukturę nagłówków, metadane, dane strukturalne i elementy, które spowalniają stronę. Wyniki łączymy z danymi o sprzedaży i UX, żeby wskazać, co poprawić najpierw. Audyt kosztuje 3 000 zł netto, raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu.',
+            ),
+
+            h2('FAQ'),
+            h3('Czy HTML to język programowania?'),
+            p('Nie. HTML to język znaczników – opisuje strukturę treści, ale nie zawiera logiki, warunków ani obliczeń. Za działanie strony odpowiada JavaScript albo kod po stronie serwera.'),
+            h3('Czym różni się HTML od HTML5?'),
+            p('HTML5 to nazwa współczesnej wersji języka. Wprowadziła m.in. znaczniki semantyczne (<header>, <main>, <article>), natywne wideo i audio oraz nowe typy pól formularzy. Dziś standard rozwija się na bieżąco, a „HTML” i „HTML5” oznaczają w praktyce to samo.'),
+            h3('W czym pisać kod HTML?'),
+            p('Wystarczy dowolny edytor tekstu, ale wygodniej pracuje się w edytorze kodu, który podpowiada znaczniki i koloruje składnię. Efekt sprawdzisz, otwierając plik z rozszerzeniem .html w przeglądarce.'),
+            h3('Jak zobaczyć kod HTML dowolnej strony?'),
+            p('Kliknij prawym przyciskiem myszy na stronie i wybierz „Wyświetl źródło strony” albo „Zbadaj”. Narzędzia deweloperskie przeglądarki pokazują też, jak kod wygląda po wczytaniu skryptów.'),
+            h3('Ile czasu zajmuje nauka podstaw HTML?'),
+            p('Podstawowe znaczniki i budowę dokumentu da się opanować w kilka dni regularnej nauki. Więcej czasu wymaga połączenie HTML z CSS i JavaScript oraz pisanie kodu, który jest jednocześnie dostępny, szybki i przyjazny dla wyszukiwarek – tego uczy dopiero praktyka przy prawdziwych projektach.'),
+            h3('Czy HTML wpływa na pozycję strony w Google?'),
+            p('Pośrednio tak. Poprawny tytuł, nagłówki, opisy obrazów i linki pomagają wyszukiwarce zrozumieć treść, a lekki kod przyspiesza ładowanie. Sam HTML nie gwarantuje jednak pozycji – liczą się też treść, autorytet strony i doświadczenie użytkownika.'),
         ]),
     },
     'zasieg-organiczny': {
