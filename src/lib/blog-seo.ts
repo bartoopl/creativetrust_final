@@ -1116,11 +1116,12 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
     // no clicks. The links render server-side in the "Powiązane usługi" box above the
     // author; the anchor is the link title.
     'audyt-e-commerce-checklista': {
-        // GSC 4.12.2026: the post holds position 14 for „audyt sklepu internetowego", so the
-        // title leads with the exact phrase but keeps the checklist angle — the service page
-        // owns the buying intent. The body already links to the service inline; the overlay
-        // only defines the phrase in the intro and adds the five steps.
-        title: 'Audyt sklepu internetowego: checklista | CreativeTrust',
+        // GSC 12.12.2026: the post took 201 of the 497 impressions for „audyt sklepu internetowego"
+        // with the exact phrase in its title, while the service page took 231. The phrase moves to
+        // the service page's title; this post keeps the checklist angle and counts the points it
+        // actually has (the table has 16 rows: a header and 15 points). The body already links to
+        // the service inline; the overlay only defines the phrase in the intro and adds the steps.
+        title: 'Checklista audytu e-commerce: 15 punktów | CreativeTrust',
         description:
             'Sprawdź ofertę, marżę, technologię i pracę zespołu. Stała cena 3 000 zł netto, raport z roadmapą w 5–7 dni roboczych, bez zmian w sklepie w trakcie audytu.',
         links: [

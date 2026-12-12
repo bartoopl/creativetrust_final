@@ -15,11 +15,12 @@ import { pageAlternates } from '@/lib/i18n';
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-e-commerce`;
 
 /**
- * SERP title, single source of truth for metadata/OpenGraph/Twitter: 57 chars,
- * the service phrase "audyt sklepu e-commerce" first (it carries both members
- * and is the phrase this page has to win), brand last so Google keeps it.
+ * SERP title, single source of truth for metadata/OpenGraph/Twitter: 58 chars,
+ * the buying phrase "audyt sklepu internetowego" first (GSC 12.12.2026: the page
+ * takes 231 of 497 impressions for that family, and the checklist post's title was
+ * winning it), the price next, brand last so Google keeps it.
  */
-const PAGE_TITLE = 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust';
+const PAGE_TITLE = 'Audyt sklepu internetowego: 3 000 zł netto | CreativeTrust';
 
 /** Published audit fee, kept in `publishedPrices` too (see site-services.ts and webmcp.test.mjs). */
 /**
