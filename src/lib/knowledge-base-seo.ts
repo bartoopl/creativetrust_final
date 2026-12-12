@@ -124,6 +124,10 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
         shortDescription:
             'SALESmanago to platforma marketing automation dla firm, które chcą efektywnie zarządzać relacjami z klientami i personalizować marketing.',
         content: portableText([
+            p(
+                'SALESmanago to polska platforma marketing automation z wbudowaną bazą danych klientów (CDP). Zbiera informacje o kontaktach ze strony, sklepu, e-maili i innych kanałów, łączy je w jeden profil klienta i na tej podstawie automatycznie wysyła spersonalizowane wiadomości: e-maile, SMS-y, powiadomienia web push i rekomendacje produktów.',
+            ),
+
             h2('Co to jest SALESmanago'),
             p(
                 'SALESmanago to jedna z najbardziej zaawansowanych platform do automatyzacji marketingu, skierowana do firm, które chcą efektywnie zarządzać relacjami z klientami oraz personalizować swoje działania marketingowe. Platforma łączy różnorodne funkcje w jednym systemie, wspierając sprzedaż, marketing i obsługę klienta.',
@@ -141,7 +145,7 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             h3('Marketing automation'),
             p('Platforma pozwala tworzyć wieloetapowe scenariusze marketingowe, takie jak kampanie lead nurturing, przypomnienia o porzuconym koszyku czy rekomendacje produktów.'),
             h3('E-mail i SMS marketing'),
-            p('Kampanie e-mailowe i SMS-owe mogą być w pełni zautomatyzowane i personalizowane, co zwiększa zaangażowanie odbiorców.'),
+            p('Kampanie e-mailowe i SMS-owe mogą być w pełni zautomatyzowane i personalizowane – treść, moment wysyłki i kanał zależą od zachowania odbiorcy.'),
             h3('Integracja z e-commerce'),
             p('SALESmanago wspiera integrację z popularnymi platformami e-commerce, co umożliwia m.in. analizę zachowań zakupowych i rekomendacje produktów w czasie rzeczywistym.'),
             p(
@@ -153,14 +157,36 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             p('Dzięki sztucznej inteligencji platforma przewiduje zachowania klientów, pomagając marketerom podejmować bardziej świadome decyzje.'),
             h3('Dlaczego warto używać SALESmanago'),
             bullet({ text: 'Skalowalność:', strong: true }, ' platforma sprawdza się w małych, średnich i dużych firmach.'),
-            bullet({ text: 'Personalizacja:', strong: true }, ' precyzyjne dostosowywanie komunikacji zwiększa konwersje.'),
+            bullet({ text: 'Personalizacja:', strong: true }, ' komunikacja dopasowana do segmentu i historii klienta zamiast jednej wiadomości do całej bazy.'),
             bullet({ text: 'Oszczędność czasu:', strong: true }, ' automatyzacja rutynowych działań pozwala skupić się na strategii.'),
-            bullet({ text: 'Zwiększenie sprzedaży:', strong: true }, ' narzędzia do analizy i segmentacji pomagają identyfikować najbardziej obiecujących klientów.'),
-            bullet({ text: 'Lepsze relacje z klientami:', strong: true }, ' dostosowanie komunikacji do indywidualnych potrzeb zwiększa ich satysfakcję.'),
+            bullet({ text: 'Wsparcie sprzedaży:', strong: true }, ' narzędzia do analizy i segmentacji pomagają identyfikować najbardziej obiecujących klientów.'),
+            bullet({ text: 'Lepsze relacje z klientami:', strong: true }, ' komunikacja dopasowana do potrzeb klienta, a nie do kalendarza wysyłek.'),
             h3('Przykłady zastosowania'),
             bullet({ text: 'E-commerce:', strong: true }, ' automatyczne przypomnienia o porzuconych koszykach i rekomendacje produktów.'),
-            bullet({ text: 'Branża B2B:', strong: true }, ' lead scoring i kampanie nurturingowe zwiększające skuteczność zespołu sprzedażowego.'),
+            bullet({ text: 'Branża B2B:', strong: true }, ' lead scoring i kampanie nurturingowe, które przekazują handlowcom kontakty gotowe do rozmowy.'),
             bullet({ text: 'Eventy i konferencje:', strong: true }, ' zarządzanie bazą kontaktów i automatyczne przypomnienia o wydarzeniach.'),
+
+            h2('Jak działa SALESmanago w praktyce'),
+            p(
+                'Praca z platformą opiera się na prostym schemacie: zdarzenie, warunek, akcja. Zdarzeniem może być wizyta na stronie, dodanie produktu do koszyka, zakup albo brak aktywności przez określony czas. Warunek zawęża grupę odbiorców, np. do klientów z danego segmentu, a akcja to wysłanie wiadomości, dodanie tagu, zmiana punktacji kontaktu albo powiadomienie handlowca.',
+            ),
+            p('Najczęściej wdrażane scenariusze w sklepie internetowym wyglądają tak:'),
+            table(
+                ['Scenariusz', 'Co go uruchamia', 'Co robi platforma'],
+                ['Powitanie nowego kontaktu', 'Zapis do newslettera lub rejestracja konta', 'Wysyła serię wiadomości powitalnych i zbiera pierwsze preferencje'],
+                ['Porzucony koszyk', 'Produkty w koszyku bez złożonego zamówienia', 'Przypomina o koszyku e-mailem, SMS-em lub web pushem'],
+                ['Porzucone przeglądanie', 'Oglądanie produktów lub kategorii bez dodania do koszyka', 'Pokazuje oglądane produkty i podobne propozycje'],
+                ['Po zakupie', 'Złożone zamówienie', 'Prosi o opinię i proponuje produkty uzupełniające'],
+                ['Reaktywacja', 'Brak zakupu lub aktywności przez wybrany czas', 'Przypomina o marce i sprawdza, czy kontakt nadal jest zainteresowany'],
+                ['Lead scoring (B2B)', 'Aktywność kontaktu: wizyty, pobrania, otwarcia wiadomości', 'Nalicza punkty i przekazuje gorące kontakty do działu sprzedaży'],
+            ),
+            p(
+                'Krok po kroku, od mapy danych po pierwsze scenariusze, opisujemy wdrożenie w artykule ',
+                { text: 'wdrożenie SALESmanago dla e-commerce', href: '/blog/wdrozenie-salesmanago-dla-ecommerce' },
+                ', a szerzej o samej automatyzacji – w haśle ',
+                { text: 'marketing automation', href: '/baza-wiedzy/marketing-automation' },
+                '.',
+            ),
 
             h2('Ile kosztuje SALESmanago'),
             p('Na koszt korzystania z SALESmanago składają się dwie części: licencja na platformę oraz praca nad wdrożeniem i rozwojem automatyzacji. Aktualną cenę licencji dla swojej firmy najlepiej potwierdzić w indywidualnej ofercie.'),
@@ -191,6 +217,23 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             numbered({ text: 'Scenariusze i lejki', strong: true }, ' – welcome flow, lead nurturing i odzyskiwanie kontaktu.'),
             numbered({ text: 'Pomiar i rozwój', strong: true }, ' – raportowanie, testy i optymalizacja.'),
             p('Szerszy zakres, w tym integracje CRM i AI w kampaniach, opisujemy na stronie usługi ', { text: 'marketing automation dla firm', href: '/uslugi/marketing-automation' }, '.'),
+            p(
+                'Jeśli prowadzisz sklep i nie wiesz jeszcze, czy automatyzacja to dobry kolejny krok, zacznij od audytu e-commerce. Sprawdzamy dane o klientach i zamówieniach, analitykę, ścieżkę zakupową i komunikację, a w raporcie wskazujemy, które scenariusze mają sens w pierwszej kolejności. Audyt kosztuje 3 000 zł netto, raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu.',
+            ),
+
+            h2('FAQ'),
+            h3('Do czego służy SALESmanago?'),
+            p('Do zbierania danych o klientach w jednym miejscu i automatycznej, spersonalizowanej komunikacji z nimi: e-mailem, SMS-em, web pushem i na stronie. Platforma wspiera marketing, sprzedaż i obsługę klienta, zarówno w e-commerce, jak i w B2B.'),
+            h3('Czy SALESmanago nadaje się dla małego sklepu internetowego?'),
+            p('Może, jeśli sklep ma bazę kontaktów, którą chce rozwijać, i zasoby, żeby prowadzić automatyzacje po wdrożeniu. Przy bardzo małej bazie lub braku osoby odpowiedzialnej za komunikację lepiej zacząć od kilku podstawowych scenariuszy i rozbudowywać je stopniowo.'),
+            h3('Ile trwa wdrożenie SALESmanago?'),
+            p('To zależy od zakresu: liczby integracji, stanu danych i liczby scenariuszy na start. Podstawowa konfiguracja z kilkoma scenariuszami jest znacznie krótsza niż wdrożenie z integracją CRM, wieloma kanałami i lead scoringiem. Harmonogram ustala się po audycie danych i procesów.'),
+            h3('Czym różni się SALESmanago od zwykłego narzędzia do newslettera?'),
+            p('Narzędzie do newslettera wysyła kampanie do list kontaktów. SALESmanago łączy dane z wielu źródeł w profil klienta, śledzi jego zachowanie na stronie i automatycznie dobiera treść, kanał i moment komunikacji.'),
+            h3('Jak SALESmanago podchodzi do zgód marketingowych i RODO?'),
+            p('Platforma przechowuje informacje o zgodach przy profilu kontaktu i pozwala wysyłać komunikację tylko do osób, które ją wyraziły. Za poprawne zbieranie zgód, treść klauzul i politykę prywatności odpowiada jednak firma, która z platformy korzysta – warto to uporządkować przed startem wysyłek.'),
+            h3('Czy SALESmanago integruje się ze sklepem internetowym?'),
+            p('Tak. Platforma ma integracje z popularnymi platformami e-commerce, a przy niestandardowych sklepach dane przekazuje się przez API. Integracja jest podstawą scenariuszy takich jak porzucony koszyk czy rekomendacje produktów.'),
         ]),
     },
     // SEO expansion (2026-12-12): ranks 27–57 for „clarity” / „microsoft clarity”.

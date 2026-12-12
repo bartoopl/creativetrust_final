@@ -13,13 +13,16 @@ const hrefs = (entry) => entry.content.flatMap((block) => cellsOf(block).flatMap
 test('sales-manago carries the H1, H2s and link from WEW-12', () => {
     const entry = applyKnowledgeBaseSeo('sales-manago', sanityEntry);
     assert.equal(entry.headline, 'SALESmanago – co to jest i jak działa platforma marketing automation');
-    assert.deepEqual(headings(entry, 'h2'), [
+    // The WEW-12 headings stay; the 2026-12-12 expansion adds its sections around them.
+    for (const heading of [
         'Co to jest SALESmanago',
         'Najważniejsze funkcje',
         'Ile kosztuje SALESmanago',
         'SALESmanago a inne platformy marketing automation',
         'Wdrożenie SALESmanago z agencją',
-    ]);
+    ]) {
+        assert.ok(headings(entry, 'h2').includes(heading), heading);
+    }
     assert.ok(hrefs(entry).includes('/uslugi/marketing-automation'));
 });
 
