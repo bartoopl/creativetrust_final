@@ -30,8 +30,8 @@ test('the Markdown twin is noindex but still followed', () => {
 const EXPECTED_LINKS = {
     'audyt-e-commerce-checklista': ['/uslugi/audyt-e-commerce', '/uslugi/zarzadzanie-e-commerce'],
     'ile-kosztuje-audyt-e-commerce': ['/uslugi/audyt-e-commerce', '/uslugi/zarzadzanie-e-commerce'],
-    'audyt-seo-sklepu-internetowego-checklista': ['/uslugi/audyt-e-commerce'],
-    'audyt-ux-sklepu-internetowego-checklista': ['/uslugi/audyt-e-commerce'],
+    'audyt-seo-sklepu-internetowego-checklista': ['/uslugi/audyt-e-commerce', '/uslugi/audyt-seo-sklepu'],
+    'audyt-ux-sklepu-internetowego-checklista': ['/uslugi/audyt-e-commerce', '/uslugi/audyt-ux-sklepu'],
     'audyt-strony-internetowej-checklista': ['/uslugi/audyt-strony-internetowej', '/uslugi/strony-www'],
     'ile-kosztuje-audyt-strony-internetowej': ['/uslugi/audyt-strony-internetowej', '/uslugi/strony-www'],
     'tworzenie-stron-internetowych-przewodnik-od-a-do-z-dla-kreatywnych-przedsiebiorcow': ['/uslugi/strony-www', '/uslugi/e-commerce'],
