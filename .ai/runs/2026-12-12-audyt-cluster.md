@@ -51,9 +51,14 @@ Give Google service-intent pages for "audyt sklepu internetowego": three new ser
 ## Risks
 
 - Blog slugs live in the CMS: `/blog/ile-kosztuje-audyt-e-commerce` and `/blog/audyt-e-commerce-checklista` are already linked from main and pinned in tests, so they are treated as live; verified against production during the link check.
+- `pageAlternates` throws for pages without an English pair; the three Polish-only pages use `alternates: { canonical }` like `/uslugi/audyt-google-ads`.
+- Brief titles were 63–68 chars against the 60-char limit; shortened, phrase kept first.
+- Pre-existing, not touched: 4 `eslint .` errors (ConsentManager, ContactForm, CookieConsent, LandingLeadForm); `seo-internal-links.test.mjs` fails when the checkout path contains a space (`URL.pathname` keeps `%20`) — passes from a space-free copy.
 - No `.ai/agentic.config.json` in the repo: the run uses defaults (base `main`, runs dir `.ai/runs`, validation = the package.json scripts above, existing GitHub labels).
 
 ## Progress
+
+PR: #74
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
@@ -72,4 +77,4 @@ Give Google service-intent pages for "audyt sklepu internetowego": three new ser
 
 ### Phase 3: Weryfikacja
 
-- [ ] 3.1 Full gate, local render, sitemap and JSON-LD check
+- [x] 3.1 Full gate, local render, sitemap and JSON-LD check — b0f8876
