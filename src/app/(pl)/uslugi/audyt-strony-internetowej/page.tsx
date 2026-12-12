@@ -170,7 +170,7 @@ export default function WebsiteAuditPage() {
     const faqSchema = buildFaqSchema(faqs);
 
     return (
-        <main className="min-h-screen bg-white">
+        <main style={{ minHeight: '100vh' }}>
             <SchemaScript schema={[breadcrumbSchema, serviceSchema, faqSchema]} />
 
             <PageHero

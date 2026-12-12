@@ -100,7 +100,7 @@ export default function GoogleAdsAuditPage() {
     const faqSchema = buildFaqSchema(faqs);
 
     return (
-        <main className="min-h-screen bg-white">
+        <main style={{ minHeight: '100vh' }}>
             <SchemaScript schema={breadcrumbSchema} />
             <SchemaScript schema={serviceSchema} />
             <SchemaScript schema={faqSchema} />
