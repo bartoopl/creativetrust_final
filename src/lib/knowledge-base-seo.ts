@@ -338,16 +338,54 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
         seoDescription:
             'CPS (Cost Per Sale) to koszt jednej sprzedaży. CPS = koszt kampanii / liczba sprzedaży. Zobacz przykład obliczenia i porównanie z CPA i ROAS.',
         content: portableText([
+            p(
+                'CPS (Cost Per Sale) to koszt pozyskania jednej sprzedaży: dzielisz koszt kampanii przez liczbę sprzedaży, które przyniosła. Tak samo nazywa się model rozliczeń, w którym reklamodawca płaci wydawcy lub partnerowi wyłącznie za zrealizowaną sprzedaż, a nie za wyświetlenia czy kliknięcia.',
+            ),
+
             h2('Co to jest CPS'),
             p('CPS (ang. Cost Per Sale) to koszt uzyskania jednej sprzedaży, a zarazem model rozliczeń w marketingu internetowym, w którym reklamodawca płaci tylko za sprzedaż zrealizowaną dzięki kampanii. W przeciwieństwie do modelu CPC płatność następuje dopiero po wygenerowaniu rzeczywistego przychodu.'),
             p('CPS opiera się na efektywności – jeśli reklama nie przyniesie sprzedaży, reklamodawca nie ponosi kosztu. Ten model jest często stosowany w:'),
             bullet('programach afiliacyjnych,'),
             bullet('marketingu partnerskim,'),
             bullet('działaniach performance marketingowych.'),
+            p(
+                'Warto rozróżnić dwa znaczenia skrótu. CPS jako ',
+                { text: 'wskaźnik', strong: true },
+                ' liczysz dla każdej kampanii, także rozliczanej za kliknięcia – pokazuje, ile realnie kosztuje Cię jedna transakcja. CPS jako ',
+                { text: 'model rozliczeń', strong: true },
+                ' oznacza umowę, w której stawka za sprzedaż jest ustalona z góry, najczęściej jako procent wartości zamówienia albo stała kwota.',
+            ),
 
             h2('Wzór i przykład obliczenia'),
             p({ text: 'CPS = koszt kampanii / liczba sprzedaży', strong: true }),
             p('Jeśli wydasz 1000 zł i uzyskasz 50 sprzedaży, Twój CPS wynosi 20 zł (1000 zł / 50 = 20 zł).'),
+            p(
+                'Do kosztu kampanii wliczaj wszystko, co trzeba było wydać, żeby sprzedaż się wydarzyła: budżet mediowy, prowizje partnerów, koszt narzędzi i obsługi kampanii. Liczba sprzedaży to transakcje przypisane do kampanii w wybranym modelu atrybucji – dlatego ten sam CPS może wyglądać inaczej w panelu reklamowym, w ',
+                { text: 'Google Analytics', href: '/baza-wiedzy/google-analytics' },
+                ' i w danych sklepu.',
+            ),
+            p('Poniższa tabela pokazuje, jak liczyć CPS w kilku przykładowych sytuacjach (dane przykładowe, do samodzielnego przeliczenia):'),
+            table(
+                ['Sytuacja', 'Koszt', 'Liczba sprzedaży', 'CPS'],
+                ['Kampania rozliczana za kliknięcia', '2 000 zł budżetu', '40', '50 zł'],
+                ['Program afiliacyjny, prowizja 10% od zamówienia o wartości 300 zł', '30 zł prowizji za każde zamówienie', '1', '30 zł'],
+                ['Kampania + obsługa', '1 500 zł budżetu + 500 zł obsługi', '25', '80 zł'],
+                ['Kampania bez sprzedaży', '800 zł budżetu', '0', 'nie da się policzyć – koszt bez efektu'],
+            ),
+            p(
+                'Ostatni wiersz pokazuje główną różnicę między wskaźnikiem a modelem. W kampanii rozliczanej za kliknięcia koszt ponosisz zawsze, a w modelu CPS płacisz dopiero wtedy, gdy sprzedaż faktycznie nastąpi.',
+            ),
+
+            h2('Jaki CPS jest opłacalny'),
+            p(
+                'Nie ma jednej „dobrej” wartości CPS – opłacalność zależy od marży i wartości klienta. Punkt odniesienia wyznacza maksymalny CPS, czyli kwota, jaką możesz wydać na sprzedaż bez straty:',
+            ),
+            p({ text: 'maksymalny CPS = średnia wartość zamówienia × marża brutto (%) − pozostałe koszty realizacji zamówienia', strong: true }),
+            p(
+                'Przykład: przy zamówieniu za 200 zł, marży brutto 40% i 20 zł kosztów pakowania i obsługi maksymalny CPS wynosi 60 zł (200 × 0,4 − 20). Każda kampania z CPS poniżej tej kwoty zarabia na pierwszym zamówieniu, a powyżej – musi się zwrócić na kolejnych zakupach tego samego klienta. Wtedy do oceny potrzebny jest już ',
+                { text: 'ROI', href: '/baza-wiedzy/roi' },
+                ' i wartość klienta w czasie (LTV).',
+            ),
 
             h2('CPS a CPA i ROAS'),
             p(
@@ -364,6 +402,10 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
 
             h2('Kiedy stosować model CPS'),
             p('CPS najlepiej sprawdza się w e-commerce i wszędzie tam, gdzie sprzedaż można precyzyjnie przypisać do źródła. To dobry model dla marek, które chcą maksymalnie kontrolować ROI i płacić tylko za faktyczne wyniki sprzedażowe.'),
+            h3('CPS w programach afiliacyjnych'),
+            p(
+                'W afiliacji stawkę CPS ustala się zwykle na dwa sposoby: jako procent od wartości zamówienia albo jako stałą kwotę za każdą sprzedaż. Prowizja procentowa rośnie razem z koszykiem, więc lepiej pasuje do sklepów z szerokim zakresem cen. Stała kwota jest prostsza do kontrolowania, gdy marża na produktach jest podobna. W obu przypadkach warto z góry ustalić, co dzieje się ze zwrotami i anulowanymi zamówieniami, jak długo działa plik cookie partnera i który kanał dostaje prowizję, gdy klient przed zakupem trafił na sklep z kilku źródeł.',
+            ),
             h3('Zalety modelu CPS'),
             bullet('Płacisz tylko za efekty – realne transakcje.'),
             bullet('Niskie ryzyko finansowe po stronie reklamodawcy.'),
@@ -377,6 +419,56 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             numbered('Zadbaj o atrakcyjną ofertę i wysoki współczynnik konwersji.'),
             numbered('Mierz i analizuj dokładnie ścieżki zakupowe.'),
             numbered('Ustal realistyczny, ale motywujący poziom prowizji.'),
+            numbered('Porównuj CPS kanałów z maksymalnym kosztem sprzedaży, a nie między sobą – tańszy kanał nie zawsze przyprowadza klientów, którzy wracają po kolejne zakupy.'),
+
+            h2('CPS a inne modele rozliczeń'),
+            p(
+                'Model rozliczeń decyduje o tym, kto bierze na siebie ryzyko, że kampania nie przyniesie wyniku. Im bliżej sprzedaży jest moment płatności, tym mniejsze ryzyko reklamodawcy, ale też trudniej znaleźć partnera, który się na to zgodzi.',
+            ),
+            table(
+                ['Model', 'Za co płacisz', 'Ryzyko reklamodawcy', 'Typowe zastosowanie'],
+                [{ text: 'CPM', href: '/baza-wiedzy/cpm' }, '1000 wyświetleń reklamy', 'Wysokie', 'Kampanie zasięgowe i wizerunkowe'],
+                [{ text: 'CPC', href: '/baza-wiedzy/cpc' }, 'Kliknięcie w reklamę', 'Średnie', 'Google Ads, Meta Ads, ruch na stronę'],
+                [{ text: 'CPL', href: '/baza-wiedzy/cpl' }, 'Pozyskany kontakt (lead)', 'Niższe', 'B2B, usługi, formularze'],
+                [{ text: 'CPA', href: '/baza-wiedzy/cpa' }, 'Określone działanie (konwersję)', 'Niskie', 'Zapisy, rejestracje, zakupy'],
+                ['CPS', 'Zrealizowaną sprzedaż', 'Najniższe', 'Afiliacja, marketplace’y, e-commerce'],
+            ),
+
+            h2('Jak mierzyć CPS w sklepie internetowym'),
+            p('CPS jest tak dokładny, jak dane o sprzedaży, na których go liczysz. Zanim zaczniesz porównywać kampanie, sprawdź:'),
+            bullet('czy każda transakcja wysyła zdarzenie zakupu z wartością zamówienia i identyfikatorem transakcji,'),
+            bullet('czy zamówienia anulowane i zwroty są odejmowane, a nie liczone jako sprzedaż,'),
+            bullet(
+                'czy linki z kampanii mają spójne parametry ',
+                { text: 'UTM', href: '/baza-wiedzy/utm' },
+                ', a partnerzy afiliacyjni własne kody lub linki śledzące,',
+            ),
+            bullet('czy ta sama sprzedaż nie jest przypisywana jednocześnie kilku kanałom, z których każdy chce prowizji,'),
+            bullet('czy porównujesz CPS w tym samym oknie konwersji i modelu atrybucji.'),
+            p(
+                'Jak poprawnie skonfigurować pomiar konwersji, opisujemy w artykule ',
+                { text: 'konwersje Google Ads, GA4 i GTM', href: '/blog/konwersje-google-ads-ga4-gtm' },
+                '.',
+            ),
+
+            h2('Sprawdź, ile naprawdę kosztuje Cię sprzedaż'),
+            p(
+                'Jeśli nie wiesz, który kanał dowozi sprzedaż najtaniej albo dane w panelach reklamowych nie zgadzają się z zamówieniami w sklepie, zacznij od ',
+                { text: 'audytu e-commerce', href: '/uslugi/audyt-e-commerce' },
+                '. Sprawdzamy analitykę, kampanie, ścieżkę zakupową i marżę, żeby pokazać, gdzie sklep traci pieniądze i co poprawić najpierw. Audyt kosztuje 3 000 zł netto, raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu.',
+            ),
+
+            h2('FAQ'),
+            h3('Co oznacza skrót CPS?'),
+            p('CPS to skrót od ang. Cost Per Sale, czyli koszt jednej sprzedaży. Oznacza zarówno wskaźnik (koszt kampanii podzielony przez liczbę sprzedaży), jak i model rozliczeń, w którym płacisz tylko za zrealizowaną sprzedaż.'),
+            h3('Jak obliczyć CPS?'),
+            p('Podziel łączny koszt kampanii przez liczbę sprzedaży, które przyniosła. Przy koszcie 1000 zł i 50 sprzedażach CPS wynosi 20 zł.'),
+            h3('Czym różni się CPS od CPA?'),
+            p('CPA liczy koszt dowolnej konwersji, np. zapisu do newslettera, rejestracji lub zakupu. CPS dotyczy wyłącznie sprzedaży. Gdy jedyną konwersją jest zakup, oba wskaźniki są równe.'),
+            h3('Czy niski CPS oznacza, że kampania jest opłacalna?'),
+            p('Nie zawsze. Niski CPS przy niskiej wartości zamówienia i małej marży wciąż może oznaczać stratę. Porównuj CPS z maksymalnym kosztem sprzedaży, jaki pozwala Ci zarobić na zamówieniu, a przy powtarzalnych zakupach – z wartością klienta w czasie.'),
+            h3('Gdzie najczęściej stosuje się model CPS?'),
+            p('W programach afiliacyjnych, marketingu partnerskim i współpracach z wydawcami, którzy promują produkty sklepów internetowych. Partner dostaje prowizję od każdej sprzedaży, którą da się przypisać do jego linku lub kodu.'),
         ]),
     },
     // WEW-18: a short dictionary entry. The full answer to „co to jest ssl” is the blog article it links to.
