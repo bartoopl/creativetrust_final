@@ -37,7 +37,8 @@ for (const [route, { mustLink }] of Object.entries(CLUSTER)) {
         assert.match(src, /title: \{ absolute: PAGE_TITLE \}/);
         assert.equal((src.match(/title: PAGE_TITLE,/g) ?? []).length, 2, 'OpenGraph and Twitter reuse PAGE_TITLE');
         assert.match(src, new RegExp(`const PATH = '${route}'`));
-        assert.match(src, /alternates: pageAlternates\(PATH, 'pl', SITE_URL\)/);
+        assert.match(src, /alternates: \{ canonical: canonicalUrl \}/);
+        assert.match(src, /const canonicalUrl = `\$\{SITE_URL\}\$\{PATH\}`/);
     });
 
     test(`${route}: Service, FAQPage and BreadcrumbList JSON-LD`, () => {

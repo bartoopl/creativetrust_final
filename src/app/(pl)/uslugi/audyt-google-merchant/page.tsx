@@ -9,7 +9,6 @@ import Section from '@/components/ui/Section';
 import { BulletColumns, InlineCTA, NumberedGrid, SplitLayout } from '@/components/LandingBlocks';
 import { AUDIT_HREF, MANAGEMENT_HREF } from '@/lib/experience';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
-import { pageAlternates } from '@/lib/i18n';
 
 const PATH = '/uslugi/audyt-google-merchant';
 const canonicalUrl = `${SITE_URL}${PATH}`;
@@ -30,7 +29,8 @@ const AUDIT_PRICE = '3 000 zł netto';
 export const metadata: Metadata = {
     title: { absolute: PAGE_TITLE },
     description: PAGE_DESCRIPTION,
-    alternates: pageAlternates(PATH, 'pl', SITE_URL),
+    // Polish-only page (no English twin, so no hreflang pair): canonical only, like /uslugi/audyt-google-ads.
+    alternates: { canonical: canonicalUrl },
     openGraph: {
         title: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
