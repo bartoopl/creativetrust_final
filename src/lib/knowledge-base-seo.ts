@@ -124,10 +124,6 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
         shortDescription:
             'SALESmanago to platforma marketing automation dla firm, które chcą efektywnie zarządzać relacjami z klientami i personalizować marketing.',
         content: portableText([
-            p(
-                'SALESmanago to polska platforma marketing automation z wbudowaną bazą danych klientów (CDP). Zbiera informacje o kontaktach ze strony, sklepu, e-maili i innych kanałów, łączy je w jeden profil klienta i na tej podstawie automatycznie wysyła spersonalizowane wiadomości: e-maile, SMS-y, powiadomienia web push i rekomendacje produktów.',
-            ),
-
             h2('Co to jest SALESmanago'),
             p(
                 'SALESmanago to jedna z najbardziej zaawansowanych platform do automatyzacji marketingu, skierowana do firm, które chcą efektywnie zarządzać relacjami z klientami oraz personalizować swoje działania marketingowe. Platforma łączy różnorodne funkcje w jednym systemie, wspierając sprzedaż, marketing i obsługę klienta.',
@@ -145,7 +141,7 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             h3('Marketing automation'),
             p('Platforma pozwala tworzyć wieloetapowe scenariusze marketingowe, takie jak kampanie lead nurturing, przypomnienia o porzuconym koszyku czy rekomendacje produktów.'),
             h3('E-mail i SMS marketing'),
-            p('Kampanie e-mailowe i SMS-owe mogą być w pełni zautomatyzowane i personalizowane – treść, moment wysyłki i kanał zależą od zachowania odbiorcy.'),
+            p('Kampanie e-mailowe i SMS-owe mogą być w pełni zautomatyzowane i personalizowane, co zwiększa zaangażowanie odbiorców.'),
             h3('Integracja z e-commerce'),
             p('SALESmanago wspiera integrację z popularnymi platformami e-commerce, co umożliwia m.in. analizę zachowań zakupowych i rekomendacje produktów w czasie rzeczywistym.'),
             p(
@@ -157,36 +153,14 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             p('Dzięki sztucznej inteligencji platforma przewiduje zachowania klientów, pomagając marketerom podejmować bardziej świadome decyzje.'),
             h3('Dlaczego warto używać SALESmanago'),
             bullet({ text: 'Skalowalność:', strong: true }, ' platforma sprawdza się w małych, średnich i dużych firmach.'),
-            bullet({ text: 'Personalizacja:', strong: true }, ' komunikacja dopasowana do segmentu i historii klienta zamiast jednej wiadomości do całej bazy.'),
+            bullet({ text: 'Personalizacja:', strong: true }, ' precyzyjne dostosowywanie komunikacji zwiększa konwersje.'),
             bullet({ text: 'Oszczędność czasu:', strong: true }, ' automatyzacja rutynowych działań pozwala skupić się na strategii.'),
-            bullet({ text: 'Wsparcie sprzedaży:', strong: true }, ' narzędzia do analizy i segmentacji pomagają identyfikować najbardziej obiecujących klientów.'),
-            bullet({ text: 'Lepsze relacje z klientami:', strong: true }, ' komunikacja dopasowana do potrzeb klienta, a nie do kalendarza wysyłek.'),
+            bullet({ text: 'Zwiększenie sprzedaży:', strong: true }, ' narzędzia do analizy i segmentacji pomagają identyfikować najbardziej obiecujących klientów.'),
+            bullet({ text: 'Lepsze relacje z klientami:', strong: true }, ' dostosowanie komunikacji do indywidualnych potrzeb zwiększa ich satysfakcję.'),
             h3('Przykłady zastosowania'),
             bullet({ text: 'E-commerce:', strong: true }, ' automatyczne przypomnienia o porzuconych koszykach i rekomendacje produktów.'),
-            bullet({ text: 'Branża B2B:', strong: true }, ' lead scoring i kampanie nurturingowe, które przekazują handlowcom kontakty gotowe do rozmowy.'),
+            bullet({ text: 'Branża B2B:', strong: true }, ' lead scoring i kampanie nurturingowe zwiększające skuteczność zespołu sprzedażowego.'),
             bullet({ text: 'Eventy i konferencje:', strong: true }, ' zarządzanie bazą kontaktów i automatyczne przypomnienia o wydarzeniach.'),
-
-            h2('Jak działa SALESmanago w praktyce'),
-            p(
-                'Praca z platformą opiera się na prostym schemacie: zdarzenie, warunek, akcja. Zdarzeniem może być wizyta na stronie, dodanie produktu do koszyka, zakup albo brak aktywności przez określony czas. Warunek zawęża grupę odbiorców, np. do klientów z danego segmentu, a akcja to wysłanie wiadomości, dodanie tagu, zmiana punktacji kontaktu albo powiadomienie handlowca.',
-            ),
-            p('Najczęściej wdrażane scenariusze w sklepie internetowym wyglądają tak:'),
-            table(
-                ['Scenariusz', 'Co go uruchamia', 'Co robi platforma'],
-                ['Powitanie nowego kontaktu', 'Zapis do newslettera lub rejestracja konta', 'Wysyła serię wiadomości powitalnych i zbiera pierwsze preferencje'],
-                ['Porzucony koszyk', 'Produkty w koszyku bez złożonego zamówienia', 'Przypomina o koszyku e-mailem, SMS-em lub web pushem'],
-                ['Porzucone przeglądanie', 'Oglądanie produktów lub kategorii bez dodania do koszyka', 'Pokazuje oglądane produkty i podobne propozycje'],
-                ['Po zakupie', 'Złożone zamówienie', 'Prosi o opinię i proponuje produkty uzupełniające'],
-                ['Reaktywacja', 'Brak zakupu lub aktywności przez wybrany czas', 'Przypomina o marce i sprawdza, czy kontakt nadal jest zainteresowany'],
-                ['Lead scoring (B2B)', 'Aktywność kontaktu: wizyty, pobrania, otwarcia wiadomości', 'Nalicza punkty i przekazuje gorące kontakty do działu sprzedaży'],
-            ),
-            p(
-                'Krok po kroku, od mapy danych po pierwsze scenariusze, opisujemy wdrożenie w artykule ',
-                { text: 'wdrożenie SALESmanago dla e-commerce', href: '/blog/wdrozenie-salesmanago-dla-ecommerce' },
-                ', a szerzej o samej automatyzacji – w haśle ',
-                { text: 'marketing automation', href: '/baza-wiedzy/marketing-automation' },
-                '.',
-            ),
 
             h2('Ile kosztuje SALESmanago'),
             p('Na koszt korzystania z SALESmanago składają się dwie części: licencja na platformę oraz praca nad wdrożeniem i rozwojem automatyzacji. Aktualną cenę licencji dla swojej firmy najlepiej potwierdzić w indywidualnej ofercie.'),
@@ -217,23 +191,6 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             numbered({ text: 'Scenariusze i lejki', strong: true }, ' – welcome flow, lead nurturing i odzyskiwanie kontaktu.'),
             numbered({ text: 'Pomiar i rozwój', strong: true }, ' – raportowanie, testy i optymalizacja.'),
             p('Szerszy zakres, w tym integracje CRM i AI w kampaniach, opisujemy na stronie usługi ', { text: 'marketing automation dla firm', href: '/uslugi/marketing-automation' }, '.'),
-            p(
-                'Jeśli prowadzisz sklep i nie wiesz jeszcze, czy automatyzacja to dobry kolejny krok, zacznij od audytu e-commerce. Sprawdzamy dane o klientach i zamówieniach, analitykę, ścieżkę zakupową i komunikację, a w raporcie wskazujemy, które scenariusze mają sens w pierwszej kolejności. Audyt kosztuje 3 000 zł netto, raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu.',
-            ),
-
-            h2('FAQ'),
-            h3('Do czego służy SALESmanago?'),
-            p('Do zbierania danych o klientach w jednym miejscu i automatycznej, spersonalizowanej komunikacji z nimi: e-mailem, SMS-em, web pushem i na stronie. Platforma wspiera marketing, sprzedaż i obsługę klienta, zarówno w e-commerce, jak i w B2B.'),
-            h3('Czy SALESmanago nadaje się dla małego sklepu internetowego?'),
-            p('Może, jeśli sklep ma bazę kontaktów, którą chce rozwijać, i zasoby, żeby prowadzić automatyzacje po wdrożeniu. Przy bardzo małej bazie lub braku osoby odpowiedzialnej za komunikację lepiej zacząć od kilku podstawowych scenariuszy i rozbudowywać je stopniowo.'),
-            h3('Ile trwa wdrożenie SALESmanago?'),
-            p('To zależy od zakresu: liczby integracji, stanu danych i liczby scenariuszy na start. Podstawowa konfiguracja z kilkoma scenariuszami jest znacznie krótsza niż wdrożenie z integracją CRM, wieloma kanałami i lead scoringiem. Harmonogram ustala się po audycie danych i procesów.'),
-            h3('Czym różni się SALESmanago od zwykłego narzędzia do newslettera?'),
-            p('Narzędzie do newslettera wysyła kampanie do list kontaktów. SALESmanago łączy dane z wielu źródeł w profil klienta, śledzi jego zachowanie na stronie i automatycznie dobiera treść, kanał i moment komunikacji.'),
-            h3('Jak SALESmanago podchodzi do zgód marketingowych i RODO?'),
-            p('Platforma przechowuje informacje o zgodach przy profilu kontaktu i pozwala wysyłać komunikację tylko do osób, które ją wyraziły. Za poprawne zbieranie zgód, treść klauzul i politykę prywatności odpowiada jednak firma, która z platformy korzysta – warto to uporządkować przed startem wysyłek.'),
-            h3('Czy SALESmanago integruje się ze sklepem internetowym?'),
-            p('Tak. Platforma ma integracje z popularnymi platformami e-commerce, a przy niestandardowych sklepach dane przekazuje się przez API. Integracja jest podstawą scenariuszy takich jak porzucony koszyk czy rekomendacje produktów.'),
         ]),
     },
     // SEO expansion (2026-12-12): ranks 27–57 for „clarity” / „microsoft clarity”.
@@ -552,106 +509,23 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
     // asked for and link the related entries and service pages.
     'google-analytics': {
         headline: 'Google Analytics (GA4) – co to jest i jak działa?',
-        shortDescription: 'Google Analytics 4 to darmowe narzędzie Google do pomiaru ruchu, zachowań i konwersji na stronie oraz w aplikacji.',
         seoDescription:
             'Google Analytics (GA4) – co to jest i jak działa? Zdarzenia i konwersje, najważniejsze raporty oraz co sprawdzić w audycie Google Analytics.',
         content: portableText([
-            p(
-                'Google Analytics 4 (GA4) to darmowe narzędzie Google do mierzenia ruchu na stronie internetowej i w aplikacji. Pokazuje, skąd przychodzą użytkownicy, co robią na stronie i które działania kończą się konwersją, np. zakupem albo wysłaniem formularza. GA4 zbiera dane w formie zdarzeń, a nie sesji, jak robiła to poprzednia wersja – Universal Analytics.',
-            ),
-
             h2('Co to jest Google Analytics 4'),
             p(
                 'Google Analytics to darmowe narzędzie Google do analizy ruchu na stronie i w aplikacjach. Wersja GA4 opiera się na zdarzeniach, a nie na sesjach, i pokazuje, co użytkownicy robią, skąd przychodzą i które działania kończą się konwersją. Dzięki temu właściciele stron zbierają, analizują i interpretują dane o zachowaniu użytkowników, żeby lepiej rozumieć ich potrzeby i optymalizować marketing.',
             ),
-            p(
-                'GA4 jest dziś jedyną rozwijaną wersją Google Analytics. Universal Analytics przestał zbierać dane w 2023 roku, więc każda strona, która chce mierzyć ruch w narzędziach Google, korzysta z GA4. Bezpłatna wersja wystarcza większości firm; duże organizacje mogą sięgnąć po płatną wersję Google Analytics 360.',
-            ),
-
             h2('Jak działa GA4 (zdarzenia, konwersje)'),
             p(
                 'GA4 wykorzystuje kod śledzenia dodany do strony. Kod zbiera dane o zdarzeniach, takie jak odsłony, kliknięcia i zakupy, a informacje trafiają na serwery Google, gdzie są przetwarzane i prezentowane w raportach. Zdarzenia opisują konkretne działania, a konwersje to te, które mają wartość biznesową, np. wysłanie formularza albo zakup. Dzięki temu raporty pokazują nie tylko ruch, ale i jego efekt.',
             ),
-            p('Zdarzenia w GA4 dzielą się na cztery grupy:'),
-            bullet({ text: 'zbierane automatycznie', strong: true }, ' – np. pierwsza wizyta i rozpoczęcie sesji, rejestrowane od razu po instalacji,'),
-            bullet({ text: 'pomiar zaawansowany', strong: true }, ' – przewijanie, kliknięcia w linki wychodzące, wyszukiwanie w witrynie, pobrania plików i odtworzenia wideo, włączane jednym przełącznikiem,'),
-            bullet({ text: 'zalecane', strong: true }, ' – zdarzenia o nazwach zaproponowanych przez Google, np. add_to_cart, begin_checkout i purchase w sklepie,'),
-            bullet({ text: 'niestandardowe', strong: true }, ' – zdarzenia, które definiujesz sam, gdy żadna z powyższych grup nie opisuje działania, które chcesz mierzyć.'),
-            p(
-                'Najważniejsze zdarzenia oznaczasz jako kluczowe – to one są konwersjami w raportach i w Google Ads. Do każdego zdarzenia można dołączyć parametry, np. wartość zamówienia, walutę czy nazwę produktu.',
-            ),
-
-            h2('Najważniejsze pojęcia w GA4'),
-            table(
-                ['Pojęcie', 'Co oznacza w GA4', 'Do czego się przydaje'],
-                ['Zdarzenie', 'Pojedyncze działanie użytkownika, np. odsłona, kliknięcie, zakup', 'Podstawowa jednostka danych w raportach'],
-                ['Zdarzenie kluczowe (konwersja)', 'Zdarzenie oznaczone jako ważne dla biznesu', 'Ocena skuteczności kanałów i kampanii'],
-                ['Parametr', 'Dodatkowa informacja dołączona do zdarzenia, np. wartość zamówienia', 'Szczegółowe raporty i segmentacja'],
-                ['Sesja zaangażowana', 'Sesja, w której użytkownik faktycznie korzystał ze strony', 'Ocena jakości ruchu'],
-                ['Współczynnik zaangażowania', 'Odsetek sesji zaangażowanych', 'Następca współczynnika odrzuceń z Universal Analytics'],
-                ['Strumień danych', 'Źródło danych: strona internetowa albo aplikacja', 'Łączenie strony i aplikacji w jednej usłudze'],
-                ['Eksploracje', 'Raporty budowane samodzielnie, np. ścieżki i lejki', 'Analizy wykraczające poza raporty standardowe'],
-            ),
-
             h2('Najważniejsze raporty'),
             p('W codziennej pracy najczęściej sprawdza się:'),
             bullet('raport użytkowników – liczba osób, urządzenia i lokalizacje,'),
             bullet('raport pozyskiwania – źródła ruchu: organiczne, płatne, bezpośrednie i społecznościowe,'),
             bullet('raport zaangażowania – czas na stronie, przewijanie i zdarzenia,'),
-            bullet('raport konwersji – ile zdarzeń biznesowych udało się wygenerować,'),
-            bullet('raport utrzymania – ilu użytkowników wraca na stronę po pierwszej wizycie i jak często,'),
-            bullet('raport czasu rzeczywistego – co dzieje się na stronie w tej chwili, przydatny do sprawdzenia nowo wdrożonych zdarzeń.'),
-            p(
-                'W sklepie internetowym dochodzą raporty e-commerce: zakupy, przychód i produkty. Pokazują, które produkty są oglądane, dodawane do koszyka i kupowane, ale wymagają wdrożenia zdarzeń e-commerce ze wszystkimi parametrami. Które dane analizować w pierwszej kolejności, opisujemy w artykule ',
-                { text: 'jakie dane z Google Analytics warto analizować w celu poprawienia konwersji', href: '/blog/jakie-dane-z-google-analytics-warto-analizowac-w-celu-poprawienia-konwersji-na-stronie' },
-                '.',
-            ),
-
-            h2('Jak skonfigurować Google Analytics 4'),
-            numbered('Utwórz konto i usługę GA4 w panelu Google Analytics, a następnie dodaj strumień danych dla strony internetowej.'),
-            numbered(
-                'Zainstaluj tag Google na stronie: bezpośrednio w kodzie, przez wtyczkę do CMS albo przez ',
-                { text: 'Google Tag Manager', href: '/baza-wiedzy/google-tag-manager' },
-                ', który ułatwia późniejsze dodawanie zdarzeń.',
-            ),
-            numbered('Włącz pomiar zaawansowany i sprawdź, które zdarzenia zbierają się automatycznie.'),
-            numbered('Skonfiguruj zdarzenia kluczowe: zakup, wysłanie formularza, zapis do newslettera, kliknięcie w numer telefonu.'),
-            numbered('Ustaw filtr ruchu wewnętrznego, wydłuż okres przechowywania danych i wdróż Consent Mode zgodnie z banerem zgód.'),
-            numbered(
-                'Połącz GA4 z Google Ads i ',
-                { text: 'Google Search Console', href: '/baza-wiedzy/google-search-console' },
-                ', a w linkach z kampanii używaj spójnych parametrów ',
-                { text: 'UTM', href: '/baza-wiedzy/utm' },
-                '.',
-            ),
-            p(
-                'Szczegóły konfiguracji konwersji między GA4, Google Ads i Tag Managerem opisujemy w artykule ',
-                { text: 'konwersje Google Ads, GA4 i GTM', href: '/blog/konwersje-google-ads-ga4-gtm' },
-                '.',
-            ),
-
-            h2('Google Analytics a inne narzędzia Google'),
-            p(
-                'GA4 często myli się z narzędziami, które działają obok niego. Każde odpowiada na inne pytanie i najlepiej sprawdzają się razem:',
-            ),
-            bullet(
-                { text: 'Google Tag Manager', strong: true },
-                ' nie mierzy niczego sam – to menedżer, który wysyła dane do GA4, Google Ads i innych narzędzi, gdy na stronie zajdzie określone zdarzenie.',
-            ),
-            bullet(
-                { text: 'Google Search Console', strong: true },
-                ' pokazuje, jak strona wygląda w wyszukiwarce: na jakie frazy się wyświetla, ile ma kliknięć z wyników i czy Google ją poprawnie indeksuje. GA4 pokazuje, co dzieje się już po wejściu na stronę.',
-            ),
-            bullet(
-                { text: 'Google Ads', strong: true },
-                ' korzysta z konwersji z GA4 albo z własnego tagu konwersji, żeby optymalizować kampanie pod sprzedaż i leady.',
-            ),
-            bullet(
-                { text: 'Narzędzia do analizy zachowań', strong: true },
-                ', jak Clarity, uzupełniają liczby z GA4 o mapy cieplne i nagrania sesji, które pokazują, dlaczego użytkownicy rezygnują.',
-            ),
-            p('Dopiero połączenie tych źródeł daje pełny obraz: od wyszukiwania, przez kliknięcie w reklamę, po zakup.'),
-
+            bullet('raport konwersji – ile zdarzeń biznesowych udało się wygenerować.'),
             h2('Audyt Google Analytics – co sprawdzić'),
             p('Zanim zaufasz danym, sprawdź konfigurację:'),
             bullet('czy wszystkie formularze i zakupy wysyłają zdarzenia konwersji,'),
@@ -669,14 +543,6 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
                 { text: 'ROI', href: '/baza-wiedzy/roi' },
                 '.',
             ),
-
-            h2('Analityka w audycie sklepu internetowego'),
-            p(
-                'Jeśli dane w GA4 nie zgadzają się z zamówieniami w sklepie albo nie wiesz, którym raportom ufać, zacznij od ',
-                { text: 'audytu e-commerce', href: '/uslugi/audyt-e-commerce' },
-                '. Sprawdzamy konfigurację analityki razem ze sprzedażą, UX, SEO i infrastrukturą sklepu, żeby decyzje o budżecie opierały się na wiarygodnych danych. Audyt kosztuje 3 000 zł netto, raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu i dostęp do GA4 w trybie tylko do odczytu.',
-            ),
-
             h2('FAQ'),
             h3('Czym różni się GA4 od Universal Analytics?'),
             p(
@@ -686,66 +552,21 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             p(
                 'Podstawowa wersja Google Analytics jest darmowa. Płatna jest wersja Google Analytics 360 dla większych organizacji, które potrzebują wyższych limitów i wsparcia.',
             ),
-            h3('Czy do GA4 potrzebny jest Google Tag Manager?'),
-            p(
-                'Nie jest wymagany – tag Google można wkleić bezpośrednio do kodu strony. Google Tag Manager ułatwia jednak dodawanie zdarzeń, konwersji i kolejnych narzędzi bez zmian w kodzie, dlatego przy rozbudowanym pomiarze zwykle się go używa.',
-            ),
-            h3('Dlaczego dane w GA4 różnią się od danych w sklepie lub Google Ads?'),
-            p(
-                'Najczęstsze przyczyny to brak zgody części użytkowników na cookies, różne modele atrybucji i okna konwersji, blokery reklam oraz błędy we wdrożeniu zdarzeń, np. podwójne liczenie zakupów. Niewielkie różnice są normalne; duże zwykle oznaczają problem z konfiguracją.',
-            ),
-            h3('Czy Google Analytics 4 jest zgodne z RODO?'),
-            p(
-                'GA4 można używać zgodnie z RODO, jeśli zbiera dane po wyrażeniu zgody na cookies analityczne, ma wdrożony Consent Mode, a polityka prywatności informuje o pomiarze. Ocenę zgodności w konkretnej firmie warto skonsultować z osobą odpowiedzialną za ochronę danych.',
-            ),
-            h3('Co zastąpiło współczynnik odrzuceń w GA4?'),
-            p(
-                'Podstawowym wskaźnikiem jest współczynnik zaangażowania, czyli odsetek sesji zaangażowanych. Współczynnik odrzuceń w GA4 nadal istnieje, ale liczy się go jako odwrotność zaangażowania, więc nie da się go wprost porównać z Universal Analytics.',
-            ),
         ]),
     },
     html: {
         headline: 'HTML – co to jest i jak działa?',
-        shortDescription: 'HTML (HyperText Markup Language) to język znaczników, który opisuje strukturę treści na stronach internetowych.',
         seoDescription:
             'HTML – co to jest i jak działa? Budowa dokumentu, najważniejsze znaczniki oraz różnice między HTML, CSS i JavaScript. Podstawy tworzenia stron internetowych.',
         content: portableText([
-            p(
-                'HTML (HyperText Markup Language) to język znaczników, w którym zapisuje się strukturę stron internetowych. Za pomocą znaczników (tagów) oznacza, czym jest dany fragment treści – nagłówkiem, akapitem, linkiem, obrazem czy formularzem – a przeglądarka na tej podstawie wyświetla stronę. HTML nie jest językiem programowania: nie wykonuje obliczeń ani logiki, tylko opisuje treść.',
-            ),
-
             h2('Co to jest HTML'),
             p(
                 'HTML (HyperText Markup Language) to podstawowy język znaczników do tworzenia i strukturyzowania treści na stronach internetowych. Opisuje strukturę strony za pomocą tagów, które definiują tekst, obrazy, linki, nagłówki, listy i formularze. W połączeniu z CSS i JavaScript pozwala budować nowoczesne, interaktywne strony.',
             ),
-            p(
-                'Nazwa dobrze opisuje, czym jest ten język. „HyperText” to tekst z odnośnikami, które prowadzą do innych dokumentów – na tym opiera się cały internet. „Markup Language” oznacza język znaczników: treść zostaje taka sama, a znaczniki dopisują do niej informację o jej roli. Aktualną wersję języka określa się potocznie jako HTML5; dziś standard jest rozwijany na bieżąco jako „żywy standard”, bez kolejnych numerów wersji.',
-            ),
-
-            h2('Jak działa HTML'),
-            p(
-                'Gdy wpisujesz adres strony, przeglądarka pobiera z serwera plik HTML i czyta go od góry do dołu. Na podstawie znaczników buduje drzewo elementów strony (DOM), a potem dociąga zasoby wskazane w kodzie: arkusze stylów CSS, skrypty JavaScript, obrazy i czcionki. Dopiero po połączeniu tych warstw widzisz gotową stronę.',
-            ),
-            p(
-                'Ten sam kod HTML czytają też roboty wyszukiwarek i czytniki ekranu używane przez osoby niewidome. Dlatego poprawna struktura dokumentu wpływa nie tylko na wygląd strony, ale też na jej widoczność w Google i dostępność.',
-            ),
-            p(
-                'Przeglądarki są wyrozumiałe dla błędów: brakujący znacznik zamykający czy źle zagnieżdżony element zwykle nie zatrzyma wyświetlania strony. To jednak pułapka – strona może wyglądać dobrze, a jednocześnie być źle odczytywana przez wyszukiwarkę lub czytnik ekranu. Poprawność kodu warto sprawdzać walidatorem HTML.',
-            ),
-
             h2('Budowa dokumentu HTML'),
             p('Każdy dokument zaczyna się od deklaracji <!DOCTYPE html>, a następnie ma dwie główne części:'),
             bullet('nagłówek (<head>) – metadane: tytuł, odnośniki do CSS i skryptów, tagi SEO,'),
             bullet('ciało (<body>) – wszystkie elementy widoczne na stronie.'),
-            p(
-                'Całość obejmuje znacznik <html> z atrybutem lang, który informuje przeglądarkę i wyszukiwarkę o języku strony, np. lang="pl". W sekcji <head> znajdują się m.in. kodowanie znaków (<meta charset="utf-8">), ustawienia widoku na urządzeniach mobilnych (<meta name="viewport">), tytuł strony (<title>) i ',
-                { text: 'meta description', href: '/baza-wiedzy/meta-description' },
-                '.',
-            ),
-            p(
-                'Większość znaczników występuje w parach: znacznik otwierający, np. <p>, i zamykający, np. </p>, a treść znajduje się między nimi. Niektóre elementy, jak <img> czy <br>, nie mają treści i nie wymagają znacznika zamykającego. Elementy można zagnieżdżać – np. link umieszcza się wewnątrz akapitu.',
-            ),
-
             h2('Najważniejsze znaczniki HTML'),
             p('Do codziennej pracy wystarczy kilka znaczników:'),
             bullet('nagłówki <h1>–<h6> – tytuły i podtytuły,'),
@@ -754,24 +575,9 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             bullet('tabele <table>, <tr>, <td>,'),
             bullet('formularze <form>, <input>, <button>.'),
             p('Znaczniki mogą mieć atrybuty, np. href dla linków, src dla obrazów oraz class i id do stylowania i skryptów.'),
-            p('Osobną grupą są znaczniki semantyczne, które opisują rolę całych sekcji strony:'),
-            table(
-                ['Znacznik', 'Do czego służy', 'Przykład użycia'],
-                ['<header>', 'Nagłówek strony lub sekcji', 'Logo i główne menu'],
-                ['<nav>', 'Blok nawigacji', 'Menu, okruszki (breadcrumbs)'],
-                ['<main>', 'Główna treść strony – jeden na stronę', 'Treść artykułu lub karty produktu'],
-                ['<article>', 'Samodzielna treść, którą można wyjąć z kontekstu', 'Wpis na blogu, opinia klienta'],
-                ['<section>', 'Tematyczna część dokumentu, zwykle z nagłówkiem', 'Sekcja „Cennik” lub „FAQ”'],
-                ['<aside>', 'Treść poboczna', 'Powiązane artykuły, ramka z informacją'],
-                ['<footer>', 'Stopka strony lub sekcji', 'Dane kontaktowe, linki prawne'],
-            ),
-
             h2('HTML, CSS i JavaScript – różnice'),
             p(
                 'HTML odpowiada za strukturę, CSS za wygląd, a JavaScript za interakcje. Razem tworzą nowoczesne strony: HTML opisuje treść, CSS ją formatuje, a JavaScript dodaje zachowanie.',
-            ),
-            p(
-                'Dobrą analogią jest dom: HTML to konstrukcja i podział na pomieszczenia, CSS – wykończenie i kolory ścian, a JavaScript – instalacja elektryczna, dzięki której coś się dzieje po naciśnięciu przycisku. Strona bez CSS nadal działa, choć wygląda surowo. Strona bez HTML nie istnieje.',
             ),
             p(
                 'Dalsze kroki: ',
@@ -782,57 +588,6 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
                 { text: 'tworzenie stron WWW', href: '/uslugi/strony-www' },
                 ' – jak prowadzimy projekt od struktury po wdrożenie.',
             ),
-
-            h2('HTML a SEO'),
-            p('Wyszukiwarki czytają kod HTML, żeby zrozumieć, o czym jest strona. Na widoczność w Google najbardziej wpływają:'),
-            bullet({ text: 'tytuł strony (<title>)', strong: true }, ' – wyświetlany jako nagłówek wyniku wyszukiwania,'),
-            bullet({ text: 'meta description', strong: true }, ' – opis, który Google może pokazać pod tytułem,'),
-            bullet({ text: 'hierarchia nagłówków', strong: true }, ' – jeden <h1> z głównym tematem i logicznie ułożone <h2> i <h3>,'),
-            bullet({ text: 'atrybut alt obrazów', strong: true }, ' – opis zdjęcia dla wyszukiwarki i czytników ekranu,'),
-            bullet({ text: 'linki <a href>', strong: true }, ' – prowadzą roboty do kolejnych podstron i pokazują zależności między nimi,'),
-            bullet({ text: 'dane strukturalne', strong: true }, ' – dodatkowy kod opisujący np. produkt, artykuł albo FAQ.'),
-            p(
-                'Jak wykorzystać linki w kodzie strony, opisujemy w artykule o ',
-                { text: 'linkowaniu wewnętrznym w SEO', href: '/blog/linkowanie-wewnetrzne-w-seo' },
-                '.',
-            ),
-
-            h2('HTML a dostępność strony'),
-            p(
-                'Poprawny HTML to podstawa dostępności, czyli możliwości korzystania ze strony przez osoby z niepełnosprawnościami, np. niewidome lub poruszające się wyłącznie za pomocą klawiatury. Czytnik ekranu odczytuje stronę na podstawie znaczników, więc to one decydują, czy użytkownik zrozumie jej strukturę.',
-            ),
-            bullet('Używaj znaczników zgodnie z ich rolą: przycisk jako <button>, link jako <a>, a nie klikalny <div>.'),
-            bullet('Każde pole formularza połącz z etykietą <label>, żeby było wiadomo, co w nie wpisać.'),
-            bullet('Dodawaj opis alt do obrazów, które niosą treść; obrazy dekoracyjne oznacz pustym alt="".'),
-            bullet('Nie przeskakuj poziomów nagłówków – po <h2> powinien przyjść <h3>, a nie <h5>.'),
-            bullet('Ustaw atrybut lang, żeby czytnik ekranu użył właściwej wymowy.'),
-            p('Te same zasady pomagają wyszukiwarkom, więc dostępny kod jest zwykle także kodem lepszym dla SEO.'),
-
-            h2('Czy trzeba znać HTML, żeby mieć stronę?'),
-            p(
-                'Nie. Systemy CMS i page buildery generują kod HTML za Ciebie, więc treści można dodawać bez znajomości znaczników. Podstawy HTML przydają się jednak każdemu, kto zarządza stroną: pozwalają poprawić formatowanie wpisu, sprawdzić, czy nagłówki są ułożone poprawnie, dodać kod śledzący albo zrozumieć, co zgłasza narzędzie do audytu SEO. Przy większych projektach, gdzie liczą się szybkość i SEO, kod HTML pisze lub kontroluje zespół deweloperski.',
-            ),
-
-            h2('Kod strony w audycie sklepu internetowego'),
-            p(
-                'W ',
-                { text: 'audycie e-commerce', href: '/uslugi/audyt-e-commerce' },
-                ' sprawdzamy także warstwę techniczną sklepu: strukturę nagłówków, metadane, dane strukturalne i elementy, które spowalniają stronę. Wyniki łączymy z danymi o sprzedaży i UX, żeby wskazać, co poprawić najpierw. Audyt kosztuje 3 000 zł netto, raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu.',
-            ),
-
-            h2('FAQ'),
-            h3('Czy HTML to język programowania?'),
-            p('Nie. HTML to język znaczników – opisuje strukturę treści, ale nie zawiera logiki, warunków ani obliczeń. Za działanie strony odpowiada JavaScript albo kod po stronie serwera.'),
-            h3('Czym różni się HTML od HTML5?'),
-            p('HTML5 to nazwa współczesnej wersji języka. Wprowadziła m.in. znaczniki semantyczne (<header>, <main>, <article>), natywne wideo i audio oraz nowe typy pól formularzy. Dziś standard rozwija się na bieżąco, a „HTML” i „HTML5” oznaczają w praktyce to samo.'),
-            h3('W czym pisać kod HTML?'),
-            p('Wystarczy dowolny edytor tekstu, ale wygodniej pracuje się w edytorze kodu, który podpowiada znaczniki i koloruje składnię. Efekt sprawdzisz, otwierając plik z rozszerzeniem .html w przeglądarce.'),
-            h3('Jak zobaczyć kod HTML dowolnej strony?'),
-            p('Kliknij prawym przyciskiem myszy na stronie i wybierz „Wyświetl źródło strony” albo „Zbadaj”. Narzędzia deweloperskie przeglądarki pokazują też, jak kod wygląda po wczytaniu skryptów.'),
-            h3('Ile czasu zajmuje nauka podstaw HTML?'),
-            p('Podstawowe znaczniki i budowę dokumentu da się opanować w kilka dni regularnej nauki. Więcej czasu wymaga połączenie HTML z CSS i JavaScript oraz pisanie kodu, który jest jednocześnie dostępny, szybki i przyjazny dla wyszukiwarek – tego uczy dopiero praktyka przy prawdziwych projektach.'),
-            h3('Czy HTML wpływa na pozycję strony w Google?'),
-            p('Pośrednio tak. Poprawny tytuł, nagłówki, opisy obrazów i linki pomagają wyszukiwarce zrozumieć treść, a lekki kod przyspiesza ładowanie. Sam poprawny kod nie wystarczy jednak do wysokiej pozycji – liczą się też treść, autorytet strony i doświadczenie użytkownika.'),
         ]),
     },
     'zasieg-organiczny': {
