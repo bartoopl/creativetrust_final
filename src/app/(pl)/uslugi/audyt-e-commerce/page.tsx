@@ -205,6 +205,25 @@ const relatedReading = [
     },
 ];
 
+/** The narrower audits of the cluster: one area of this audit each, linked both ways. */
+const focusedAudits = [
+    {
+        href: '/uslugi/audyt-ux-sklepu',
+        title: 'Audyt UX sklepu internetowego',
+        description: 'Ruch jest, zamówień brakuje: ścieżka zakupowa, koszyk, formularz zamówienia i mobile.',
+    },
+    {
+        href: '/uslugi/audyt-seo-sklepu',
+        title: 'Audyt SEO sklepu internetowego',
+        description: 'Brakuje ruchu z Google: indeksacja i duplikaty, kategorie, dane strukturalne, Core Web Vitals.',
+    },
+    {
+        href: '/uslugi/audyt-google-merchant',
+        title: 'Audyt Google Merchant Center',
+        description: 'Produkty odrzucone albo konto zawieszone: feed, zgodność ze stroną, uprawnienia i witryna.',
+    },
+];
+
 const faqs = [    {
         question: 'Czym ten audyt różni się od audytu UX albo SEO?',
         answer:
@@ -254,6 +273,11 @@ const faqs = [    {
         question: 'Co dostaję po audycie?',
         answer:
             'Trzy dokumenty: mapę uciekającego czasu, audyt długu technologicznego i roadmapę z priorytetami P1-P3, szacowanym wpływem na wynik i pracochłonnością. Do tego spotkanie, na którym przechodzimy je z zespołem.',
+    },
+    {
+        question: 'Czy mogę zamówić sam audyt UX, SEO albo Google Merchant Center?',
+        answer:
+            'Każdy z nich robimy w ramach audytu e-commerce, w tej samej cenie i tym samym terminie. Gdy na rozmowie wstępnej okazuje się, że problem leży w ścieżce zakupowej, w Google albo w feedzie produktowym, ten obszar dostaje najwięcej miejsca w raporcie.',
     },
     {
         question: 'Co się stanie, jeśli nie wdrożymy rekomendacji od razu?',
@@ -366,6 +390,11 @@ export default function EcommerceAuditPage() {
                         <p className="ct-body">
                             Koszt audytu jest odliczany w pierwszym miesiącu stałej współpracy. Jeśli klient wdraża rekomendacje samodzielnie, roadmapa zostaje u niego i nie ma dalszych zobowiązań.
                         </p>
+                        <p className="ct-body">
+                            Jak ta cena wypada na tle innych ofert, pokazujemy w artykule{' '}
+                            <Link href="/blog/ile-kosztuje-audyt-e-commerce" style={linkStyle}>ile kosztuje audyt e-commerce</Link>, z linkiem do źródła przy każdej kwocie. Jeśli najpierw chcesz sprawdzić sklep samodzielnie, zacznij od listy 15 punktów:{' '}
+                            <Link href="/blog/audyt-e-commerce-checklista" style={linkStyle}>checklista audytu e-commerce</Link>.
+                        </p>
                     </div>
                     <div className="ct-grid-lines grid-cols-2 md:grid-cols-4" style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
                         {auditFacts.map(({ label, value }) => (
@@ -376,6 +405,15 @@ export default function EcommerceAuditPage() {
                         ))}
                     </div>
                 </div>
+            </Section>
+
+            <Section id="audyty" title="Audyt UX, SEO czy Google Merchant Center?">
+                <div className="flex flex-col gap-5" style={proseStyle}>
+                    <p className="ct-body">
+                        Czasem wiadomo od razu, gdzie leży problem: klienci porzucają koszyk, sklep nie pojawia się w Google albo Merchant Center odrzuca produkty. Wtedy audyt dalej obejmuje cztery obszary, ale jeden z nich dostaje najwięcej miejsca w raporcie. Opisaliśmy osobno, co sprawdzamy w każdym z tych przypadków.
+                    </p>
+                </div>
+                <RelatedLinks links={focusedAudits} eyebrow="Audyty sklepu" heading="Wybierz audyt, który odpowiada na Twój problem" ariaLabel="Audyty sklepu internetowego" />
             </Section>
 
             <Section eyebrow="Krok po kroku" title="Jak wygląda audyt sklepu internetowego krok po kroku">
