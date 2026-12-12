@@ -289,12 +289,15 @@ export function buildDefinedTermSchema({
     url,
     datePublished,
     tags,
+    sameAs,
 }: {
     title: string;
     description?: string;
     url: string;
     datePublished: string;
     tags?: string[];
+    /** The same term in a reference source (Wikipedia, Wikidata), so models can resolve the entity. */
+    sameAs?: string[];
 }): JsonLd {
     return {
         '@context': 'https://schema.org',
@@ -305,6 +308,7 @@ export function buildDefinedTermSchema({
         datePublished,
         inDefinedTermSet: `${SITE_URL}/baza-wiedzy`,
         keywords: tags?.join(', '),
+        ...(sameAs?.length ? { sameAs } : {}),
     };
 }
 

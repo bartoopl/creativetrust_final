@@ -437,14 +437,28 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
         description:
             'SSL to certyfikat szyfrujący połączenie ze stroną (kłódka i https). Wyjaśniamy prosto, jak działa, jakie są rodzaje SSL i jak wpływa na SEO.',
         links: [],
+        dateModified: '2026-12-12',
+        // The article is the answer to „co to jest ssl”, so it also carries the term (AEO).
+        extraSchemas: [
+            {
+                '@context': 'https://schema.org',
+                '@type': 'DefinedTerm',
+                name: 'SSL (Secure Sockets Layer)',
+                description:
+                    'SSL to protokół i certyfikat szyfrujący połączenie między przeglądarką a serwerem; dziś jego rolę pełni następca, TLS, a strona z certyfikatem ma adres https://.',
+                url: 'https://www.creativetrust.pl/blog/ssl-co-to-jest-i-czy-jest-potrzebne-4-powody-dla-ktorych-powinienes-go-wlaczyc',
+                inDefinedTermSet: 'https://www.creativetrust.pl/baza-wiedzy',
+                sameAs: ['https://pl.wikipedia.org/wiki/Transport_Layer_Security'],
+            },
+        ],
         heading: 'Co to jest SSL i czy jest potrzebny? 4 powody, by go włączyć',
         body: [
             {
-                p: 'SSL to certyfikat szyfrujący połączenie między przeglądarką a stroną internetową – dzięki niemu adres zaczyna się od https, a w pasku przeglądarki widać kłódkę.',
+                p: 'SSL to certyfikat szyfrujący połączenie między przeglądarką a stroną internetową – dzięki niemu adres zaczyna się od https, a w pasku przeglądarki widać kłódkę. Szyfrowanie chroni hasła, dane z formularzy i płatności przed przechwyceniem. Certyfikat potwierdza też, że łączysz się z prawdziwą stroną, a nie z podróbką.',
             },
             {
                 p: [
-                    'Szyfrowanie chroni hasła, dane z formularzy i płatności przed przechwyceniem, a certyfikat potwierdza, że łączysz się z prawdziwą stroną, a nie z podróbką. Poniżej wyjaśniamy prosto, jak działa SSL, jakie są rodzaje certyfikatów, jak SSL wpływa na SEO i dlaczego warto go włączyć. Krótką definicję znajdziesz też w słowniku: ',
+                    'Poniżej wyjaśniamy prosto, jak działa SSL, jakie są rodzaje certyfikatów, jak SSL wpływa na SEO i dlaczego warto go włączyć. Krótką definicję znajdziesz też w słowniku: ',
                     { text: 'SSL w bazie wiedzy', href: '/baza-wiedzy/ssl' },
                     '.',
                 ],
@@ -455,7 +469,11 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 p: 'SSL (Secure Sockets Layer) to protokół kryptograficzny, który zabezpiecza transmisję danych między serwerem a klientem, na przykład przeglądarką internetową. Odpowiada za trzy rzeczy: poufność (nikt postronny nie odczyta danych), integralność (nikt nie zmieni ich po drodze) i autentyczność (łączysz się z właściwym serwerem).',
             },
             {
-                p: 'Pierwotny protokół SSL od lat zastępuje jego następca, TLS (Transport Layer Security), a wszystkie wersje SSL są dziś uznane za niebezpieczne i wyłączone w przeglądarkach. Nazwa jednak została: „certyfikat SSL” to w praktyce certyfikat używany przez TLS. Na stronie widać go jako https:// na początku adresu.',
+                p: [
+                    'Pierwotny protokół SSL od lat zastępuje jego następca, TLS (Transport Layer Security), a wszystkie wersje SSL są dziś uznane za niebezpieczne i wyłączone w przeglądarkach. Aktualną wersję, TLS 1.3, opisuje specyfikacja ',
+                    { text: 'RFC 8446', href: 'https://datatracker.ietf.org/doc/html/rfc8446' },
+                    '. Nazwa jednak została: „certyfikat SSL” to w praktyce certyfikat używany przez TLS. Na stronie widać go jako https:// na początku adresu.',
+                ],
             },
 
             { h2: 'Jak działa SSL?' },
@@ -488,6 +506,40 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             {
                 p: 'Niezależnie od poziomu weryfikacji certyfikat może obejmować jedną domenę, domenę ze wszystkimi subdomenami (wildcard, np. *.firma.pl) albo kilka różnych domen (multi-domain). Każdy ma ograniczony czas ważności i trzeba go odnawiać – najlepiej automatycznie.',
             },
+
+            {
+                p: 'Najważniejsze różnice między rodzajami certyfikatów zebraliśmy w tabeli:',
+            },
+            {
+                table: {
+                    head: ['Cecha', 'DV (Domain Validation)', 'OV (Organization Validation)', 'EV (Extended Validation)'],
+                    rows: [
+                        ['Co sprawdza urząd certyfikacji', 'Kontrolę nad domeną', 'Domenę i istnienie firmy', 'Domenę oraz szczegółowo dane i status firmy'],
+                        ['Czas wydania', 'Zwykle kilka minut, automatycznie', 'Dłużej – wymaga weryfikacji firmy', 'Najdłużej – wymaga dokumentów i szczegółowej weryfikacji'],
+                        ['Dane firmy w certyfikacie', 'Nie', 'Tak', 'Tak'],
+                        ['Poziom szyfrowania', 'Taki sam jak OV i EV', 'Taki sam jak DV i EV', 'Taki sam jak DV i OV'],
+                        ['Koszt', 'Często bezpłatny', 'Płatny', 'Płatny'],
+                        ['Dla kogo', 'Blogi, strony firmowe, większość sklepów', 'Firmy, które chcą pokazać, kto stoi za stroną', 'Organizacje z wymogami formalnymi, np. finansowe'],
+                    ],
+                },
+            },
+            {
+                p: [
+                    'Certyfikat zawsze wystawia się dla konkretnej ',
+                    { text: 'domeny', href: '/baza-wiedzy/domena' },
+                    ', dlatego przy zmianie adresu strony albo dodaniu subdomeny (np. sklep.firma.pl) trzeba sprawdzić, czy obecny certyfikat ją obejmuje.',
+                ],
+            },
+
+            { h2: 'Darmowy czy płatny certyfikat SSL?' },
+            {
+                p: 'Dla większości stron wystarczy darmowy certyfikat DV. Szyfruje połączenie dokładnie tak samo jak płatny, przeglądarki ufają mu w ten sam sposób, a hosting zwykle odnawia go automatycznie. Różnica między darmowym a płatnym certyfikatem nie dotyczy bezpieczeństwa transmisji, tylko zakresu weryfikacji, wsparcia i dodatkowych usług dostawcy.',
+            },
+            { p: 'Po płatny certyfikat warto sięgnąć, gdy:' },
+            { bullet: 'chcesz, żeby w szczegółach certyfikatu widniała nazwa firmy (OV lub EV),' },
+            { bullet: 'wymaga tego regulamin partnera, operatora płatności albo wewnętrzna polityka bezpieczeństwa,' },
+            { bullet: 'hosting nie obsługuje darmowych certyfikatów lub ich automatycznego odnawiania,' },
+            { bullet: 'potrzebujesz wsparcia dostawcy przy instalacji na kilku serwerach albo nietypowej konfiguracji.' },
 
             { h2: 'Czy SSL jest potrzebny? 4 powody, by go włączyć' },
             { p: 'Tak. SSL to dziś standard, a nie dodatek – także na stronach, które niczego nie sprzedają. Oto 4 powody:' },
@@ -522,6 +574,15 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             },
             {
                 p: [
+                    'Zmiana adresów z http na https to dla Google przeprowadzka strony, więc obowiązują te same zasady co przy innych migracjach – opisujemy je w artykule ',
+                    { text: 'migracja sklepu bez utraty SEO', href: '/blog/migracja-sklepu-bez-utraty-seo' },
+                    '. O tym, jak szybkość strony przekłada się na wyniki, piszemy w tekście o ',
+                    { text: 'Core Web Vitals w e-commerce', href: '/blog/core-web-vitals-w-ecommerce' },
+                    '.',
+                ],
+            },
+            {
+                p: [
                     'Bezpieczeństwo, szybkość i SEO planujemy razem już na etapie projektu – zobacz, jak wygląda nasze ',
                     { text: 'tworzenie stron www', href: '/uslugi/strony-www' },
                     '.',
@@ -539,31 +600,103 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             },
             { number: 'Zaktualizuj adres strony w Google Search Console, Google Analytics i mapie witryny.' },
 
+            { h2: 'Jak sprawdzić certyfikat SSL strony?' },
+            {
+                p: 'Podstawową weryfikację zrobisz w przeglądarce, bez dodatkowych narzędzi:',
+            },
+            { number: 'Otwórz stronę i kliknij ikonę obok adresu w pasku przeglądarki.' },
+            { number: 'Wybierz informację o połączeniu, a następnie szczegóły certyfikatu.' },
+            { number: 'Sprawdź, dla jakich domen wystawiono certyfikat – powinna się tam znaleźć zarówno wersja z www, jak i bez.' },
+            { number: 'Zobacz, kto go wystawił (urząd certyfikacji) i do kiedy jest ważny.' },
+            {
+                p: 'Przy okazji wpisz adres strony z http:// na początku i bez www – w każdym wariancie przeglądarka powinna trafić na tę samą stronę z https. Dokładniejszy obraz konfiguracji, np. obsługiwanych wersji TLS i kompletności łańcucha certyfikatów, dają zewnętrzne testery serwerów SSL.',
+            },
+
+            { h2: 'Najczęstsze błędy przy wdrożeniu SSL' },
+            {
+                p: 'Sam certyfikat to dopiero początek. Najwięcej problemów pojawia się po jego włączeniu, gdy strona działa już na https, ale nie wszystko zostało dokończone:',
+            },
+            {
+                bullet: 'Treść mieszana (mixed content) – strona ładuje się przez https, ale obrazy, skrypty albo czcionki wciąż przez http. Przeglądarka blokuje część zasobów albo usuwa kłódkę.',
+            },
+            {
+                bullet: 'Brak przekierowań 301 – wersje http i https (oraz z www i bez www) działają równolegle, a Google widzi kilka kopii tej samej strony.',
+            },
+            {
+                bullet: 'Przekierowania łańcuchowe – adres przechodzi przez kilka przekierowań po kolei, co spowalnia stronę i utrudnia indeksowanie.',
+            },
+            {
+                bullet: 'Niepełny łańcuch certyfikatów – na komputerze strona działa, ale część urządzeń zgłasza błąd, bo serwer nie przesyła certyfikatu pośredniego.',
+            },
+            {
+                bullet: 'Certyfikat nie obejmuje wszystkich adresów – działa dla firma.pl, ale nie dla www.firma.pl albo subdomeny sklepu.',
+            },
+            {
+                bullet: 'Wygaśnięcie certyfikatu – automatyczne odnawianie przestało działać po zmianie serwera lub DNS i nikt tego nie zauważył.',
+            },
+            {
+                p: 'Każdy z tych błędów da się wykryć w kilka minut: wystarczy przejrzeć konsolę przeglądarki, sprawdzić, dokąd prowadzą wersje adresu z http i bez www, oraz ustawić przypomnienie o dacie ważności certyfikatu.',
+            },
+
+            { h2: 'SSL w audycie strony i sklepu' },
+            {
+                p: [
+                    'Konfigurację SSL, przekierowania i szybkość strony sprawdza CreativeTrust (agencja e-commerce, creativetrust.pl) w audycie sklepu – obok sprzedaży, UX, SEO i analityki. Zamów ',
+                    { text: 'audyt sklepu internetowego za 3 000 zł netto', href: '/uslugi/audyt-e-commerce' },
+                    ' (cena z 2026 roku). Raport z roadmapą poprawek dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu. Jeśli prowadzisz stronę firmową, a nie sklep, zobacz, co obejmuje ',
+                    { text: 'audyt strony internetowej', href: '/uslugi/audyt-strony-internetowej' },
+                    '.',
+                ],
+            },
+
             { h2: 'FAQ' },
             { h3: 'Co oznacza skrót SSL?' },
             {
-                p: 'Secure Sockets Layer, czyli warstwa bezpiecznych gniazd. To protokół szyfrujący połączenie w internecie. Dziś jego rolę pełni następca, TLS, ale nazwa SSL przyjęła się dla certyfikatów.',
+                p: 'SSL to skrót od Secure Sockets Layer, czyli warstwy bezpiecznych gniazd. To protokół, który szyfruje połączenie między przeglądarką a serwerem. Dziś jego rolę pełni następca, TLS, ale nazwa SSL przyjęła się na dobre i wciąż mówi się o certyfikatach SSL, także w panelach firm hostingowych.',
             },
             { h3: 'Czy certyfikat SSL jest darmowy?' },
             {
-                p: 'Może być. Certyfikaty DV wydaje bezpłatnie m.in. Let’s Encrypt, a większość hostingów instaluje je automatycznie. Płatne są zwykle certyfikaty OV i EV.',
+                p: 'Może być darmowy. Certyfikaty DV wydaje bezpłatnie m.in. Let’s Encrypt, a większość firm hostingowych instaluje je i odnawia automatycznie z poziomu panelu. Płatne są zwykle certyfikaty OV i EV, które wymagają weryfikacji firmy, ale szyfrują połączenie dokładnie tak samo jak darmowe.',
             },
             { h3: 'Jak sprawdzić, czy strona ma SSL?' },
             {
-                p: 'Spójrz na pasek adresu: adres zaczyna się od https://, a obok widać kłódkę lub ikonę ustawień połączenia. Po jej kliknięciu zobaczysz, dla jakiej domeny i przez kogo wystawiono certyfikat oraz do kiedy jest ważny.',
+                p: 'Spójrz na pasek adresu: adres strony z SSL zaczyna się od https://, a obok widać kłódkę lub ikonę ustawień połączenia. Po jej kliknięciu zobaczysz, dla jakiej domeny i przez kogo wystawiono certyfikat oraz do kiedy jest ważny. Przy okazji wpisz adres z http:// i sprawdź, czy przekierowuje na https.',
             },
             { h3: 'Co się stanie, gdy certyfikat SSL wygaśnie?' },
             {
-                p: 'Przeglądarka wyświetli pełnoekranowe ostrzeżenie, że połączenie nie jest prywatne, i większość odwiedzających nie wejdzie na stronę. Dlatego warto włączyć automatyczne odnawianie i pilnować daty ważności.',
+                p: 'Przeglądarka wyświetli pełnoekranowe ostrzeżenie, że połączenie nie jest prywatne, i większość odwiedzających nie wejdzie na stronę. Formularze i płatności przestaną budzić zaufanie. Dlatego warto włączyć automatyczne odnawianie certyfikatu i pilnować daty jego ważności, zwłaszcza po zmianie serwera, domeny lub firmy hostingowej.',
             },
             { h3: 'Czym różni się SSL od TLS?' },
             {
-                p: 'TLS to nowsza, bezpieczniejsza wersja protokołu SSL. Wszystkie wersje SSL są dziś wyłączone w przeglądarkach, a połączenia HTTPS korzystają z TLS 1.2 lub 1.3. Potocznie wciąż jednak mówi się „certyfikat SSL”.',
+                p: 'TLS to nowsza i bezpieczniejsza wersja protokołu SSL. Wszystkie wersje SSL są dziś wyłączone w przeglądarkach, a bezpieczne połączenia HTTPS korzystają z TLS 1.2 lub TLS 1.3. Potocznie wciąż mówi się jednak „certyfikat SSL”, choć w praktyce chodzi o certyfikat używany przez TLS.',
+            },
+            { h3: 'Czy SSL jest potrzebny na stronie bez formularzy i sklepu?' },
+            {
+                p: 'Tak, SSL jest potrzebny także na stronie wizytówce. Bez certyfikatu przeglądarki oznaczają ją jako „Niezabezpieczona”, co zniechęca odwiedzających. Szyfrowanie chroni też przed podmianą treści po drodze, na przykład wstrzyknięciem reklam w publicznej sieci Wi-Fi. Certyfikat jest też podstawą szybszych protokołów HTTP/2 i HTTP/3.',
+            },
+            { h3: 'Czy subdomena potrzebuje osobnego certyfikatu SSL?' },
+            {
+                p: 'To zależy od rodzaju certyfikatu. Zwykły certyfikat obejmuje tylko adresy wpisane do niego przy wystawieniu, więc subdomenę trzeba dodać albo wystawić dla niej osobny certyfikat. Certyfikat wildcard (*.firma.pl) obejmuje wszystkie subdomeny pierwszego poziomu jednej domeny, np. sklep.firma.pl i blog.firma.pl, ale już nie adresy kolejnego poziomu.',
+            },
+            { h3: 'Ile trwa włączenie certyfikatu SSL?' },
+            {
+                p: 'Darmowy certyfikat DV z panelu hostingu zwykle działa po kilku minutach od włączenia. Certyfikaty OV i EV wymagają weryfikacji firmy, więc ich wydanie trwa dłużej. Do samego certyfikatu dochodzi jeszcze czas na ustawienie przekierowań i poprawę zasobów wczytywanych przez http.',
+            },
+            { h3: 'Co zrobić w Google Search Console po przejściu na HTTPS?' },
+            {
+                p: 'Dodaj wersję strony z https jako nową usługę albo usługę domeny, która obejmuje wszystkie warianty adresu. Następnie prześlij aktualną mapę witryny i obserwuj raport indeksowania, aż Google przeniesie adresy z wersji http na wersję https. Sprawdź też, czy linki wewnętrzne i dane strukturalne używają już adresów z https.',
+            },
+            { h3: 'Czy SSL spowalnia stronę?' },
+            {
+                p: 'W praktyce SSL nie spowalnia strony. Uzgodnienie szyfrowanego połączenia trwa ułamek sekundy, a HTTPS pozwala korzystać z szybszych protokołów HTTP/2 i HTTP/3. Znacznie częściej stronę spowalniają błędy wdrożenia, na przykład łańcuchy kilku przekierowań z rzędu albo niepotrzebne skrypty ładowane na każdej podstronie serwisu.',
             },
 
             { h2: 'Podsumowanie' },
             {
                 p: 'SSL szyfruje połączenie ze stroną, potwierdza jej tożsamość i jest dziś standardem: chroni dane, buduje zaufanie, pomaga w SEO i ułatwia spełnienie wymogów RODO. Większości stron wystarczy darmowy certyfikat DV z automatycznym odnawianiem. To jednak tylko jeden z elementów bezpieczeństwa – obok aktualizacji, bezpiecznego serwera i kopii zapasowych.',
+            },
+            {
+                p: 'Po włączeniu certyfikatu sprawdź jeszcze przekierowania, treść mieszaną i datę ważności, a przy każdej zmianie serwera, domeny lub hostingu wróć do tej listy. Dzięki temu kłódka w pasku adresu zostanie na stałe, a odwiedzający nie zobaczą ostrzeżeń, które zniechęcają ich do wejścia na stronę.',
             },
         ],
     },
@@ -1131,6 +1264,178 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
         ],
     },
 };
+
+/**
+ * Contextual links to the three pages of the Google test (2026-12-12): Clarity,
+ * CPS and the SSL article. One sentence in the body of each source article, with
+ * the anchor the brief names; merged into the article's `sections` below, so the
+ * insert is skipped when the CMS already links the target and stops applying when
+ * an editor renames the heading it sits before.
+ */
+const SSL_ARTICLE = '/blog/ssl-co-to-jest-i-czy-jest-potrzebne-4-powody-dla-ktorych-powinienes-go-wlaczyc';
+const CONTEXT_LINKS: Record<string, SectionFix[]> = {
+    'audyt-ux-sklepu-internetowego-checklista': [
+        {
+            beforeHeading: 'Ile trwa audyt UX sklepu',
+            blocks: [
+                {
+                    p: [
+                        'Tabelę warto zestawić z tym, co klienci robią naprawdę. Pomagają w tym ',
+                        { text: 'narzędzia do analizy zachowań użytkowników (np. Microsoft Clarity)', href: '/baza-wiedzy/clarity' },
+                        ': mapy cieplne i nagrania sesji pokazują, w którym z tych miejsc ludzie się zatrzymują albo wracają.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'audyt-e-commerce-checklista': [
+        {
+            beforeHeading: 'Ile trwa audyt e-commerce',
+            blocks: [
+                {
+                    p: [
+                        'Liczby z analityki i panelu sklepu mówią, gdzie klienci odpadają, ale nie dlaczego. Tę lukę wypełniają ',
+                        { text: 'mapy cieplne i nagrania sesji (Microsoft Clarity)', href: '/baza-wiedzy/clarity' },
+                        ', które pokazują zachowanie na konkretnym kroku ścieżki zakupowej.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'audyt-strony-internetowej-checklista': [
+        {
+            beforeHeading: 'Ile trwa audyt strony internetowej',
+            blocks: [
+                {
+                    p: [
+                        'W punkcie „Technika” sprawdź też, czy ',
+                        { text: 'certyfikat SSL', href: SSL_ARTICLE },
+                        ' obejmuje każdą wersję adresu i czy strona nie ładuje zasobów przez http. Przy „Ścieżce kontaktu” pomaga z kolei ',
+                        { text: 'Microsoft Clarity', href: '/baza-wiedzy/clarity' },
+                        ': nagrania sesji pokazują, gdzie użytkownicy rezygnują z formularza.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'sprzedaz-rosnie-koszyk-stoi-co-naprawde-napedza-polski-e-commerce': [
+        {
+            beforeHeading: '2. Powroty i baza klientów',
+            blocks: [
+                {
+                    p: [
+                        'Żeby zobaczyć, na którym polu checkoutu klienci się zatrzymują, zamiast zgadywać, obejrzyj ',
+                        { text: 'nagrania sesji użytkowników', href: '/baza-wiedzy/clarity' },
+                        ' z tego etapu.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'roas-cac-ltv-w-performance-marketingu': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'Przy kampaniach i partnerach rozliczanych od transakcji przydaje się jeszcze ',
+                        { text: 'CPS (koszt za sprzedaż)', href: '/baza-wiedzy/cps' },
+                        ' – pokazuje, ile kosztuje jedno zamówienie, ale tak jak ROAS nie uwzględnia marży.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'google-ads-dla-b2b-jak-zbierac-leady': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'W B2B sprzedaż domyka się zwykle poza stroną, dlatego ',
+                        { text: 'model rozliczenia za sprzedaż (CPS)', href: '/baza-wiedzy/cps' },
+                        ' rzadko pasuje do kampanii leadowych. Praktyczniej jest liczyć koszt kwalifikowanego leada i przypisywać mu wartość z CRM.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'optymalizacja-budzetu-google-ads': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'W sklepie porównuj kampanie po tym, ile wynosi ',
+                        { text: 'koszt za sprzedaż', href: '/baza-wiedzy/cps' },
+                        ' i jaką marżę zostawia zamówienie, a nie po samym koszcie kliknięcia.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'audyt-konta-google-ads-checklista': [
+        {
+            beforeHeading: 'Struktura konta i kampanii',
+            blocks: [
+                {
+                    p: [
+                        'Jeśli porównujesz kampanie po koszcie transakcji, sprawdź, czy ',
+                        { text: 'CPS w raportach', href: '/baza-wiedzy/cps' },
+                        ' liczy się z tych samych zakupów, które widać w panelu sklepu.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'core-web-vitals-w-ecommerce': [
+        {
+            beforeHeading: 'Jak mierzyć efekt',
+            blocks: [
+                {
+                    p: [
+                        'Warunkiem wstępnym są ',
+                        { text: 'HTTPS i certyfikat SSL', href: SSL_ARTICLE },
+                        ': przeglądarki używają szybszych protokołów HTTP/2 i HTTP/3 tylko przy szyfrowanym połączeniu.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'migracja-sklepu-bez-utraty-seo': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'Przed przełączeniem domeny sprawdź też ',
+                        { text: 'certyfikat SSL', href: SSL_ARTICLE },
+                        ' na nowym serwerze – musi obejmować wersję z www i bez, żeby przekierowania nie kończyły się ostrzeżeniem przeglądarki.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'ile-trwa-stworzenie-strony-internetowej': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'W czasie na testy przed startem uwzględnij domenę, przekierowania i ',
+                        { text: 'SSL', href: SSL_ARTICLE },
+                        ' – bez certyfikatu przeglądarka oznaczy nową stronę jako niezabezpieczoną.',
+                    ],
+                },
+            ],
+        },
+    ],
+};
+
+for (const [slug, fixes] of Object.entries(CONTEXT_LINKS)) {
+    const config = blogSeoConfig[slug] ?? { links: [] };
+    blogSeoConfig[slug] = { ...config, sections: [...(config.sections ?? []), ...fixes] };
+}
 
 export function getBlogSeoConfig(slug: string): BlogSeoConfig | undefined {
     return blogSeoConfig[slug];

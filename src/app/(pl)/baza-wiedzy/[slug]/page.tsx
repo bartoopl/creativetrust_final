@@ -4,7 +4,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import PortableTextContent from '@/components/PortableTextContent';
 import SchemaScript from '@/components/SchemaScript';
-import { SITE_URL, buildBreadcrumbSchema, buildDefinedTermSchema } from '@/lib/schema';
+import { SITE_URL, buildBreadcrumbSchema, buildDefinedTermSchema, buildFaqSchema } from '@/lib/schema';
+import { extractFaq } from '@/lib/faq';
+import type { PortableTextBlock } from '@/lib/markdown/portable-text';
 
 // Rendered on request from cached CMS data (src/lib/cms.ts); saving in the
 // admin refreshes it immediately, otherwise it is re-read hourly.
@@ -77,16 +79,20 @@ export default async function KnowledgeBaseEntryPage({
         url: canonicalUrl,
         datePublished: entry.publishedAt,
         tags: entry.tags,
+        sameAs: entry.sameAs,
     });
     const breadcrumbSchema = buildBreadcrumbSchema([
         { name: 'Strona główna', url: SITE_URL },
         { name: 'Baza wiedzy', url: `${SITE_URL}/baza-wiedzy` },
         { name: entry.title, url: canonicalUrl },
     ]);
+    // FAQPage mirrors the visible „FAQ” section (H2 + H3 questions), as on the blog.
+    const faqItems = extractFaq(entry.content as PortableTextBlock[]);
+    const schema = faqItems.length >= 2 ? [definedTermSchema, breadcrumbSchema, buildFaqSchema(faqItems)] : [definedTermSchema, breadcrumbSchema];
 
     return (
         <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
-            <SchemaScript schema={[definedTermSchema, breadcrumbSchema]} />
+            <SchemaScript schema={schema} />
             <section className="ct-dotgrid" style={{ padding: 'var(--pad-y) var(--pad-x) clamp(40px, 6vw, 64px)', borderBottom: '1px solid var(--line)' }}>
                 <div className="mx-auto flex flex-col gap-6" style={{ maxWidth: 720 }}>
                     <Link href="/baza-wiedzy" className="ct-meta ct-contact-link" style={{ alignSelf: 'flex-start' }}>

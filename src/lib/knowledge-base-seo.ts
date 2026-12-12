@@ -18,7 +18,14 @@ type Block = {
     children: Array<{ _type: 'span'; _key: string; text: string; marks: string[] }>;
 };
 
-type Draft = { style: string; listItem?: 'bullet' | 'number'; parts: Inline[] };
+type TableCell = { spans: Array<{ _type: 'span'; _key: string; text: string; marks: string[] }>; markDefs: Block['markDefs'] };
+
+/** GFM-style table, rendered by PortableTextContent and the Markdown twin. */
+type Table = { _type: 'table'; _key: string; head: TableCell[]; rows: TableCell[][] };
+
+type Draft =
+    | { style: string; listItem?: 'bullet' | 'number'; parts: Inline[] }
+    | { table: { head: Inline[][]; rows: Inline[][][] } };
 
 /** A contextual paragraph placed before an existing block (matched on its text). */
 type LinkInsert = { beforeText: string; blocks: Draft[] };
@@ -28,8 +35,10 @@ type KnowledgeBaseOverride = {
     shortDescription?: string;
     seoTitle?: string;
     seoDescription?: string;
+    /** DefinedTerm `sameAs`: the term in Wikipedia or Wikidata. */
+    sameAs?: string[];
     /** Replaces the CMS body entirely. */
-    content?: Block[];
+    content?: Array<Block | Table>;
     /**
      * Contextual paragraphs injected into the body (CMS or `content` above), matched
      * on the text of the block they precede. Used for a single core link per entry
@@ -43,22 +52,41 @@ const h3 = (text: string): Draft => ({ style: 'h3', parts: [text] });
 const p = (...parts: Inline[]): Draft => ({ style: 'normal', parts });
 const bullet = (...parts: Inline[]): Draft => ({ style: 'normal', listItem: 'bullet', parts });
 const numbered = (...parts: Inline[]): Draft => ({ style: 'normal', listItem: 'number', parts });
+/** One cell is a string or inline parts (links, bold). */
+const table = (head: Array<Inline | Inline[]>, ...rows: Array<Array<Inline | Inline[]>>): Draft => {
+    const cell = (value: Inline | Inline[]): Inline[] => (Array.isArray(value) ? value : [value]);
+    return { table: { head: head.map(cell), rows: rows.map((row) => row.map(cell)) } };
+};
+
+/** Inline parts → spans + the link definitions they point at; `key` keeps both unique. */
+function inline(parts: Inline[], key: string): TableCell {
+    const markDefs: Block['markDefs'] = [];
+    const spans = parts.map((part, spanIndex) => {
+        const value = typeof part === 'string' ? { text: part } : part;
+        const marks: string[] = value.strong ? ['strong'] : [];
+        if (value.href) {
+            const linkKey = `l${key}-${spanIndex}`;
+            markDefs.push({ _key: linkKey, _type: 'link', href: value.href });
+            marks.push(linkKey);
+        }
+        return { _type: 'span' as const, _key: `s${key}-${spanIndex}`, text: value.text, marks };
+    });
+    return { spans, markDefs };
+}
 
 /** Portable Text needs stable keys; position in the entry is enough for static content. */
-function portableText(drafts: Draft[]): Block[] {
-    return drafts.map(({ style, listItem, parts }, index) => {
-        const markDefs: Block['markDefs'] = [];
-        const children = parts.map((part, spanIndex) => {
-            const inline = typeof part === 'string' ? { text: part } : part;
-            const marks: string[] = inline.strong ? ['strong'] : [];
-            if (inline.href) {
-                const key = `l${index}-${spanIndex}`;
-                markDefs.push({ _key: key, _type: 'link', href: inline.href });
-                marks.push(key);
-            }
-            return { _type: 'span' as const, _key: `s${index}-${spanIndex}`, text: inline.text, marks };
-        });
-        return { _type: 'block', _key: `b${index}`, style, ...(listItem ? { listItem, level: 1 } : {}), markDefs, children };
+function portableText(drafts: Draft[]): Array<Block | Table> {
+    return drafts.map((draft, index) => {
+        if ('table' in draft) {
+            return {
+                _type: 'table',
+                _key: `b${index}`,
+                head: draft.table.head.map((cell, cellIndex) => inline(cell, `${index}h${cellIndex}`)),
+                rows: draft.table.rows.map((row, rowIndex) => row.map((cell, cellIndex) => inline(cell, `${index}r${rowIndex}c${cellIndex}`))),
+            };
+        }
+        const { spans: children, markDefs } = inline(draft.parts, String(index));
+        return { _type: 'block', _key: `b${index}`, style: draft.style, ...(draft.listItem ? { listItem: draft.listItem, level: 1 } : {}), markDefs, children };
     });
 }
 
@@ -167,21 +195,205 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             p('Szerszy zakres, w tym integracje CRM i AI w kampaniach, opisujemy na stronie usługi ', { text: 'marketing automation dla firm', href: '/uslugi/marketing-automation' }, '.'),
         ]),
     },
+    // Google test (2026-12-12): ranks 29 for „clarity microsoft”, 50 for „clarity”.
+    // The body leaves the CMS: definition first (AEO), table, steps, FAQ, audit CTA.
+    clarity: {
+        headline: 'Microsoft Clarity – co to jest i jak działa?',
+        shortDescription: 'Microsoft Clarity to darmowe narzędzie do analizy zachowań użytkowników: mapy cieplne, nagrania sesji i sygnały frustracji.',
+        seoDescription:
+            'Microsoft Clarity – co to jest i jak działa? Mapy cieplne, nagrania sesji, rage clicks, instalacja krok po kroku i porównanie z Google Analytics 4.',
+        sameAs: ['https://www.wikidata.org/wiki/Q107673229'],
+        content: portableText([
+            p(
+                'Microsoft Clarity to darmowe narzędzie Microsoftu do analizy zachowań użytkowników na stronie internetowej. Pokazuje mapy cieplne kliknięć i przewijania, nagrania sesji oraz automatycznie wykrywane sygnały frustracji, takie jak rage clicks i dead clicks. Dzięki temu widać nie tylko, ile osób odwiedza stronę, ale też gdzie klikają, czego nie zauważają i w którym miejscu rezygnują.',
+            ),
+            p(
+                'Clarity nie zastępuje klasycznej analityki. Google Analytics odpowiada na pytanie „ile i skąd”, a Clarity na pytanie „dlaczego”. Pozwala zobaczyć, co dokładnie robił użytkownik, zanim opuścił stronę albo porzucił formularz.',
+            ),
+
+            h2('Co to jest Microsoft Clarity'),
+            p(
+                'Clarity to narzędzie z grupy analityki behawioralnej (ang. behavioral analytics). Zbiera dane o interakcjach na stronie: kliknięciach, przewijaniu i przejściach między podstronami. Prezentuje je w formie wizualnej zamiast samych liczb w tabelach. Działa po dodaniu krótkiego skryptu śledzącego do kodu strony.',
+            ),
+            p('Najczęściej korzystają z niego:'),
+            bullet({ text: 'właściciele sklepów internetowych', strong: true }, ' – żeby zobaczyć, gdzie klienci utykają na karcie produktu, w koszyku i w checkoutcie,'),
+            bullet({ text: 'zespoły marketingu', strong: true }, ' – żeby sprawdzić, czy landing page z kampanii prowadzi użytkownika do formularza,'),
+            bullet({ text: 'projektanci UX i deweloperzy', strong: true }, ' – żeby znaleźć elementy, które wyglądają na klikalne, ale nie działają, oraz błędy widoczne tylko na części urządzeń.'),
+
+            h2('Jak działa Microsoft Clarity'),
+            p(
+                'Po zainstalowaniu skryptu Clarity zapisuje przebieg wizyt: co użytkownik widział, w co kliknął, jak przewijał i gdzie zakończył sesję. Dane trafiają do panelu projektu, gdzie można je oglądać w trzech widokach: pulpicie z podsumowaniem, mapach cieplnych i nagraniach. Każdy widok da się filtrować, np. po urządzeniu, źródle ruchu, adresie podstrony albo sygnale frustracji.',
+            ),
+            p(
+                'Domyślnie Clarity maskuje treści wpisywane w pola formularzy, więc w nagraniach nie widać haseł, adresów e-mail ani danych do płatności. Poziom maskowania można zaostrzyć dla całej strony albo wybranych elementów.',
+            ),
+
+            h2('Najważniejsze funkcje Clarity'),
+            h3('Mapy cieplne (heatmaps)'),
+            p(
+                'Mapa kliknięć pokazuje, które elementy przyciągają najwięcej kliknięć, a mapa przewijania – do którego miejsca dociera dana część odwiedzających. Na mapach od razu widać, czy najważniejsza treść i przycisk CTA są w ogóle oglądane. Widać też kliknięcia w elementy, które nie są linkami.',
+            ),
+            h3('Nagrania sesji'),
+            p(
+                'Nagranie odtwarza wizytę konkretnego użytkownika krok po kroku: ruch kursora, kliknięcia, przewijanie i przejścia między podstronami. To najszybszy sposób, żeby zrozumieć, dlaczego ktoś porzucił koszyk albo nie wysłał formularza.',
+            ),
+            h3('Sygnały frustracji: rage clicks, dead clicks, quick backs'),
+            p(
+                'Clarity automatycznie oznacza sesje z typowymi objawami problemów. Rage clicks to wielokrotne, szybkie klikanie w ten sam element, dead clicks – kliknięcia, po których nic się nie dzieje, a quick backs – szybki powrót z podstrony, która nie spełniła oczekiwań. Do tego dochodzą nadmierne przewijanie i błędy JavaScript. Filtrując nagrania po tych sygnałach, szybko trafiasz na sesje warte obejrzenia.',
+            ),
+            h3('Pulpit i segmenty'),
+            p(
+                'Pulpit zbiera najważniejsze metryki zachowań w jednym miejscu. Segmenty pozwalają zapisać filtry, do których wracasz regularnie, np. „użytkownicy mobilni z kampanii Google Ads, którzy weszli do koszyka”.',
+            ),
+
+            h2('Microsoft Clarity a Google Analytics 4'),
+            p(
+                'Oba narzędzia się uzupełniają i najlepiej działają razem. ',
+                { text: 'Google Analytics', href: '/baza-wiedzy/google-analytics' },
+                ' mierzy ruch, źródła i konwersje, a Clarity pokazuje zachowanie, które za tymi liczbami stoi. Clarity można połączyć z GA4, żeby z poziomu nagrań widzieć kontekst z analityki.',
+            ),
+            table(
+                ['Kryterium', 'Microsoft Clarity', 'Google Analytics 4'],
+                ['Co mierzy', 'Zachowanie na stronie: kliknięcia, przewijanie, nagrania sesji, sygnały frustracji', 'Ruch i wyniki: użytkownicy, źródła, zdarzenia, konwersje, przychód'],
+                ['Kiedy używać', 'Gdy trzeba zrozumieć, dlaczego użytkownicy rezygnują na konkretnej podstronie', 'Gdy trzeba ocenić kanały marketingowe i wyniki sprzedaży'],
+                ['Rodzaj danych', 'Jakościowe', 'Ilościowe'],
+                ['Nagrania sesji', 'Tak', 'Nie'],
+                ['Atrybucja kampanii', 'Podstawowe filtry źródła ruchu', 'Pełne raporty pozyskania i atrybucji'],
+                ['Koszt', 'Bezpłatne', 'Bezpłatna wersja standardowa, płatna GA4 360'],
+            ),
+            p(
+                'W praktyce schemat pracy jest prosty. W GA4 znajdujesz podstronę lub krok ścieżki, na którym spada konwersja. W Clarity oglądasz nagrania i mapy cieplne tej podstrony, żeby zrozumieć przyczynę.',
+            ),
+
+            h2('Jak zainstalować Microsoft Clarity'),
+            numbered('Zaloguj się na clarity.microsoft.com kontem Microsoft, Google lub Facebook i utwórz nowy projekt z adresem strony.'),
+            numbered(
+                'Dodaj kod śledzący: wklej skrypt do sekcji <head> strony, użyj ',
+                { text: 'Google Tag Managera', href: '/baza-wiedzy/google-tag-manager' },
+                ' albo gotowej integracji dla swojej platformy (np. wtyczki do WordPressa).',
+            ),
+            numbered('Skonfiguruj zgodę na cookies: w Unii Europejskiej Clarity powinno zbierać dane zgodnie z wyborem użytkownika w banerze zgód, tak jak pozostałe narzędzia analityczne.'),
+            numbered('Ustaw maskowanie treści, jeśli na stronie pojawiają się dane osobowe poza polami formularzy.'),
+            numbered('Połącz projekt z Google Analytics 4 i sprawdź po kilku godzinach, czy w panelu pojawiają się pierwsze nagrania.'),
+            p(
+                'Wszystkie metody instalacji opisuje ',
+                { text: 'dokumentacja Microsoft Clarity', href: 'https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-setup' },
+                '.',
+            ),
+
+            h2('Jak analizować dane z Clarity'),
+            p('Najwięcej daje praca z konkretnym pytaniem zamiast oglądania przypadkowych nagrań:'),
+            numbered({ text: 'Zacznij od podstron, które zarabiają', strong: true }, ' – karta produktu, koszyk, checkout, formularz kontaktowy, landing page z kampanii.'),
+            numbered({ text: 'Filtruj po sygnałach frustracji', strong: true }, ' – sesje z rage clicks i dead clicks najszybciej pokazują błędy i mylące elementy.'),
+            numbered({ text: 'Porównuj urządzenia', strong: true }, ' – mapa przewijania na telefonie często wygląda zupełnie inaczej niż na komputerze.'),
+            numbered({ text: 'Zapisuj wnioski jako hipotezy', strong: true }, ' – np. „użytkownicy nie widzą kosztów dostawy przed koszykiem” – i sprawdzaj je zmianą na stronie.'),
+            numbered({ text: 'Wracaj po zmianie', strong: true }, ' – porównaj mapy i sygnały frustracji przed wdrożeniem poprawki i po nim.'),
+            p(
+                'Efekt poprawek oceniaj w liczbach, a nie tylko w nagraniach. Dla stron, na które kierujesz płatny ruch, dobrą miarą jest ',
+                { text: 'koszt za sprzedaż (CPS)', href: '/baza-wiedzy/cps' },
+                ' przed zmianą i po niej.',
+            ),
+            p(
+                'Typowe problemy, które wychodzą w nagraniach, opisujemy w artykule ',
+                { text: 'dlaczego klienci porzucają koszyki i jak temu zapobiec', href: '/blog/dlaczego-klienci-porzucaja-koszyki-i-jak-temu-zapobiec' },
+                ', a pełną listę kontrolną UX – w ',
+                { text: 'checkliście audytu UX sklepu internetowego', href: '/blog/audyt-ux-sklepu-internetowego-checklista' },
+                '.',
+            ),
+
+            h2('Zalety i ograniczenia Clarity'),
+            h3('Zalety'),
+            bullet('Narzędzie jest bezpłatne, więc można je wdrożyć bez budżetu i bez zobowiązań.'),
+            bullet('Mapy cieplne i nagrania w jednym panelu, bez łączenia kilku usług.'),
+            bullet('Automatyczne wykrywanie sygnałów frustracji skraca czas szukania problemów.'),
+            bullet('Proste wdrożenie: skrypt, Google Tag Manager albo gotowa integracja.'),
+            h3('Ograniczenia'),
+            bullet('To nie jest narzędzie do atrybucji i raportowania sprzedaży – do tego potrzebujesz GA4 lub danych ze sklepu.'),
+            bullet('Nagrania pokazują zachowanie, ale nie powód podany przez użytkownika; wnioski trzeba weryfikować zmianą i pomiarem.'),
+            bullet('Wymaga poprawnie skonfigurowanej zgody na cookies i przemyślanego maskowania danych.'),
+            bullet('Przy dużym ruchu bez planu analizy łatwo utonąć w nagraniach – potrzebne są segmenty i konkretne pytania.'),
+
+            h2('Clarity w audycie sklepu internetowego'),
+            p(
+                'Dane z Clarity wykorzystuje CreativeTrust (agencja e-commerce, creativetrust.pl) jako jedno ze źródeł w audycie sklepu. Łączymy je z analityką, danymi o zamówieniach i przeglądem zaplecza, żeby wskazać, gdzie sklep traci sprzedaż i co naprawić najpierw. Zamów ',
+                { text: 'audyt sklepu internetowego za 3 000 zł netto', href: '/uslugi/audyt-e-commerce' },
+                ' (cena z 2026 roku). Raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu.',
+            ),
+            p(
+                'Jeśli Clarity nie jest jeszcze wdrożone, w ramach audytu wskazujemy, jak je skonfigurować. Dzięki temu kolejne decyzje o zmianach na stronie opierają się na obserwacji zachowań, a nie na przeczuciu.',
+            ),
+
+            h2('FAQ'),
+            h3('Czy Microsoft Clarity jest darmowe?'),
+            p('Tak, Microsoft Clarity jest bezpłatne. Mapy cieplne, nagrania sesji, sygnały frustracji i integracja z Google Analytics 4 są dostępne bez wykupywania planu i bez podawania karty płatniczej. Wystarczy konto Microsoft, Google lub Facebook oraz dodanie skryptu śledzącego do strony, którą chcesz analizować.'),
+            h3('Czy Clarity spowalnia stronę?'),
+            p('W zwykłej konfiguracji nie spowalnia jej odczuwalnie, bo skrypt ładuje się asynchronicznie i nie blokuje wyświetlania treści. Jak każdy skrypt zewnętrzny warto go jednak uwzględnić w pomiarze szybkości strony i ładować przez menedżer tagów albo dopiero po uzyskaniu zgody użytkownika na cookies.'),
+            h3('Czy Microsoft Clarity jest zgodne z RODO?'),
+            p('Może być używane zgodnie z RODO, jeśli zbiera dane dopiero po zgodzie na cookies analityczne, ma włączone maskowanie danych osobowych, a polityka prywatności informuje o jego użyciu. Ostateczną ocenę zgodności w konkretnej firmie warto skonsultować z osobą odpowiedzialną za ochronę danych.'),
+            h3('Czym Clarity różni się od Hotjara?'),
+            p('Oba narzędzia mają mapy cieplne i nagrania sesji. Clarity jest w pełni bezpłatne i skupia się na obserwacji zachowań, a Hotjar ma płatne plany i dodatkowe moduły, np. ankiety i wywiady z użytkownikami. Wybór zależy od tego, czy potrzebujesz tylko obserwacji, czy także bezpośredniego feedbacku.'),
+            h3('Czy Clarity zastąpi Google Analytics?'),
+            p('Nie, Clarity nie zastąpi Google Analytics. Pokazuje, jak użytkownicy zachowują się na stronie, ale nie raportuje źródeł ruchu, konwersji i przychodu w takim zakresie jak GA4. Najlepiej używać obu narzędzi jednocześnie i połączyć je ze sobą, żeby nagrania miały kontekst z analityki.'),
+            h3('Jak szybko pojawiają się dane w Clarity?'),
+            p('Pierwsze nagrania pojawiają się zwykle w ciągu kilku godzin od poprawnego wdrożenia skryptu. Mapy cieplne nabierają wartości później, gdy podstrona zbierze więcej wizyt. Jeśli po dniu panel jest pusty, sprawdź, czy skrypt jest na stronie i czy baner zgód nie blokuje go wszystkim użytkownikom.'),
+        ]),
+    },
     cps: {
         headline: 'CPS (Cost Per Sale) – co to jest i jak obliczyć',
         seoDescription:
             'CPS (Cost Per Sale) to koszt jednej sprzedaży. CPS = koszt kampanii / liczba sprzedaży. Zobacz przykład obliczenia i porównanie z CPA i ROAS.',
+        sameAs: ['https://en.wikipedia.org/wiki/Cost_per_sale'],
         content: portableText([
+            p(
+                'CPS to koszt pozyskania jednej sprzedaży (ang. Cost Per Sale): dzielisz koszt kampanii przez liczbę sprzedaży, które przyniosła. Tak samo nazywa się model rozliczeń, w którym reklamodawca płaci wydawcy lub partnerowi wyłącznie za zrealizowaną sprzedaż. Nie płaci wtedy za wyświetlenia reklamy ani za kliknięcia.',
+            ),
+
             h2('Co to jest CPS'),
-            p('CPS (ang. Cost Per Sale) to koszt uzyskania jednej sprzedaży, a zarazem model rozliczeń w marketingu internetowym, w którym reklamodawca płaci tylko za sprzedaż zrealizowaną dzięki kampanii. W przeciwieństwie do modelu CPC płatność następuje dopiero po wygenerowaniu rzeczywistego przychodu.'),
+            p(
+                'CPS (ang. Cost Per Sale) to koszt uzyskania jednej sprzedaży, a zarazem model rozliczeń w marketingu internetowym. W tym modelu reklamodawca płaci tylko za sprzedaż zrealizowaną dzięki kampanii. W przeciwieństwie do modelu CPC płatność następuje dopiero po wygenerowaniu rzeczywistego przychodu.',
+            ),
             p('CPS opiera się na efektywności – jeśli reklama nie przyniesie sprzedaży, reklamodawca nie ponosi kosztu. Ten model jest często stosowany w:'),
             bullet('programach afiliacyjnych,'),
             bullet('marketingu partnerskim,'),
             bullet('działaniach performance marketingowych.'),
+            p(
+                'Warto rozróżnić dwa znaczenia skrótu. CPS jako ',
+                { text: 'wskaźnik', strong: true },
+                ' liczysz dla każdej kampanii, także rozliczanej za kliknięcia – pokazuje, ile realnie kosztuje Cię jedna transakcja. CPS jako ',
+                { text: 'model rozliczeń', strong: true },
+                ' oznacza umowę, w której stawka za sprzedaż jest ustalona z góry, najczęściej jako procent wartości zamówienia albo stała kwota.',
+            ),
 
             h2('Wzór i przykład obliczenia'),
             p({ text: 'CPS = koszt kampanii / liczba sprzedaży', strong: true }),
             p('Jeśli wydasz 1000 zł i uzyskasz 50 sprzedaży, Twój CPS wynosi 20 zł (1000 zł / 50 = 20 zł).'),
+            p(
+                'Do kosztu kampanii wliczaj wszystko, co trzeba było wydać, żeby sprzedaż się wydarzyła: budżet mediowy, prowizje partnerów, koszt narzędzi i obsługi. Liczba sprzedaży to transakcje przypisane do kampanii w wybranym modelu atrybucji. Dlatego ten sam CPS może wyglądać inaczej w panelu reklamowym, w ',
+                { text: 'Google Analytics', href: '/baza-wiedzy/google-analytics' },
+                ' i w danych sklepu.',
+            ),
+            p('Tak liczysz CPS w kilku przykładowych sytuacjach (dane przykładowe, do samodzielnego przeliczenia):'),
+            table(
+                ['Sytuacja', 'Koszt', 'Liczba sprzedaży', 'CPS'],
+                ['Kampania rozliczana za kliknięcia', '2 000 zł budżetu', '40', '50 zł'],
+                ['Program afiliacyjny, prowizja 10% od zamówienia o wartości 300 zł', '30 zł prowizji za każde zamówienie', '1', '30 zł'],
+                ['Kampania + obsługa', '1 500 zł budżetu + 500 zł obsługi', '25', '80 zł'],
+                ['Kampania bez sprzedaży', '800 zł budżetu', '0', 'nie da się policzyć – koszt bez efektu'],
+            ),
+            p(
+                'Ostatni wiersz pokazuje główną różnicę między wskaźnikiem a modelem. W kampanii rozliczanej za kliknięcia koszt ponosisz zawsze. W modelu CPS płacisz dopiero wtedy, gdy sprzedaż faktycznie nastąpi.',
+            ),
+
+            h2('Jaki CPS jest opłacalny'),
+            p(
+                'Nie ma jednej „dobrej” wartości CPS, bo opłacalność zależy od marży i wartości klienta. Punkt odniesienia wyznacza maksymalny CPS, czyli kwota, jaką możesz wydać na sprzedaż bez straty:',
+            ),
+            p({ text: 'maksymalny CPS = średnia wartość zamówienia × marża brutto (%) − pozostałe koszty realizacji zamówienia', strong: true }),
+            p(
+                'Przykład: przy zamówieniu za 200 zł, marży brutto 40% i 20 zł kosztów pakowania i obsługi maksymalny CPS wynosi 60 zł (200 × 0,4 − 20). Kampania z CPS poniżej tej kwoty zarabia na pierwszym zamówieniu. Powyżej niej musi się zwrócić na kolejnych zakupach tego samego klienta. Wtedy do oceny potrzebny jest już ',
+                { text: 'ROI', href: '/baza-wiedzy/roi' },
+                ' i wartość klienta w czasie (LTV).',
+            ),
 
             h2('CPS a CPA i ROAS'),
             p(
@@ -189,7 +401,9 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
                 { text: 'CPA', href: '/baza-wiedzy/cpa' },
                 ': CPA liczy koszt dowolnej konwersji, np. zakupu, zapisu do newslettera lub wypełnienia formularza, a CPS wyłącznie sprzedaży. Jeśli jedyną mierzoną konwersją jest zakup, oba wskaźniki dają ten sam wynik.',
             ),
-            p('ROAS odpowiada na inne pytanie: pokazuje relację przychodu do kosztu reklamy. Gdy kampania za 1000 zł przyniesie 50 sprzedaży o średniej wartości 100 zł, przychód wyniesie 5000 zł, CPS – 20 zł, a ROAS – 5 (500%).'),
+            p(
+                'ROAS odpowiada na inne pytanie: pokazuje relację przychodu do kosztu reklamy. Gdy kampania za 1000 zł przyniesie 50 sprzedaży o średniej wartości 100 zł, przychód wyniesie 5000 zł, CPS – 20 zł, a ROAS – 5 (500%).',
+            ),
             p(
                 'Żaden z tych wskaźników nie pokazuje jeszcze zysku, bo nie uwzględnia marży. Więcej o tym w artykule ',
                 { text: 'ROAS, CAC i LTV: które metryki naprawdę pokazują opłacalność marketingu', href: '/blog/roas-cac-ltv-w-performance-marketingu' },
@@ -197,7 +411,16 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             ),
 
             h2('Kiedy stosować model CPS'),
-            p('CPS najlepiej sprawdza się w e-commerce i wszędzie tam, gdzie sprzedaż można precyzyjnie przypisać do źródła. To dobry model dla marek, które chcą maksymalnie kontrolować ROI i płacić tylko za faktyczne wyniki sprzedażowe.'),
+            p(
+                'CPS najlepiej sprawdza się w e-commerce i wszędzie tam, gdzie sprzedaż można precyzyjnie przypisać do źródła. To dobry model dla marek, które chcą kontrolować zwrot z wydatków i płacić tylko za faktyczne transakcje.',
+            ),
+            h3('CPS w programach afiliacyjnych'),
+            p(
+                'W afiliacji stawkę CPS ustala się zwykle jako procent od wartości zamówienia albo jako stałą kwotę za każdą sprzedaż. Prowizja procentowa rośnie razem z koszykiem, więc lepiej pasuje do sklepów z szerokim zakresem cen. Stała kwota jest prostsza do kontrolowania, gdy marża na produktach jest podobna.',
+            ),
+            p(
+                'W obu przypadkach warto z góry ustalić trzy rzeczy. Co dzieje się ze zwrotami i anulowanymi zamówieniami, jak długo działa plik cookie partnera i który kanał dostaje prowizję, gdy klient przed zakupem trafił na sklep z kilku źródeł.',
+            ),
             h3('Zalety modelu CPS'),
             bullet('Płacisz tylko za efekty – realne transakcje.'),
             bullet('Niskie ryzyko finansowe po stronie reklamodawcy.'),
@@ -208,9 +431,65 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             bullet('Nie każda branża się nadaje – najlepiej sprawdza się w e-commerce.'),
             h3('Jak optymalizować kampanie CPS'),
             numbered('Dobrze dobierz partnerów afiliacyjnych.'),
-            numbered('Zadbaj o atrakcyjną ofertę i wysoki współczynnik konwersji.'),
-            numbered('Mierz i analizuj dokładnie ścieżki zakupowe.'),
+            numbered('Zadbaj o atrakcyjną ofertę i ścieżkę zakupu bez zbędnych przeszkód.'),
+            numbered(
+                'Sprawdzaj, gdzie klienci rezygnują przed zakupem – mapy cieplne i nagrania sesji pokaże ',
+                { text: 'Microsoft Clarity', href: '/baza-wiedzy/clarity' },
+                '.',
+            ),
             numbered('Ustal realistyczny, ale motywujący poziom prowizji.'),
+            numbered('Porównuj CPS kanałów z maksymalnym kosztem sprzedaży, a nie między sobą – tańszy kanał nie zawsze przyprowadza klientów, którzy wracają.'),
+
+            h2('CPS a inne modele rozliczeń'),
+            p(
+                'Model rozliczeń decyduje o tym, kto bierze na siebie ryzyko, że kampania nie przyniesie wyniku. Im bliżej sprzedaży jest moment płatności, tym mniejsze ryzyko reklamodawcy. Trudniej jednak znaleźć partnera, który się na to zgodzi.',
+            ),
+            table(
+                ['Model', 'Co mierzy (za co płacisz)', 'Kiedy używać', 'Ryzyko reklamodawcy'],
+                [{ text: 'CPM', href: '/baza-wiedzy/cpm' }, '1000 wyświetleń reklamy', 'Kampanie zasięgowe i wizerunkowe', 'Wysokie'],
+                [{ text: 'CPC', href: '/baza-wiedzy/cpc' }, 'Kliknięcie w reklamę', 'Google Ads, Meta Ads, ruch na stronę', 'Średnie'],
+                [{ text: 'CPL', href: '/baza-wiedzy/cpl' }, 'Pozyskany kontakt (lead)', 'B2B, usługi, formularze', 'Niższe'],
+                ['CPA', 'Określone działanie (konwersję)', 'Zapisy, rejestracje, zakupy', 'Niskie'],
+                ['CPS', 'Zrealizowaną sprzedaż', 'Afiliacja, marketplace’y, e-commerce', 'Najniższe'],
+            ),
+
+            h2('Jak mierzyć CPS w sklepie internetowym'),
+            p('CPS jest tak dokładny, jak dane o sprzedaży, na których go liczysz. Zanim zaczniesz porównywać kampanie, sprawdź:'),
+            numbered('czy każda transakcja wysyła zdarzenie zakupu z wartością zamówienia i identyfikatorem transakcji,'),
+            numbered('czy zamówienia anulowane i zwroty są odejmowane, a nie liczone jako sprzedaż,'),
+            numbered(
+                'czy linki z kampanii mają spójne parametry ',
+                { text: 'UTM', href: '/baza-wiedzy/utm' },
+                ', a partnerzy afiliacyjni własne kody lub linki śledzące,',
+            ),
+            numbered('czy ta sama sprzedaż nie jest przypisywana jednocześnie kilku kanałom, z których każdy chce prowizji,'),
+            numbered('czy porównujesz CPS w tym samym oknie konwersji i modelu atrybucji.'),
+            p(
+                'Jak Google Ads liczy konwersje, opisuje ',
+                { text: 'pomoc Google Ads o śledzeniu konwersji', href: 'https://support.google.com/google-ads/answer/1722022' },
+                '. Konfigurację krok po kroku pokazujemy w artykule ',
+                { text: 'konwersje Google Ads, GA4 i GTM', href: '/blog/konwersje-google-ads-ga4-gtm' },
+                '.',
+            ),
+
+            h2('Sprawdź, ile naprawdę kosztuje Cię sprzedaż'),
+            p(
+                'Jeśli nie wiesz, który kanał dowozi sprzedaż najtaniej, albo dane w panelach reklamowych nie zgadzają się z zamówieniami w sklepie, zacznij od audytu. CreativeTrust (agencja e-commerce, creativetrust.pl) sprawdza analitykę, kampanie, ścieżkę zakupową i marżę, żeby pokazać, gdzie sklep traci pieniądze. Zamów ',
+                { text: 'audyt sklepu internetowego za 3 000 zł netto', href: '/uslugi/audyt-e-commerce' },
+                ' (cena z 2026 roku). Raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu.',
+            ),
+
+            h2('FAQ'),
+            h3('Co oznacza skrót CPS?'),
+            p('CPS to skrót od angielskiego Cost Per Sale, czyli koszt jednej sprzedaży. Oznacza zarówno wskaźnik, liczony jako koszt kampanii podzielony przez liczbę sprzedaży, jak i model rozliczeń, w którym reklamodawca płaci partnerowi lub wydawcy wyłącznie za zrealizowaną sprzedaż, a nie za wyświetlenia czy kliknięcia.'),
+            h3('Jak obliczyć CPS?'),
+            p('Podziel łączny koszt kampanii przez liczbę sprzedaży, które przyniosła. Przy koszcie 1000 zł i 50 sprzedażach CPS wynosi 20 zł. Do kosztu wlicz budżet mediowy, prowizje partnerów i obsługę kampanii, a ze sprzedaży odejmij zamówienia anulowane i zwrócone przez klientów w tym samym okresie.'),
+            h3('Czym różni się CPS od CPA?'),
+            p('CPA liczy koszt dowolnej konwersji, na przykład zapisu do newslettera, rejestracji albo zakupu. CPS dotyczy wyłącznie sprzedaży, więc jest węższym wskaźnikiem. Gdy jedyną konwersją mierzoną w kampanii jest zakup, oba wskaźniki dają dokładnie ten sam wynik i można ich używać zamiennie.'),
+            h3('Czy niski CPS oznacza, że kampania jest opłacalna?'),
+            p('Nie zawsze, bo CPS nie uwzględnia marży. Niski CPS przy taniej sprzedaży i małej marży wciąż może oznaczać stratę. Porównuj go z maksymalnym kosztem sprzedaży, który pozwala zarobić na zamówieniu, a przy powtarzalnych zakupach także z wartością klienta w czasie.'),
+            h3('Gdzie najczęściej stosuje się model CPS?'),
+            p('Najczęściej w programach afiliacyjnych, marketingu partnerskim i współpracy z wydawcami, którzy promują produkty sklepów internetowych. Partner dostaje prowizję od każdej sprzedaży, którą da się przypisać do jego linku lub kodu rabatowego, więc kluczowe jest poprawne śledzenie transakcji oraz jasne zasady dla zwrotów i zamówień, które klient anulował.'),
         ]),
     },
     // WEW-18: a short dictionary entry. The full answer to „co to jest ssl” is the blog article it links to.
@@ -368,13 +647,21 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
     },
 };
 
-const blockText = (block: Block) => (block.children ?? []).map((child) => child.text ?? '').join('').replace(/\s+/g, ' ').trim();
+type Content = Block | Table;
 
-const hasLink = (content: Block[], href: string) => content.some((block) => (block.markDefs ?? []).some((mark) => mark.href === href));
+const blockText = (block: Content) =>
+    ('children' in block ? block.children : []).map((child) => child.text ?? '').join('').replace(/\s+/g, ' ').trim();
+
+/** Every link in a block, table cells included. */
+const linksOf = (block: Content) =>
+    'children' in block ? block.markDefs ?? [] : [...block.head, ...block.rows.flat()].flatMap((cell) => cell.markDefs ?? []);
+
+const hasLink = (content: Content[], href: string) => content.some((block) => linksOf(block).some((mark) => mark.href === href));
 
 /** Renames generated keys so an insert never collides with the CMS block keys. */
-function rekey(blocks: Block[], prefix: string): Block[] {
+function rekey(blocks: Content[], prefix: string): Content[] {
     return blocks.map((block, index) => {
+        if (!('children' in block)) return { ...block, _key: `${prefix}-b${index}` };
         const renamed = new Map((block.markDefs ?? []).map((mark) => [mark._key, `${prefix}-${mark._key}`]));
         return {
             ...block,
@@ -390,12 +677,12 @@ function rekey(blocks: Block[], prefix: string): Block[] {
 }
 
 /** Inserts each paragraph before the block whose text it names; unknown text or an existing link is skipped. */
-function applyInserts(content: Block[] | null | undefined, inserts: LinkInsert[], prefix: string): Block[] | null | undefined {
+function applyInserts(content: Content[] | null | undefined, inserts: LinkInsert[], prefix: string): Content[] | null | undefined {
     if (!Array.isArray(content)) return content;
     let result = content;
     inserts.forEach((insert, index) => {
         const blocks = rekey(portableText(insert.blocks), `${prefix}-i${index}`);
-        const hrefs = blocks.flatMap((block) => (block.markDefs ?? []).map((mark) => mark.href));
+        const hrefs = blocks.flatMap((block) => linksOf(block).map((mark) => mark.href));
         if (hrefs.some((href) => hasLink(result, href))) return;
         const before = insert.beforeText.replace(/\s+/g, ' ').trim();
         const at = result.findIndex((block) => blockText(block) === before);
@@ -412,7 +699,7 @@ export function applyKnowledgeBaseSeo<T extends object>(slug: string, entry: T |
     const { inserts = [], ...fields } = override;
     // Inserts work on the body that will actually render: an override body when set,
     // otherwise the CMS body. `content` stays the CMS one when there is nothing to add.
-    const base = fields.content ?? (entry as { content?: Block[] }).content;
+    const base = fields.content ?? (entry as { content?: Content[] }).content;
     const content = inserts.length ? applyInserts(base, inserts, `kb-${slug}`) : fields.content;
     return { ...entry, ...fields, ...(content ? { content } : {}) };
 }

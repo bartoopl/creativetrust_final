@@ -11,7 +11,7 @@ const block = (style, text) => ({
     children: [{ _type: 'span', _key: 's', text, marks: [] }],
 });
 
-const text = (b) => b.children.map((child) => child.text).join('');
+const text = (b) => (b.children ?? []).map((child) => child.text).join('');
 const headings = (content, style) => content.filter((b) => b.style === style).map(text);
 
 test('posts without fixes pass through untouched', () => {
@@ -133,7 +133,8 @@ test('the cost article and the B2B article link back to the checklist with the t
 
     const b2b = applyBlogPostFixes(B2B, geoPost('Dla kogo jest temat: Google Ads dla B2B')).content;
     assert.deepEqual(linksTo(b2b, '/blog/audyt-konta-google-ads-checklista'), ['audyt konta Google Ads']);
-    assert.equal(text(b2b[b2b.findIndex((b) => b.markDefs?.length) + 1]), 'Jak mierzyć efekt?');
+    const toChecklist = (b) => b.markDefs?.some((def) => def.href === '/blog/audyt-konta-google-ads-checklista');
+    assert.equal(text(b2b[b2b.findIndex(toChecklist) + 1]), 'Jak mierzyć efekt?');
     assert.match(portableTextToMarkdown(b2b), /\[audyt konta Google Ads\]\(\/blog\/audyt-konta-google-ads-checklista\)/);
 });
 
@@ -187,7 +188,10 @@ test('the SSL article carries the WEW-18 title, meta description and H1', () => 
 test('the SSL article opens with a „SSL to…” definition', () => {
     const [first] = applyBlogPostFixes(SSL, sanitySsl()).content;
     assert.equal(first.style, 'normal');
-    assert.match(text(first), /^SSL to [^.]{20,200}\.$/);
+    // AEO (2026-12-12): a quotable 40–60 word definition, opened by its first sentence.
+    assert.match(text(first), /^SSL to [^.]{20,200}\./);
+    const words = text(first).split(/\s+/).length;
+    assert.ok(words >= 40 && words <= 60, `${words} words`);
 });
 
 test('the SSL article adds the four H2s from the ticket and keeps „Jak działa SSL?”', () => {
@@ -214,8 +218,12 @@ test('the SSL article links to the glossary entry and replaces the Sanity body',
     assert.ok(!content.some((b) => text(b).startsWith('Treść: ')), 'no Sanity paragraph is left over');
     assert.equal(new Set(content.map((b) => b._key)).size, content.length);
     for (const b of content) {
-        assert.deepEqual(b.children.flatMap((child) => child.marks).sort(), b.markDefs.map((def) => def._key).sort());
+        // Table cells carry their own spans + markDefs.
+        for (const cell of b._type === 'table' ? [...b.head, ...b.rows.flat()] : [b]) {
+            assert.deepEqual((cell.children ?? cell.spans).flatMap((child) => child.marks).sort(), cell.markDefs.map((def) => def._key).sort());
+        }
     }
+    assert.ok(content.some((b) => b._type === 'table'), 'the DV/OV/EV comparison table');
 });
 
 const B2B_SHORT_ANSWER =

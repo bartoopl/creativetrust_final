@@ -5,9 +5,10 @@ import { portableTextToMarkdown } from '../src/lib/markdown/portable-text.ts';
 
 const sanityEntry = { title: 'Nazwa', letter: 'c', shortDescription: 'Z Sanity', seoTitle: 'Tytuł SEO', seoDescription: 'Opis z Sanity', content: [] };
 
-const text = (block) => block.children.map((child) => child.text).join('');
+const text = (block) => (block.children ?? []).map((child) => child.text).join('');
 const headings = (entry, style) => entry.content.filter((block) => block.style === style).map(text);
-const hrefs = (entry) => entry.content.flatMap((block) => block.markDefs.map((def) => def.href));
+const cellsOf = (block) => (block._type === 'table' ? [...block.head, ...block.rows.flat()] : [block]);
+const hrefs = (entry) => entry.content.flatMap((block) => cellsOf(block).flatMap((cell) => cell.markDefs.map((def) => def.href)));
 
 test('sales-manago carries the H1, H2s and link from WEW-12', () => {
     const entry = applyKnowledgeBaseSeo('sales-manago', sanityEntry);
@@ -25,7 +26,10 @@ test('sales-manago carries the H1, H2s and link from WEW-12', () => {
 test('cps carries the H1, H2s, links and meta description from WEW-12', () => {
     const entry = applyKnowledgeBaseSeo('cps', sanityEntry);
     assert.equal(entry.headline, 'CPS (Cost Per Sale) – co to jest i jak obliczyć');
-    assert.deepEqual(headings(entry, 'h2'), ['Co to jest CPS', 'Wzór i przykład obliczenia', 'CPS a CPA i ROAS', 'Kiedy stosować model CPS']);
+    // The WEW-12 headings stay; the 2026-12-12 expansion adds its sections around them.
+    for (const heading of ['Co to jest CPS', 'Wzór i przykład obliczenia', 'CPS a CPA i ROAS', 'Kiedy stosować model CPS']) {
+        assert.ok(headings(entry, 'h2').includes(heading), heading);
+    }
     assert.ok(hrefs(entry).includes('/baza-wiedzy/cpa'));
     assert.ok(hrefs(entry).includes('/blog/roas-cac-ltv-w-performance-marketingu'));
     assert.match(entry.seoDescription, /CPS = koszt kampanii \/ liczba sprzedaży/);
@@ -58,9 +62,11 @@ test('override content is valid Portable Text for the Markdown twin', () => {
         const { content } = applyKnowledgeBaseSeo(slug, sanityEntry);
         assert.equal(new Set(content.map((block) => block._key)).size, content.length);
         for (const block of content) {
-            const declared = block.markDefs.map((def) => def._key).sort();
-            const used = block.children.flatMap((child) => child.marks).filter((mark) => mark !== 'strong').sort();
-            assert.deepEqual(used, declared);
+            for (const cell of cellsOf(block)) {
+                const declared = cell.markDefs.map((def) => def._key).sort();
+                const used = (cell.children ?? cell.spans).flatMap((child) => child.marks).filter((mark) => mark !== 'strong').sort();
+                assert.deepEqual(used, declared);
+            }
         }
         const markdown = portableTextToMarkdown(content);
         assert.match(markdown, /^## /m);
@@ -89,4 +95,13 @@ test('ssl stops competing with the article for „co to jest ssl”', () => {
     assert.ok(entry.seoTitle.length + ' | CreativeTrust'.length <= 70, entry.seoTitle);
     const words = entry.content.flatMap((block) => text(block).split(/\s+/)).length;
     assert.ok(words < 200, `a glossary definition, not a second article: ${words} words`);
+});
+
+test('the entry page emits FAQPage from the visible FAQ section', async () => {
+    const { extractFaq } = await import('../src/lib/faq.ts');
+    const { content } = applyKnowledgeBaseSeo('google-analytics', sanityEntry);
+    assert.ok(extractFaq(content).length >= 2);
+    const { readFile } = await import('node:fs/promises');
+    const page = await readFile(new URL('../src/app/(pl)/baza-wiedzy/[slug]/page.tsx', import.meta.url), 'utf8');
+    assert.match(page, /buildFaqSchema\(faqItems\)/);
 });
