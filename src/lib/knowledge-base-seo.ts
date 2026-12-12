@@ -509,23 +509,106 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
     // asked for and link the related entries and service pages.
     'google-analytics': {
         headline: 'Google Analytics (GA4) – co to jest i jak działa?',
+        shortDescription: 'Google Analytics 4 to darmowe narzędzie Google do pomiaru ruchu, zachowań i konwersji na stronie oraz w aplikacji.',
         seoDescription:
             'Google Analytics (GA4) – co to jest i jak działa? Zdarzenia i konwersje, najważniejsze raporty oraz co sprawdzić w audycie Google Analytics.',
         content: portableText([
+            p(
+                'Google Analytics 4 (GA4) to darmowe narzędzie Google do mierzenia ruchu na stronie internetowej i w aplikacji. Pokazuje, skąd przychodzą użytkownicy, co robią na stronie i które działania kończą się konwersją, np. zakupem albo wysłaniem formularza. GA4 zbiera dane w formie zdarzeń, a nie sesji, jak robiła to poprzednia wersja – Universal Analytics.',
+            ),
+
             h2('Co to jest Google Analytics 4'),
             p(
                 'Google Analytics to darmowe narzędzie Google do analizy ruchu na stronie i w aplikacjach. Wersja GA4 opiera się na zdarzeniach, a nie na sesjach, i pokazuje, co użytkownicy robią, skąd przychodzą i które działania kończą się konwersją. Dzięki temu właściciele stron zbierają, analizują i interpretują dane o zachowaniu użytkowników, żeby lepiej rozumieć ich potrzeby i optymalizować marketing.',
             ),
+            p(
+                'GA4 jest dziś jedyną rozwijaną wersją Google Analytics. Universal Analytics przestał zbierać dane w 2023 roku, więc każda strona, która chce mierzyć ruch w narzędziach Google, korzysta z GA4. Bezpłatna wersja wystarcza większości firm; duże organizacje mogą sięgnąć po płatną wersję Google Analytics 360.',
+            ),
+
             h2('Jak działa GA4 (zdarzenia, konwersje)'),
             p(
                 'GA4 wykorzystuje kod śledzenia dodany do strony. Kod zbiera dane o zdarzeniach, takie jak odsłony, kliknięcia i zakupy, a informacje trafiają na serwery Google, gdzie są przetwarzane i prezentowane w raportach. Zdarzenia opisują konkretne działania, a konwersje to te, które mają wartość biznesową, np. wysłanie formularza albo zakup. Dzięki temu raporty pokazują nie tylko ruch, ale i jego efekt.',
             ),
+            p('Zdarzenia w GA4 dzielą się na cztery grupy:'),
+            bullet({ text: 'zbierane automatycznie', strong: true }, ' – np. pierwsza wizyta i rozpoczęcie sesji, rejestrowane od razu po instalacji,'),
+            bullet({ text: 'pomiar zaawansowany', strong: true }, ' – przewijanie, kliknięcia w linki wychodzące, wyszukiwanie w witrynie, pobrania plików i odtworzenia wideo, włączane jednym przełącznikiem,'),
+            bullet({ text: 'zalecane', strong: true }, ' – zdarzenia o nazwach zaproponowanych przez Google, np. add_to_cart, begin_checkout i purchase w sklepie,'),
+            bullet({ text: 'niestandardowe', strong: true }, ' – zdarzenia, które definiujesz sam, gdy żadna z powyższych grup nie opisuje działania, które chcesz mierzyć.'),
+            p(
+                'Najważniejsze zdarzenia oznaczasz jako kluczowe – to one są konwersjami w raportach i w Google Ads. Do każdego zdarzenia można dołączyć parametry, np. wartość zamówienia, walutę czy nazwę produktu.',
+            ),
+
+            h2('Najważniejsze pojęcia w GA4'),
+            table(
+                ['Pojęcie', 'Co oznacza w GA4', 'Do czego się przydaje'],
+                ['Zdarzenie', 'Pojedyncze działanie użytkownika, np. odsłona, kliknięcie, zakup', 'Podstawowa jednostka danych w raportach'],
+                ['Zdarzenie kluczowe (konwersja)', 'Zdarzenie oznaczone jako ważne dla biznesu', 'Ocena skuteczności kanałów i kampanii'],
+                ['Parametr', 'Dodatkowa informacja dołączona do zdarzenia, np. wartość zamówienia', 'Szczegółowe raporty i segmentacja'],
+                ['Sesja zaangażowana', 'Sesja, w której użytkownik faktycznie korzystał ze strony', 'Ocena jakości ruchu'],
+                ['Współczynnik zaangażowania', 'Odsetek sesji zaangażowanych', 'Następca współczynnika odrzuceń z Universal Analytics'],
+                ['Strumień danych', 'Źródło danych: strona internetowa albo aplikacja', 'Łączenie strony i aplikacji w jednej usłudze'],
+                ['Eksploracje', 'Raporty budowane samodzielnie, np. ścieżki i lejki', 'Analizy wykraczające poza raporty standardowe'],
+            ),
+
             h2('Najważniejsze raporty'),
             p('W codziennej pracy najczęściej sprawdza się:'),
             bullet('raport użytkowników – liczba osób, urządzenia i lokalizacje,'),
             bullet('raport pozyskiwania – źródła ruchu: organiczne, płatne, bezpośrednie i społecznościowe,'),
             bullet('raport zaangażowania – czas na stronie, przewijanie i zdarzenia,'),
-            bullet('raport konwersji – ile zdarzeń biznesowych udało się wygenerować.'),
+            bullet('raport konwersji – ile zdarzeń biznesowych udało się wygenerować,'),
+            bullet('raport utrzymania – ilu użytkowników wraca na stronę po pierwszej wizycie i jak często,'),
+            bullet('raport czasu rzeczywistego – co dzieje się na stronie w tej chwili, przydatny do sprawdzenia nowo wdrożonych zdarzeń.'),
+            p(
+                'W sklepie internetowym dochodzą raporty e-commerce: zakupy, przychód i produkty. Pokazują, które produkty są oglądane, dodawane do koszyka i kupowane, ale wymagają wdrożenia zdarzeń e-commerce ze wszystkimi parametrami. Które dane analizować w pierwszej kolejności, opisujemy w artykule ',
+                { text: 'jakie dane z Google Analytics warto analizować w celu poprawienia konwersji', href: '/blog/jakie-dane-z-google-analytics-warto-analizowac-w-celu-poprawienia-konwersji-na-stronie' },
+                '.',
+            ),
+
+            h2('Jak skonfigurować Google Analytics 4'),
+            numbered('Utwórz konto i usługę GA4 w panelu Google Analytics, a następnie dodaj strumień danych dla strony internetowej.'),
+            numbered(
+                'Zainstaluj tag Google na stronie: bezpośrednio w kodzie, przez wtyczkę do CMS albo przez ',
+                { text: 'Google Tag Manager', href: '/baza-wiedzy/google-tag-manager' },
+                ', który ułatwia późniejsze dodawanie zdarzeń.',
+            ),
+            numbered('Włącz pomiar zaawansowany i sprawdź, które zdarzenia zbierają się automatycznie.'),
+            numbered('Skonfiguruj zdarzenia kluczowe: zakup, wysłanie formularza, zapis do newslettera, kliknięcie w numer telefonu.'),
+            numbered('Ustaw filtr ruchu wewnętrznego, wydłuż okres przechowywania danych i wdróż Consent Mode zgodnie z banerem zgód.'),
+            numbered(
+                'Połącz GA4 z Google Ads i ',
+                { text: 'Google Search Console', href: '/baza-wiedzy/google-search-console' },
+                ', a w linkach z kampanii używaj spójnych parametrów ',
+                { text: 'UTM', href: '/baza-wiedzy/utm' },
+                '.',
+            ),
+            p(
+                'Szczegóły konfiguracji konwersji między GA4, Google Ads i Tag Managerem opisujemy w artykule ',
+                { text: 'konwersje Google Ads, GA4 i GTM', href: '/blog/konwersje-google-ads-ga4-gtm' },
+                '.',
+            ),
+
+            h2('Google Analytics a inne narzędzia Google'),
+            p(
+                'GA4 często myli się z narzędziami, które działają obok niego. Każde odpowiada na inne pytanie i najlepiej sprawdzają się razem:',
+            ),
+            bullet(
+                { text: 'Google Tag Manager', strong: true },
+                ' nie mierzy niczego sam – to menedżer, który wysyła dane do GA4, Google Ads i innych narzędzi, gdy na stronie zajdzie określone zdarzenie.',
+            ),
+            bullet(
+                { text: 'Google Search Console', strong: true },
+                ' pokazuje, jak strona wygląda w wyszukiwarce: na jakie frazy się wyświetla, ile ma kliknięć z wyników i czy Google ją poprawnie indeksuje. GA4 pokazuje, co dzieje się już po wejściu na stronę.',
+            ),
+            bullet(
+                { text: 'Google Ads', strong: true },
+                ' korzysta z konwersji z GA4 albo z własnego tagu konwersji, żeby optymalizować kampanie pod sprzedaż i leady.',
+            ),
+            bullet(
+                { text: 'Narzędzia do analizy zachowań', strong: true },
+                ', jak Clarity, uzupełniają liczby z GA4 o mapy cieplne i nagrania sesji, które pokazują, dlaczego użytkownicy rezygnują.',
+            ),
+            p('Dopiero połączenie tych źródeł daje pełny obraz: od wyszukiwania, przez kliknięcie w reklamę, po zakup.'),
+
             h2('Audyt Google Analytics – co sprawdzić'),
             p('Zanim zaufasz danym, sprawdź konfigurację:'),
             bullet('czy wszystkie formularze i zakupy wysyłają zdarzenia konwersji,'),
@@ -543,6 +626,14 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
                 { text: 'ROI', href: '/baza-wiedzy/roi' },
                 '.',
             ),
+
+            h2('Analityka w audycie sklepu internetowego'),
+            p(
+                'Jeśli dane w GA4 nie zgadzają się z zamówieniami w sklepie albo nie wiesz, którym raportom ufać, zacznij od ',
+                { text: 'audytu e-commerce', href: '/uslugi/audyt-e-commerce' },
+                '. Sprawdzamy konfigurację analityki razem ze sprzedażą, UX, SEO i infrastrukturą sklepu, żeby decyzje o budżecie opierały się na wiarygodnych danych. Audyt kosztuje 3 000 zł netto, raport z roadmapą dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu i dostęp do GA4 w trybie tylko do odczytu.',
+            ),
+
             h2('FAQ'),
             h3('Czym różni się GA4 od Universal Analytics?'),
             p(
@@ -551,6 +642,22 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             h3('Czy Google Analytics jest darmowy?'),
             p(
                 'Podstawowa wersja Google Analytics jest darmowa. Płatna jest wersja Google Analytics 360 dla większych organizacji, które potrzebują wyższych limitów i wsparcia.',
+            ),
+            h3('Czy do GA4 potrzebny jest Google Tag Manager?'),
+            p(
+                'Nie jest wymagany – tag Google można wkleić bezpośrednio do kodu strony. Google Tag Manager ułatwia jednak dodawanie zdarzeń, konwersji i kolejnych narzędzi bez zmian w kodzie, dlatego przy rozbudowanym pomiarze zwykle się go używa.',
+            ),
+            h3('Dlaczego dane w GA4 różnią się od danych w sklepie lub Google Ads?'),
+            p(
+                'Najczęstsze przyczyny to brak zgody części użytkowników na cookies, różne modele atrybucji i okna konwersji, blokery reklam oraz błędy we wdrożeniu zdarzeń, np. podwójne liczenie zakupów. Niewielkie różnice są normalne; duże zwykle oznaczają problem z konfiguracją.',
+            ),
+            h3('Czy Google Analytics 4 jest zgodne z RODO?'),
+            p(
+                'GA4 można używać zgodnie z RODO, jeśli zbiera dane po wyrażeniu zgody na cookies analityczne, ma wdrożony Consent Mode, a polityka prywatności informuje o pomiarze. Ocenę zgodności w konkretnej firmie warto skonsultować z osobą odpowiedzialną za ochronę danych.',
+            ),
+            h3('Co zastąpiło współczynnik odrzuceń w GA4?'),
+            p(
+                'Podstawowym wskaźnikiem jest współczynnik zaangażowania, czyli odsetek sesji zaangażowanych. Współczynnik odrzuceń w GA4 nadal istnieje, ale liczy się go jako odwrotność zaangażowania, więc nie da się go wprost porównać z Universal Analytics.',
             ),
         ]),
     },
