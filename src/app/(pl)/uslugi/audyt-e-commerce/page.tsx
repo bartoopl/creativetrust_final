@@ -15,11 +15,12 @@ import { pageAlternates } from '@/lib/i18n';
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-e-commerce`;
 
 /**
- * SERP title, single source of truth for metadata/OpenGraph/Twitter: 57 chars,
- * the service phrase "audyt sklepu e-commerce" first (it carries both members
- * and is the phrase this page has to win), brand last so Google keeps it.
+ * SERP title, single source of truth for metadata/OpenGraph/Twitter: 58 chars,
+ * the buying phrase "audyt sklepu internetowego" first (GSC 12.12.2026: the page
+ * takes 231 of 497 impressions for that family, and the checklist post's title was
+ * winning it), the price next, brand last so Google keeps it.
  */
-const PAGE_TITLE = 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust';
+const PAGE_TITLE = 'Audyt sklepu internetowego: 3 000 zł netto | CreativeTrust';
 
 /** Published audit fee, kept in `publishedPrices` too (see site-services.ts and webmcp.test.mjs). */
 /**
@@ -229,6 +230,19 @@ const faqs = [    {
         question: 'Dla jakich sklepów jest audyt e-commerce?',
         answer:
             'Dla marek, które sprzedają już na dużą skalę i czują, że procesy oraz infrastruktura nie nadążają za wzrostem, najczęściej z branży fashion, beauty, dom i ogród oraz retail.',
+    },
+    {
+        // Brief SEO 12.12.2026, confirmed by the user: the team audits these platforms.
+        question: 'Czy robicie audyt sklepu na Magento, PrestaShop i WooCommerce?',
+        answer:
+            'Tak. Audyt prowadzimy niezależnie od platformy: na Magento, PrestaShop, WooCommerce i na platformach SaaS. Cztery obszary i cena są te same, zmienia się tylko sposób dostępu do danych i to, co da się z nich odczytać. Dostępy read-only ustalamy przed startem.',
+    },
+    {
+        // Brief SEO 12.12.2026: fashion changes how margin and returns are read. The three
+        // clothing brands are the team experience published on /o-nas, not a new claim.
+        question: 'Czy audyt sklepu z branży fashion wygląda inaczej?',
+        answer:
+            'Tak, inaczej liczy się marżę i zwroty. W modzie zwrot jest częścią codziennego obrotu, więc marżę liczymy po zwrotach, a nie przed nimi, i inaczej czytamy wskaźniki: sam wzrost ruchu i konwersji nie mówi, czy sklep zarabia. Trzy ogólnopolskie marki odzieżowe mamy w doświadczeniu zespołu, więc mamy do czego porównać.',
     },
     {
         question: 'Czy po audycie musimy zmieniać platformę sklepu?',

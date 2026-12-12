@@ -53,13 +53,14 @@ test('the buying-question posts carry the service links they answer for', () => 
 
 test('the e-commerce audit page targets the "audyt sklepu internetowego" keyword', () => {
     const source = readFileSync(join(SRC, 'app/(pl)/uslugi/audyt-e-commerce/page.tsx'), 'utf8');
-    // The SERP title carries the service phrase (see meta-lengths.test.mjs); the informational
-    // phrase stays in the H1, description and opening paragraph asserted below.
+    // The SERP title carries the buying phrase "audyt sklepu internetowego" (GSC 12.12.2026: the
+    // checklist post's title was taking that query family); the service phrase "audyt sklepu
+    // e-commerce" stays in the URL, H1 and body asserted below.
     // The title is read from the PAGE_TITLE constant, so this test does not pin a copy of the string.
     const titleMatch = source.match(/const PAGE_TITLE = '([^']+)'/);
     assert.ok(titleMatch, 'the page must declare the title as PAGE_TITLE');
     const title = titleMatch[1];
-    assert.ok(title.toLowerCase().includes('audyt sklepu e-commerce'), `title must carry the service phrase: ${title}`);
+    assert.ok(title.toLowerCase().includes('audyt sklepu internetowego'), `title must carry the buying phrase: ${title}`);
     assert.ok(title.endsWith('| CreativeTrust'), 'title must end with the brand');
     assert.ok([...title].length <= 60, `title is ${[...title].length} chars`);
     // The description is read from PAGE_DESCRIPTION for the same reason: no copy of the string here.

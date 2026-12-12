@@ -213,7 +213,8 @@ type SectionFix = {
 type ParagraphFix = {
     /** Paragraph text as stored in Sanity. Once an editor changes it, the fix stops applying. */
     from: string;
-    to: string;
+    /** The replacement paragraph; a rich value can carry a link (`['… ', { text: 'anchor', href: '…' }]`). */
+    to: RichText;
 };
 
 export type FaqItem = {
@@ -311,6 +312,14 @@ const auditPriceSection = (): AuthoredBlock[] => {
         },
     ];
 };
+
+/** First paragraph of the SEO checklist post as stored in Payload (12.12.2026). */
+const SEO_CHECKLIST_INTRO =
+    'Audyt SEO sklepu internetowego obejmuje indeksację katalogu, jakość adresów z filtrów i sortowania, dane strukturalne produktów, linkowanie wewnętrzne i wydajność szablonów. Nie da się go zrobić z perspektywy jednej strony, bo sklep to tysiące adresów generowanych przez system.';
+
+/** First paragraph of the UX checklist post as stored in Payload (12.12.2026). */
+const UX_CHECKLIST_INTRO =
+    'Audyt UX sklepu internetowego sprawdza, czy klient przechodzi drogę od wejścia do potwierdzenia zamówienia bez zgadywania i bez cofania. Obejmuje wyszukiwanie, kategorie, kartę produktu, koszyk, checkout, formularze i komunikaty błędów.';
 
 const blogSeoConfig: Record<string, BlogSeoConfig> = {
     'audyt-konta-google-ads-checklista': {
@@ -1116,11 +1125,12 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
     // no clicks. The links render server-side in the "Powiązane usługi" box above the
     // author; the anchor is the link title.
     'audyt-e-commerce-checklista': {
-        // GSC 4.12.2026: the post holds position 14 for „audyt sklepu internetowego", so the
-        // title leads with the exact phrase but keeps the checklist angle — the service page
-        // owns the buying intent. The body already links to the service inline; the overlay
-        // only defines the phrase in the intro and adds the five steps.
-        title: 'Audyt sklepu internetowego: checklista | CreativeTrust',
+        // GSC 12.12.2026: the post took 201 of the 497 impressions for „audyt sklepu internetowego"
+        // with the exact phrase in its title, while the service page took 231. The phrase moves to
+        // the service page's title; this post keeps the checklist angle and counts the points it
+        // actually has (the table has 16 rows: a header and 15 points). The body already links to
+        // the service inline; the overlay only defines the phrase in the intro and adds the steps.
+        title: 'Checklista audytu e-commerce: 15 punktów | CreativeTrust',
         description:
             'Sprawdź ofertę, marżę, technologię i pracę zespołu. Stała cena 3 000 zł netto, raport z roadmapą w 5–7 dni roboczych, bez zmian w sklepie w trakcie audytu.',
         links: [
@@ -1203,12 +1213,28 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             },
         ],
     },
+
     'audyt-seo-sklepu-internetowego-checklista': {
         links: [
             {
                 href: '/uslugi/audyt-e-commerce',
                 title: 'Audyt e-commerce',
                 description: 'SEO to jeden z czterech obszarów audytu. Całość: oferta, marża, technologia i zespół.',
+            },
+        ],
+        // Brief SEO 12.12.2026: this post answers the informational half of the audit query, so it
+        // passes the buying reader to the service page from the opening paragraph. The e-commerce
+        // checklist and the price article already link it in their second paragraph; these two did
+        // not link it until paragraph 19.
+        paragraphs: [
+            {
+                from: SEO_CHECKLIST_INTRO,
+                to: [
+                    SEO_CHECKLIST_INTRO,
+                    ' Jeśli wolisz, żeby zrobił to ktoś z zewnątrz, sprawdź nasz ',
+                    { text: 'audyt sklepu internetowego', href: '/uslugi/audyt-e-commerce' },
+                    ' — raport z priorytetami w 5–7 dni, 3 000 zł netto.',
+                ],
             },
         ],
     },
@@ -1218,6 +1244,19 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 href: '/uslugi/audyt-e-commerce',
                 title: 'Audyt e-commerce',
                 description: 'UX to jeden z czterech obszarów audytu. Sprawdzamy całą ścieżkę zakupową i podajemy priorytety.',
+            },
+        ],
+        // Same brief: the UX checklist sends the reader who wants the whole picture, not just the
+        // interface, to the service page from the first paragraph.
+        paragraphs: [
+            {
+                from: UX_CHECKLIST_INTRO,
+                to: [
+                    UX_CHECKLIST_INTRO,
+                    ' Jeśli wolisz, żeby ocenił to ktoś z zewnątrz, sprawdź nasz ',
+                    { text: 'audyt sklepu internetowego', href: '/uslugi/audyt-e-commerce' },
+                    ' — obejmuje całą ścieżkę zakupową, a raport z priorytetami dostajesz w 5–7 dni.',
+                ],
             },
         ],
     },
@@ -1527,6 +1566,13 @@ function fixParagraph(block: PortableBlock, fixes: ParagraphFix[]): PortableBloc
     const plain = block._type === 'block' && !isHeading(block);
     const fix = plain ? fixes.find(({ from }) => from === blockText(block)) : undefined;
     if (!fix) return block;
+
+    if (typeof fix.to !== 'string') {
+        // A rich replacement replaces the paragraph's spans *and* its mark definitions, so the
+        // link the overlay adds is the only one in it.
+        const { spans, markDefs } = inlineCell(fix.to, `${block._key ?? 'paragraph'}-fix`);
+        return { ...block, children: spans, markDefs };
+    }
 
     const [first] = block.children ?? [];
     return { ...block, children: [{ ...first, text: fix.to, marks: [] }] };

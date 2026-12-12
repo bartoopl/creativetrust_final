@@ -41,7 +41,7 @@ const pages = [
         route: '/uslugi/audyt-e-commerce',
         file: 'src/app/(pl)/uslugi/audyt-e-commerce/page.tsx',
         md: 'content/ai/uslugi/audyt-e-commerce.md',
-        title: 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust',
+        title: 'Audyt sklepu internetowego: 3 000 zł netto | CreativeTrust',
         // One constant used by metadata, OpenGraph and Twitter (see the page source).
         titleVar: 'PAGE_TITLE',
         description: 'Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż.',
@@ -184,10 +184,13 @@ test('the audit service page description keeps the price and the delivery time',
     assert.ok(page.description.length <= 155, `description is ${page.description.length} chars`);
 });
 
-test('the audit service page title leads with "audyt e-commerce" and keeps the brand', () => {
+test('the audit service page title leads with the query it loses and keeps the brand', () => {
+    // 12.12.2026: GSC gives the "audyt sklepu internetowego" family 497 impressions, of which
+    // this page takes 231 — the checklist post's title held the exact phrase. The title now
+    // carries it; the service phrase stays in the H1, description and URL.
     const page = pages.find(({ route }) => route === '/uslugi/audyt-e-commerce');
     assert.ok(page, 'audit page is covered by the SERP limits');
-    assert.ok(page.title.toLowerCase().includes('audyt sklepu e-commerce'), 'leads with the service phrase');
+    assert.ok(page.title.toLowerCase().includes('audyt sklepu internetowego'), 'leads with the buying phrase');
     assert.ok(page.title.endsWith('| CreativeTrust'), 'keeps the brand suffix');
     assert.ok(page.title.length <= 60, `title is ${page.title.length} chars`);
 });

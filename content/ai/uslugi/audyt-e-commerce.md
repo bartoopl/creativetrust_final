@@ -1,5 +1,5 @@
 ---
-title: "Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust"
+title: "Audyt sklepu internetowego: 3 000 zł netto | CreativeTrust"
 description: "Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż."
 date: "2026-11-10"
 canonical: "https://www.creativetrust.pl/uslugi/audyt-e-commerce"
@@ -133,6 +133,14 @@ Około 2 godzin wywiadu oraz nadanie dostępu read-only do analityki i zaplecza 
 ### Dla jakich sklepów jest audyt e-commerce?
 
 Dla marek, które sprzedają już na dużą skalę i czują, że procesy oraz infrastruktura nie nadążają za wzrostem, najczęściej z branży fashion, beauty, dom i ogród oraz retail.
+
+### Czy robicie audyt sklepu na Magento, PrestaShop i WooCommerce?
+
+Tak. Audyt prowadzimy niezależnie od platformy: na Magento, PrestaShop, WooCommerce i na platformach SaaS. Cztery obszary i cena są te same, zmienia się tylko sposób dostępu do danych i to, co da się z nich odczytać. Dostępy read-only ustalamy przed startem.
+
+### Czy audyt sklepu z branży fashion wygląda inaczej?
+
+Tak, inaczej liczy się marżę i zwroty. W modzie zwrot jest częścią codziennego obrotu, więc marżę liczymy po zwrotach, a nie przed nimi, i inaczej czytamy wskaźniki: sam wzrost ruchu i konwersji nie mówi, czy sklep zarabia. Trzy ogólnopolskie marki odzieżowe mamy w doświadczeniu zespołu, więc mamy do czego porównać.
 
 ### Czy po audycie musimy zmieniać platformę sklepu?
 

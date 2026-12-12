@@ -312,6 +312,8 @@ test('the B2B FAQPage JSON-LD mirrors the rendered questions and answers', async
 });
 
 // Brief SEO 4.12.2026: the article holds position 14 for „audyt sklepu internetowego".
+// Brief SEO 12.12.2026: the exact phrase moves to the service page title, so this post's title
+// drops it and counts the points the article really has (15, not the 30 the brief assumed).
 const AUDIT = 'audyt-e-commerce-checklista';
 // H2s of the article as they stand in Payload (live 4.12.2026).
 const AUDIT_H2 = [
@@ -336,8 +338,8 @@ test('the e-commerce audit article leads with the checklist for „audyt sklepu 
     const post = applyBlogPostFixes(AUDIT, sanityAudit());
     // The service page owns the buying intent for „audyt e-commerce"; the article keeps the
     // informational/checklist angle and takes the exact query it already ranks 14th for.
-    assert.match(post.seoTitle, /^Audyt sklepu internetowego: checklista \| CreativeTrust$/);
-    assert.doesNotMatch(post.seoTitle, /^Audyt e-commerce/, 'must not open with the service page head term');
+    assert.match(post.seoTitle, /^Checklista audytu e-commerce: 15 punktów \| CreativeTrust$/);
+    assert.doesNotMatch(post.seoTitle, /audyt sklepu internetowego/i, 'the exact phrase belongs to the service page');
     assert.ok([...post.seoTitle].length <= 60, `${post.seoTitle.length} chars`);
     assert.ok([...post.seoDescription].length <= 160, `${post.seoDescription.length} chars`);
     assert.equal(post.title, 'Audyt e-commerce: checklista — co obejmuje i ile kosztuje', 'H1 stays as in Payload');
