@@ -42,3 +42,9 @@ test('flags px tracking on fluid type only', () => {
     assert.deepEqual(findViolations("fontSize: 'clamp(28px, 3vw, 40px)', letterSpacing: '-0.03em'"), []);
     assert.deepEqual(findViolations("fontSize: 20, letterSpacing: '-0.5px', padding: 'clamp(16px, 4vw, 72px)'"), []);
 });
+
+test('flags a white page <main> but allows the Paper canvas and white cards', () => {
+    assert.equal(findViolations('<main className="min-h-screen bg-white">').length, 1);
+    assert.deepEqual(findViolations("<main style={{ minHeight: '100vh' }}>"), []);
+    assert.deepEqual(findViolations('<a className="ct-service-row bg-white p-6">'), []);
+});

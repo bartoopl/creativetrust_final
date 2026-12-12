@@ -16,6 +16,8 @@ const RULES = [
     // Modal backdrops may dim the page; they are overlays, not sections.
     { name: 'dark translucent background', re: /background(-color)?\s*:\s*['"]?rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0?\.[5-9]/i, allow: /backdrop|overlay/i },
     { name: 'legacy display font', re: /var\(--font-space\)/ },
+    // Pages sit on the Paper canvas (--bg in .ct-v2); a white <main> paints a white band between the Paper header and footer.
+    { name: 'white page canvas', re: /<main\b[^>]*\bbg-white\b/ },
     // A px root size overrides the user's browser text-size setting.
     { name: 'fixed root font size', re: /^\s*html\s*\{[^}]*font-size:\s*\d+(\.\d+)?px/ },
     // Tracking must scale with fluid type: px letter-spacing next to a clamp() size is wrong at one end.
