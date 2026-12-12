@@ -1248,6 +1248,178 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
     },
 };
 
+/**
+ * Contextual links to the three pages of the Google test (2026-12-12): Clarity,
+ * CPS and the SSL article. One sentence in the body of each source article, with
+ * the anchor the brief names; merged into the article's `sections` below, so the
+ * insert is skipped when the CMS already links the target and stops applying when
+ * an editor renames the heading it sits before.
+ */
+const SSL_ARTICLE = '/blog/ssl-co-to-jest-i-czy-jest-potrzebne-4-powody-dla-ktorych-powinienes-go-wlaczyc';
+const CONTEXT_LINKS: Record<string, SectionFix[]> = {
+    'audyt-ux-sklepu-internetowego-checklista': [
+        {
+            beforeHeading: 'Ile trwa audyt UX sklepu',
+            blocks: [
+                {
+                    p: [
+                        'Tabelę warto zestawić z tym, co klienci robią naprawdę. Pomagają w tym ',
+                        { text: 'narzędzia do analizy zachowań użytkowników (np. Microsoft Clarity)', href: '/baza-wiedzy/clarity' },
+                        ': mapy cieplne i nagrania sesji pokazują, w którym z tych miejsc ludzie się zatrzymują albo wracają.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'audyt-e-commerce-checklista': [
+        {
+            beforeHeading: 'Ile trwa audyt e-commerce',
+            blocks: [
+                {
+                    p: [
+                        'Liczby z analityki i panelu sklepu mówią, gdzie klienci odpadają, ale nie dlaczego. Tę lukę wypełniają ',
+                        { text: 'mapy cieplne i nagrania sesji (Microsoft Clarity)', href: '/baza-wiedzy/clarity' },
+                        ', które pokazują zachowanie na konkretnym kroku ścieżki zakupowej.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'audyt-strony-internetowej-checklista': [
+        {
+            beforeHeading: 'Ile trwa audyt strony internetowej',
+            blocks: [
+                {
+                    p: [
+                        'W punkcie „Technika” sprawdź też, czy ',
+                        { text: 'certyfikat SSL', href: SSL_ARTICLE },
+                        ' obejmuje każdą wersję adresu i czy strona nie ładuje zasobów przez http. Przy „Ścieżce kontaktu” pomaga z kolei ',
+                        { text: 'Microsoft Clarity', href: '/baza-wiedzy/clarity' },
+                        ': nagrania sesji pokazują, gdzie użytkownicy rezygnują z formularza.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'sprzedaz-rosnie-koszyk-stoi-co-naprawde-napedza-polski-e-commerce': [
+        {
+            beforeHeading: '2. Powroty i baza klientów',
+            blocks: [
+                {
+                    p: [
+                        'Żeby zobaczyć, na którym polu checkoutu klienci się zatrzymują, zamiast zgadywać, obejrzyj ',
+                        { text: 'nagrania sesji użytkowników', href: '/baza-wiedzy/clarity' },
+                        ' z tego etapu.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'roas-cac-ltv-w-performance-marketingu': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'Przy kampaniach i partnerach rozliczanych od transakcji przydaje się jeszcze ',
+                        { text: 'CPS (koszt za sprzedaż)', href: '/baza-wiedzy/cps' },
+                        ' – pokazuje, ile kosztuje jedno zamówienie, ale tak jak ROAS nie uwzględnia marży.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'google-ads-dla-b2b-jak-zbierac-leady': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'W B2B sprzedaż domyka się zwykle poza stroną, dlatego ',
+                        { text: 'model rozliczenia za sprzedaż (CPS)', href: '/baza-wiedzy/cps' },
+                        ' rzadko pasuje do kampanii leadowych. Praktyczniej jest liczyć koszt kwalifikowanego leada i przypisywać mu wartość z CRM.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'optymalizacja-budzetu-google-ads': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'W sklepie porównuj kampanie po tym, ile wynosi ',
+                        { text: 'koszt za sprzedaż', href: '/baza-wiedzy/cps' },
+                        ' i jaką marżę zostawia zamówienie, a nie po samym koszcie kliknięcia.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'audyt-konta-google-ads-checklista': [
+        {
+            beforeHeading: 'Struktura konta i kampanii',
+            blocks: [
+                {
+                    p: [
+                        'Jeśli porównujesz kampanie po koszcie transakcji, sprawdź, czy ',
+                        { text: 'CPS w raportach', href: '/baza-wiedzy/cps' },
+                        ' liczy się z tych samych zakupów, które widać w panelu sklepu.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'core-web-vitals-w-ecommerce': [
+        {
+            beforeHeading: 'Jak mierzyć efekt',
+            blocks: [
+                {
+                    p: [
+                        'Warunkiem wstępnym są ',
+                        { text: 'HTTPS i certyfikat SSL', href: SSL_ARTICLE },
+                        ': przeglądarki używają szybszych protokołów HTTP/2 i HTTP/3 tylko przy szyfrowanym połączeniu.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'migracja-sklepu-bez-utraty-seo': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'Przed przełączeniem domeny sprawdź też ',
+                        { text: 'certyfikat SSL', href: SSL_ARTICLE },
+                        ' na nowym serwerze – musi obejmować wersję z www i bez, żeby przekierowania nie kończyły się ostrzeżeniem przeglądarki.',
+                    ],
+                },
+            ],
+        },
+    ],
+    'ile-trwa-stworzenie-strony-internetowej': [
+        {
+            beforeHeading: 'Najczęstsze błędy',
+            blocks: [
+                {
+                    p: [
+                        'W czasie na testy przed startem uwzględnij domenę, przekierowania i ',
+                        { text: 'SSL', href: SSL_ARTICLE },
+                        ' – bez certyfikatu przeglądarka oznaczy nową stronę jako niezabezpieczoną.',
+                    ],
+                },
+            ],
+        },
+    ],
+};
+
+for (const [slug, fixes] of Object.entries(CONTEXT_LINKS)) {
+    const config = blogSeoConfig[slug] ?? { links: [] };
+    blogSeoConfig[slug] = { ...config, sections: [...(config.sections ?? []), ...fixes] };
+}
+
 export function getBlogSeoConfig(slug: string): BlogSeoConfig | undefined {
     return blogSeoConfig[slug];
 }
