@@ -1,0 +1,78 @@
+# Execution plan: rozbudowa 6 stron bazy wiedzy wg SEO (2026-12-12)
+
+## Goal
+
+Rozbudować 6 istniejących stron (5 haseł bazy wiedzy + 1 artykuł blogowy), które rankują na pozycjach 27–57, tak aby odpowiadały wyczerpująco na frazę, miały tabelę, linki kontekstowe, FAQ, CTA z ceną audytu i komplet schema. Bez nowych URL-i.
+
+## Scope
+
+| Kolejność | Strona | Gdzie leży treść |
+|---|---|---|
+| 1 | `/baza-wiedzy/clarity` | CMS → przejmujemy override `content` w `src/lib/knowledge-base-seo.ts` |
+| 5 | `/baza-wiedzy/cps` | override w repo (WEW-12) |
+| 6 | `/blog/ssl-co-to-jest-i-czy-jest-potrzebne-4-powody-dla-ktorych-powinienes-go-wlaczyc` | `body` w `src/lib/blog-seo.ts` (WEW-18: to artykuł jest stroną dla „co to jest ssl”, hasło `/baza-wiedzy/ssl` zostaje krótką definicją) |
+| 3 | `/baza-wiedzy/google-analytics` | CMS → override `content` |
+| 4 | `/baza-wiedzy/html` | CMS → override `content` |
+| 2 | `/baza-wiedzy/sales-manago` | override w repo (WEW-12) |
+
+Kod: obsługa bloku `table` w overlayach, FAQPage JSON-LD na stronie hasła (`extractFaq` + `buildFaqSchema`), test martwych linków w overlayach.
+
+### Non-goals
+
+- Nowe URL-e, zmiany designu, nowe zależności, robots.txt / sitemap / llms.txt.
+- Edycja rekordów w Payload (treść żyje w overlayu w repo, jak dotąd dla cps/sales-manago/ssl).
+
+## Assumptions (briefy niedostępne)
+
+Briefy `/home/rakazo/shared/seo/briefs/2026-12-12-baza-wiedzy/*` nie istnieją na maszynie wykonującej (ani w repo, gałęziach, issue). Użytkownik polecił kontynuować bez pytań, więc:
+
+- docelowa liczba słów: ≥1200 dla hasła bazy wiedzy, ≥1800 dla artykułu SSL (liczone z treści body + FAQ, bez nawigacji i stopki);
+- strukturę H2 projektujemy sami pod intencję frazy, zachowując H2 już ustalone w WEW-12/WEW-18;
+- po dostarczeniu briefów H2 i liczby słów trzeba porównać z briefem (follow-up).
+
+Zasady treści (twarde): cena wyłącznie „3 000 zł netto”, termin wyłącznie „5–7 dni roboczych”, wywiad „2 godziny”; zero wymyślonych danych, statystyk, nazw klientów; zero obietnic pozycji/wyników; pierwszy akapit = odpowiedź; ≥1 tabela, ≥3 linki kontekstowe, FAQ ≥4, CTA z ceną w treści.
+
+## Implementation Plan
+
+### Phase 1: Infrastruktura
+
+- 1.1 Blok `table` w overlayach KB i blogu (+ testy Markdown twin).
+- 1.2 FAQPage JSON-LD na stronie hasła bazy wiedzy (+ test).
+
+### Phase 2: Treść
+
+- 2.1 Clarity, 2.2 CPS, 2.3 SSL (blog), 2.4 Google Analytics, 2.5 HTML, 2.6 SALESmanago.
+
+### Phase 3: Weryfikacja
+
+- 3.1 Test: każdy link wewnętrzny w overlayach prowadzi do istniejącej trasy/wpisu; liczniki słów, tabela, FAQ ≥4, CTA.
+- 3.2 Pełna bramka (lint, typecheck, test, check:design, check:redirects, build) + render lokalny.
+
+## Risks
+
+- Bez briefów H2 mogą się różnić od oczekiwanych — do porównania po dostarczeniu briefów.
+- Override `content` przejmuje body z CMS: edycje tych haseł w adminie przestaną działać, dopóki slug jest w overlayu (udokumentowane w pliku).
+- Render lokalny wymaga Postgresa (docker/colima).
+
+## Progress
+
+> Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
+
+### Phase 1: Infrastruktura
+
+- [ ] 1.1 Blok table w overlayach KB i blogu
+- [ ] 1.2 FAQPage JSON-LD na stronie hasła
+
+### Phase 2: Treść
+
+- [ ] 2.1 Clarity
+- [ ] 2.2 CPS
+- [ ] 2.3 SSL (blog)
+- [ ] 2.4 Google Analytics
+- [ ] 2.5 HTML
+- [ ] 2.6 SALESmanago
+
+### Phase 3: Weryfikacja
+
+- [ ] 3.1 Test linków i wymagań treści
+- [ ] 3.2 Pełna bramka i render lokalny
