@@ -437,14 +437,28 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
         description:
             'SSL to certyfikat szyfrujący połączenie ze stroną (kłódka i https). Wyjaśniamy prosto, jak działa, jakie są rodzaje SSL i jak wpływa na SEO.',
         links: [],
+        dateModified: '2026-12-12',
+        // The article is the answer to „co to jest ssl”, so it also carries the term (AEO).
+        extraSchemas: [
+            {
+                '@context': 'https://schema.org',
+                '@type': 'DefinedTerm',
+                name: 'SSL (Secure Sockets Layer)',
+                description:
+                    'SSL to protokół i certyfikat szyfrujący połączenie między przeglądarką a serwerem; dziś jego rolę pełni następca, TLS, a strona z certyfikatem ma adres https://.',
+                url: 'https://www.creativetrust.pl/blog/ssl-co-to-jest-i-czy-jest-potrzebne-4-powody-dla-ktorych-powinienes-go-wlaczyc',
+                inDefinedTermSet: 'https://www.creativetrust.pl/baza-wiedzy',
+                sameAs: ['https://pl.wikipedia.org/wiki/Transport_Layer_Security'],
+            },
+        ],
         heading: 'Co to jest SSL i czy jest potrzebny? 4 powody, by go włączyć',
         body: [
             {
-                p: 'SSL to certyfikat szyfrujący połączenie między przeglądarką a stroną internetową – dzięki niemu adres zaczyna się od https, a w pasku przeglądarki widać kłódkę.',
+                p: 'SSL to certyfikat szyfrujący połączenie między przeglądarką a stroną internetową – dzięki niemu adres zaczyna się od https, a w pasku przeglądarki widać kłódkę. Szyfrowanie chroni hasła, dane z formularzy i płatności przed przechwyceniem. Certyfikat potwierdza też, że łączysz się z prawdziwą stroną, a nie z podróbką.',
             },
             {
                 p: [
-                    'Szyfrowanie chroni hasła, dane z formularzy i płatności przed przechwyceniem, a certyfikat potwierdza, że łączysz się z prawdziwą stroną, a nie z podróbką. Poniżej wyjaśniamy prosto, jak działa SSL, jakie są rodzaje certyfikatów, jak SSL wpływa na SEO i dlaczego warto go włączyć. Krótką definicję znajdziesz też w słowniku: ',
+                    'Poniżej wyjaśniamy prosto, jak działa SSL, jakie są rodzaje certyfikatów, jak SSL wpływa na SEO i dlaczego warto go włączyć. Krótką definicję znajdziesz też w słowniku: ',
                     { text: 'SSL w bazie wiedzy', href: '/baza-wiedzy/ssl' },
                     '.',
                 ],
@@ -455,7 +469,11 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 p: 'SSL (Secure Sockets Layer) to protokół kryptograficzny, który zabezpiecza transmisję danych między serwerem a klientem, na przykład przeglądarką internetową. Odpowiada za trzy rzeczy: poufność (nikt postronny nie odczyta danych), integralność (nikt nie zmieni ich po drodze) i autentyczność (łączysz się z właściwym serwerem).',
             },
             {
-                p: 'Pierwotny protokół SSL od lat zastępuje jego następca, TLS (Transport Layer Security), a wszystkie wersje SSL są dziś uznane za niebezpieczne i wyłączone w przeglądarkach. Nazwa jednak została: „certyfikat SSL” to w praktyce certyfikat używany przez TLS. Na stronie widać go jako https:// na początku adresu.',
+                p: [
+                    'Pierwotny protokół SSL od lat zastępuje jego następca, TLS (Transport Layer Security), a wszystkie wersje SSL są dziś uznane za niebezpieczne i wyłączone w przeglądarkach. Aktualną wersję, TLS 1.3, opisuje specyfikacja ',
+                    { text: 'RFC 8446', href: 'https://datatracker.ietf.org/doc/html/rfc8446' },
+                    '. Nazwa jednak została: „certyfikat SSL” to w praktyce certyfikat używany przez TLS. Na stronie widać go jako https:// na początku adresu.',
+                ],
             },
 
             { h2: 'Jak działa SSL?' },
@@ -623,9 +641,9 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             { h2: 'SSL w audycie strony i sklepu' },
             {
                 p: [
-                    'Konfigurację SSL, przekierowania i szybkość strony sprawdzamy w ramach ',
-                    { text: 'audytu e-commerce', href: '/uslugi/audyt-e-commerce' },
-                    ' – obok sprzedaży, UX, SEO i analityki. Audyt kosztuje 3 000 zł netto, a raport z roadmapą poprawek dostajesz w 5–7 dni roboczych. Po Twojej stronie są 2 godziny wywiadu i nadanie dostępów w trybie tylko do odczytu. Jeśli prowadzisz stronę firmową, a nie sklep, zobacz, co obejmuje ',
+                    'Konfigurację SSL, przekierowania i szybkość strony sprawdza CreativeTrust (agencja e-commerce, creativetrust.pl) w audycie sklepu – obok sprzedaży, UX, SEO i analityki. Zamów ',
+                    { text: 'audyt sklepu internetowego za 3 000 zł netto', href: '/uslugi/audyt-e-commerce' },
+                    ' (cena z 2026 roku). Raport z roadmapą poprawek dostajesz w 5–7 dni roboczych, a po Twojej stronie są 2 godziny wywiadu. Jeśli prowadzisz stronę firmową, a nie sklep, zobacz, co obejmuje ',
                     { text: 'audyt strony internetowej', href: '/uslugi/audyt-strony-internetowej' },
                     '.',
                 ],
@@ -634,44 +652,43 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
             { h2: 'FAQ' },
             { h3: 'Co oznacza skrót SSL?' },
             {
-                p: 'Secure Sockets Layer, czyli warstwa bezpiecznych gniazd. To protokół szyfrujący połączenie w internecie. Dziś jego rolę pełni następca, TLS, ale nazwa SSL przyjęła się dla certyfikatów.',
+                p: 'SSL to skrót od Secure Sockets Layer, czyli warstwy bezpiecznych gniazd. To protokół, który szyfruje połączenie między przeglądarką a serwerem. Dziś jego rolę pełni następca, TLS, ale nazwa SSL przyjęła się na dobre i wciąż mówi się o certyfikatach SSL, także w panelach firm hostingowych.',
             },
             { h3: 'Czy certyfikat SSL jest darmowy?' },
             {
-                p: 'Może być. Certyfikaty DV wydaje bezpłatnie m.in. Let’s Encrypt, a większość hostingów instaluje je automatycznie. Płatne są zwykle certyfikaty OV i EV.',
+                p: 'Może być darmowy. Certyfikaty DV wydaje bezpłatnie m.in. Let’s Encrypt, a większość firm hostingowych instaluje je i odnawia automatycznie z poziomu panelu. Płatne są zwykle certyfikaty OV i EV, które wymagają weryfikacji firmy, ale szyfrują połączenie dokładnie tak samo jak darmowe.',
             },
             { h3: 'Jak sprawdzić, czy strona ma SSL?' },
             {
-                p: 'Spójrz na pasek adresu: adres zaczyna się od https://, a obok widać kłódkę lub ikonę ustawień połączenia. Po jej kliknięciu zobaczysz, dla jakiej domeny i przez kogo wystawiono certyfikat oraz do kiedy jest ważny.',
+                p: 'Spójrz na pasek adresu: adres strony z SSL zaczyna się od https://, a obok widać kłódkę lub ikonę ustawień połączenia. Po jej kliknięciu zobaczysz, dla jakiej domeny i przez kogo wystawiono certyfikat oraz do kiedy jest ważny. Przy okazji wpisz adres z http:// i sprawdź, czy przekierowuje na https.',
             },
             { h3: 'Co się stanie, gdy certyfikat SSL wygaśnie?' },
             {
-                p: 'Przeglądarka wyświetli pełnoekranowe ostrzeżenie, że połączenie nie jest prywatne, i większość odwiedzających nie wejdzie na stronę. Dlatego warto włączyć automatyczne odnawianie i pilnować daty ważności.',
+                p: 'Przeglądarka wyświetli pełnoekranowe ostrzeżenie, że połączenie nie jest prywatne, i większość odwiedzających nie wejdzie na stronę. Formularze i płatności przestaną budzić zaufanie. Dlatego warto włączyć automatyczne odnawianie certyfikatu i pilnować daty jego ważności, zwłaszcza po zmianie serwera, domeny lub firmy hostingowej.',
             },
             { h3: 'Czym różni się SSL od TLS?' },
             {
-                p: 'TLS to nowsza, bezpieczniejsza wersja protokołu SSL. Wszystkie wersje SSL są dziś wyłączone w przeglądarkach, a połączenia HTTPS korzystają z TLS 1.2 lub 1.3. Potocznie wciąż jednak mówi się „certyfikat SSL”.',
+                p: 'TLS to nowsza i bezpieczniejsza wersja protokołu SSL. Wszystkie wersje SSL są dziś wyłączone w przeglądarkach, a bezpieczne połączenia HTTPS korzystają z TLS 1.2 lub TLS 1.3. Potocznie wciąż mówi się jednak „certyfikat SSL”, choć w praktyce chodzi o certyfikat używany przez TLS.',
             },
-
             { h3: 'Czy SSL jest potrzebny na stronie bez formularzy i sklepu?' },
             {
-                p: 'Tak. Nawet strona wizytówka bez formularzy jest oznaczana przez przeglądarki jako „Niezabezpieczona”, jeśli nie ma SSL. Certyfikat chroni też przed podmianą treści po drodze, np. wstrzyknięciem reklam w publicznej sieci Wi-Fi.',
+                p: 'Tak, SSL jest potrzebny także na stronie wizytówce. Bez certyfikatu przeglądarki oznaczają ją jako „Niezabezpieczona”, co zniechęca odwiedzających. Szyfrowanie chroni też przed podmianą treści po drodze, na przykład wstrzyknięciem reklam w publicznej sieci Wi-Fi. Certyfikat jest też podstawą szybszych protokołów HTTP/2 i HTTP/3.',
             },
             { h3: 'Czy subdomena potrzebuje osobnego certyfikatu SSL?' },
             {
-                p: 'To zależy od certyfikatu. Zwykły certyfikat obejmuje wskazane w nim adresy, więc subdomenę trzeba do niego dodać albo wystawić dla niej osobny. Certyfikat wildcard (*.firma.pl) obejmuje wszystkie subdomeny pierwszego poziomu.',
+                p: 'To zależy od rodzaju certyfikatu. Zwykły certyfikat obejmuje tylko adresy wpisane do niego przy wystawieniu, więc subdomenę trzeba dodać albo wystawić dla niej osobny certyfikat. Certyfikat wildcard (*.firma.pl) obejmuje wszystkie subdomeny pierwszego poziomu jednej domeny, np. sklep.firma.pl i blog.firma.pl, ale już nie adresy kolejnego poziomu.',
             },
             { h3: 'Ile trwa włączenie certyfikatu SSL?' },
             {
-                p: 'Darmowy certyfikat DV z panelu hostingu zwykle działa po kilku minutach. Certyfikaty OV i EV wymagają weryfikacji firmy, więc ich wydanie trwa dłużej. Do tego dochodzi czas na przekierowania i poprawę treści mieszanej.',
+                p: 'Darmowy certyfikat DV z panelu hostingu zwykle działa po kilku minutach od włączenia. Certyfikaty OV i EV wymagają weryfikacji firmy, więc ich wydanie trwa dłużej. Do samego certyfikatu dochodzi jeszcze czas na ustawienie przekierowań i poprawę zasobów wczytywanych przez http.',
             },
             { h3: 'Co zrobić w Google Search Console po przejściu na HTTPS?' },
             {
-                p: 'Dodaj wersję strony z https jako usługę (albo usługę domeny, która obejmuje wszystkie warianty adresu), prześlij aktualną mapę witryny i obserwuj raport indeksowania, aż Google przeniesie adresy na wersję https.',
+                p: 'Dodaj wersję strony z https jako nową usługę albo usługę domeny, która obejmuje wszystkie warianty adresu. Następnie prześlij aktualną mapę witryny i obserwuj raport indeksowania, aż Google przeniesie adresy z wersji http na wersję https. Sprawdź też, czy linki wewnętrzne i dane strukturalne używają już adresów z https.',
             },
             { h3: 'Czy SSL spowalnia stronę?' },
             {
-                p: 'W praktyce nie. Uzgodnienie szyfrowanego połączenia trwa ułamek sekundy, a HTTPS pozwala korzystać z szybszych protokołów HTTP/2 i HTTP/3. Częściej spowalniają stronę błędy wdrożenia, np. łańcuchy przekierowań.',
+                p: 'W praktyce SSL nie spowalnia strony. Uzgodnienie szyfrowanego połączenia trwa ułamek sekundy, a HTTPS pozwala korzystać z szybszych protokołów HTTP/2 i HTTP/3. Znacznie częściej stronę spowalniają błędy wdrożenia, na przykład łańcuchy kilku przekierowań z rzędu albo niepotrzebne skrypty ładowane na każdej podstronie serwisu.',
             },
 
             { h2: 'Podsumowanie' },

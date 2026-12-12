@@ -79,6 +79,7 @@ export default async function KnowledgeBaseEntryPage({
         url: canonicalUrl,
         datePublished: entry.publishedAt,
         tags: entry.tags,
+        sameAs: entry.sameAs,
     });
     const breadcrumbSchema = buildBreadcrumbSchema([
         { name: 'Strona główna', url: SITE_URL },

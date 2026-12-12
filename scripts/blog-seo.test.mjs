@@ -133,7 +133,8 @@ test('the cost article and the B2B article link back to the checklist with the t
 
     const b2b = applyBlogPostFixes(B2B, geoPost('Dla kogo jest temat: Google Ads dla B2B')).content;
     assert.deepEqual(linksTo(b2b, '/blog/audyt-konta-google-ads-checklista'), ['audyt konta Google Ads']);
-    assert.equal(text(b2b[b2b.findIndex((b) => b.markDefs?.length) + 1]), 'Jak mierzyć efekt?');
+    const toChecklist = (b) => b.markDefs?.some((def) => def.href === '/blog/audyt-konta-google-ads-checklista');
+    assert.equal(text(b2b[b2b.findIndex(toChecklist) + 1]), 'Jak mierzyć efekt?');
     assert.match(portableTextToMarkdown(b2b), /\[audyt konta Google Ads\]\(\/blog\/audyt-konta-google-ads-checklista\)/);
 });
 
@@ -187,7 +188,10 @@ test('the SSL article carries the WEW-18 title, meta description and H1', () => 
 test('the SSL article opens with a „SSL to…” definition', () => {
     const [first] = applyBlogPostFixes(SSL, sanitySsl()).content;
     assert.equal(first.style, 'normal');
-    assert.match(text(first), /^SSL to [^.]{20,200}\.$/);
+    // AEO (2026-12-12): a quotable 40–60 word definition, opened by its first sentence.
+    assert.match(text(first), /^SSL to [^.]{20,200}\./);
+    const words = text(first).split(/\s+/).length;
+    assert.ok(words >= 40 && words <= 60, `${words} words`);
 });
 
 test('the SSL article adds the four H2s from the ticket and keeps „Jak działa SSL?”', () => {
