@@ -56,6 +56,8 @@ Zasady treści (twarde): cena wyłącznie „3 000 zł netto”, termin wyłącz
 
 ## Progress
 
+PR: #76
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: Infrastruktura
