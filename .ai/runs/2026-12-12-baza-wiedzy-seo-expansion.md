@@ -60,17 +60,17 @@ Zasady treści (twarde): cena wyłącznie „3 000 zł netto”, termin wyłącz
 
 ### Phase 1: Infrastruktura
 
-- [ ] 1.1 Blok table w overlayach KB i blogu
-- [ ] 1.2 FAQPage JSON-LD na stronie hasła
+- [x] 1.1 Blok table w overlayach KB i blogu — 7129f42
+- [x] 1.2 FAQPage JSON-LD na stronie hasła — 7129f42
 
 ### Phase 2: Treść
 
-- [ ] 2.1 Clarity
-- [ ] 2.2 CPS
-- [ ] 2.3 SSL (blog)
-- [ ] 2.4 Google Analytics
-- [ ] 2.5 HTML
-- [ ] 2.6 SALESmanago
+- [x] 2.1 Clarity — 85c46a7
+- [x] 2.2 CPS — de220a5
+- [x] 2.3 SSL (blog) — a36dafa
+- [x] 2.4 Google Analytics — 630791e
+- [x] 2.5 HTML — cf5ed62
+- [x] 2.6 SALESmanago — 252f387
 
 ### Phase 3: Weryfikacja
 
