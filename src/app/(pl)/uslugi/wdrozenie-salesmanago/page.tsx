@@ -77,7 +77,7 @@ export default function SalesmanagoImplementationPage() {
     ]);
 
     return (
-        <main className="min-h-screen bg-white">
+        <main style={{ minHeight: '100vh' }}>
             <SchemaScript schema={breadcrumbSchema} />
 
             <PageHero
