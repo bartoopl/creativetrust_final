@@ -228,5 +228,8 @@ test('the audit landing is listed in Polish and kept out of the English menu', a
     assert.ok(seoLandings.some(({ href }) => href === '/uslugi/audyt-google-ads'));
     const en = landingsFor('en');
     assert.ok(en.every(({ href }) => href.startsWith('/en/')), 'English menu links only to English pages');
-    assert.equal(en.length, seoLandings.length - 1);
+    // Polish-only landings (no English twin): the Google Ads audit and the audit cluster (12.12.2026).
+    const polishOnly = ['/uslugi/audyt-google-ads', '/uslugi/audyt-ux-sklepu', '/uslugi/audyt-seo-sklepu', '/uslugi/audyt-google-merchant'];
+    assert.ok(polishOnly.every((href) => seoLandings.some((landing) => landing.href === href)));
+    assert.equal(en.length, seoLandings.length - polishOnly.length);
 });
