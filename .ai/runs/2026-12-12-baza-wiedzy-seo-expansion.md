@@ -74,5 +74,5 @@ Zasady treści (twarde): cena wyłącznie „3 000 zł netto”, termin wyłącz
 
 ### Phase 3: Weryfikacja
 
-- [ ] 3.1 Test linków i wymagań treści
-- [ ] 3.2 Pełna bramka i render lokalny
+- [x] 3.1 Test linków i wymagań treści — e6de8a5
+- [x] 3.2 Pełna bramka i render lokalny — e6de8a5 (build/typecheck/test/check:* zielone; lint: 4 błędy w nieruszanych plikach; render komponentami bez DB)
