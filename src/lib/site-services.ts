@@ -65,6 +65,25 @@ export const seoLandings: Landing[] = [
         // A narrower, single-channel audit: grouped with the e-commerce audit, not with website builds.
         service: 'audyt-e-commerce',
     },
+    // The audit cluster: one area of the e-commerce audit each, Polish-only (no English twin).
+    {
+        href: '/uslugi/audyt-ux-sklepu',
+        title: 'Audyt UX sklepu',
+        description: 'Ścieżka zakupowa, koszyk, formularz i mobile.',
+        service: 'audyt-e-commerce',
+    },
+    {
+        href: '/uslugi/audyt-seo-sklepu',
+        title: 'Audyt SEO sklepu',
+        description: 'Indeksacja, kategorie, dane strukturalne i Core Web Vitals.',
+        service: 'audyt-e-commerce',
+    },
+    {
+        href: '/uslugi/audyt-google-merchant',
+        title: 'Audyt Google Merchant Center',
+        description: 'Odrzucone produkty, błędy feedu i uprawnienia.',
+        service: 'audyt-e-commerce',
+    },
     {
         href: '/uslugi/landing-page-google-ads',
         title: 'Landing page Google Ads',

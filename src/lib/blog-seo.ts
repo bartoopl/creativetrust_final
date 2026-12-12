@@ -1210,6 +1210,11 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 title: 'Audyt e-commerce',
                 description: 'SEO to jeden z czterech obszarów audytu. Całość: oferta, marża, technologia i zespół.',
             },
+            {
+                href: '/uslugi/audyt-seo-sklepu',
+                title: 'Audyt SEO sklepu internetowego',
+                description: 'Te same obszary co w checkliście, sprawdzone na danych z Search Console, z listą poprawek P1-P3.',
+            },
         ],
     },
     'audyt-ux-sklepu-internetowego-checklista': {
@@ -1218,6 +1223,11 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                 href: '/uslugi/audyt-e-commerce',
                 title: 'Audyt e-commerce',
                 description: 'UX to jeden z czterech obszarów audytu. Sprawdzamy całą ścieżkę zakupową i podajemy priorytety.',
+            },
+            {
+                href: '/uslugi/audyt-ux-sklepu',
+                title: 'Audyt UX sklepu internetowego',
+                description: 'Ścieżka zakupowa, koszyk, formularz i mobile na danych z GA4, z listą poprawek P1-P3.',
             },
         ],
     },
