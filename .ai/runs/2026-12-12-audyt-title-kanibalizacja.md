@@ -61,8 +61,8 @@ linki kontekstowe wysoko w treści.
 
 ## Progress
 
-- [ ] Phase 1 — title strony usługi
-- [ ] Phase 2 — title posta checklistowego
-- [ ] Phase 3 — linki kontekstowe
-- [ ] Phase 4 — FAQ
-- [ ] Phase 5 — testy i walidacja
+- [x] Phase 1 — title strony usługi
+- [x] Phase 2 — title posta checklistowego
+- [x] Phase 3 — linki kontekstowe
+- [x] Phase 4 — FAQ
+- [x] Phase 5 — testy i walidacja
