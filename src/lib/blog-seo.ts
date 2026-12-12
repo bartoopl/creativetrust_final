@@ -497,7 +497,7 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
                     head: ['Cecha', 'DV (Domain Validation)', 'OV (Organization Validation)', 'EV (Extended Validation)'],
                     rows: [
                         ['Co sprawdza urząd certyfikacji', 'Kontrolę nad domeną', 'Domenę i istnienie firmy', 'Domenę oraz szczegółowo dane i status firmy'],
-                        ['Czas wydania', 'Zwykle kilka minut, automatycznie', 'Zwykle kilka dni roboczych', 'Najdłużej – wymaga dokumentów firmy'],
+                        ['Czas wydania', 'Zwykle kilka minut, automatycznie', 'Dłużej – wymaga weryfikacji firmy', 'Najdłużej – wymaga dokumentów i szczegółowej weryfikacji'],
                         ['Dane firmy w certyfikacie', 'Nie', 'Tak', 'Tak'],
                         ['Poziom szyfrowania', 'Taki sam jak OV i EV', 'Taki sam jak DV i EV', 'Taki sam jak DV i OV'],
                         ['Koszt', 'Często bezpłatny', 'Płatny', 'Płatny'],

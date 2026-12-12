@@ -832,7 +832,7 @@ const overrides: Record<string, KnowledgeBaseOverride> = {
             h3('Ile czasu zajmuje nauka podstaw HTML?'),
             p('Podstawowe znaczniki i budowę dokumentu da się opanować w kilka dni regularnej nauki. Więcej czasu wymaga połączenie HTML z CSS i JavaScript oraz pisanie kodu, który jest jednocześnie dostępny, szybki i przyjazny dla wyszukiwarek – tego uczy dopiero praktyka przy prawdziwych projektach.'),
             h3('Czy HTML wpływa na pozycję strony w Google?'),
-            p('Pośrednio tak. Poprawny tytuł, nagłówki, opisy obrazów i linki pomagają wyszukiwarce zrozumieć treść, a lekki kod przyspiesza ładowanie. Sam HTML nie gwarantuje jednak pozycji – liczą się też treść, autorytet strony i doświadczenie użytkownika.'),
+            p('Pośrednio tak. Poprawny tytuł, nagłówki, opisy obrazów i linki pomagają wyszukiwarce zrozumieć treść, a lekki kod przyspiesza ładowanie. Sam poprawny kod nie wystarczy jednak do wysokiej pozycji – liczą się też treść, autorytet strony i doświadczenie użytkownika.'),
         ]),
     },
     'zasieg-organiczny': {
