@@ -71,6 +71,8 @@ for (const [route, { mustLink }] of Object.entries(CLUSTER)) {
             assert.match(match, /^nie\s/i, `${route}: "${match}" reads like a guarantee`);
         }
         assert.doesNotMatch(src, /w dzisiejszych czasach/i);
+        // The site canvas is the Paper --bg of the .ct-v2 theme; a white <main> breaks it between header and footer.
+        assert.doesNotMatch(src, /bg-white/, `${route}: white page background over the site canvas`);
     });
 
     test(`${route}: listed in the sitemap and the service navigation`, () => {
