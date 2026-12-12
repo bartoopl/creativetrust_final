@@ -59,10 +59,10 @@ Give Google service-intent pages for "audyt sklepu internetowego": three new ser
 
 ### Phase 1: Nowe strony usługowe
 
-- [ ] 1.1 `/uslugi/audyt-ux-sklepu` page
-- [ ] 1.2 `/uslugi/audyt-seo-sklepu` page
-- [ ] 1.3 `/uslugi/audyt-google-merchant` page
-- [ ] 1.4 Register routes in the sitemap route list
+- [x] 1.1 `/uslugi/audyt-ux-sklepu` page — dc58b67
+- [x] 1.2 `/uslugi/audyt-seo-sklepu` page — 4afbe94
+- [x] 1.3 `/uslugi/audyt-google-merchant` page — 84aa8fc
+- [x] 1.4 Register routes in the sitemap route list — 32c438c
 
 ### Phase 2: Linkowanie i nawigacja
 
