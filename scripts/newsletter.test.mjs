@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeShopUrl, subscriberConfirmation, teamNotification, validateNewsletterSignup, NEWSLETTER_REPLIES } from '../src/lib/newsletter.ts';
+import { describeEmailError, smtpConfigProblem, normalizeShopUrl, subscriberConfirmation, teamNotification, validateNewsletterSignup, NEWSLETTER_REPLIES } from '../src/lib/newsletter.ts';
 
 test('a store address is normalised to https without a trailing slash or hash', () => {
     assert.equal(normalizeShopUrl('sklep.pl'), 'https://sklep.pl');
@@ -75,7 +75,8 @@ test('the API route validates, saves to the CMS and keeps a signup when the data
     assert.match(route, /validateAntispam\(/);
     assert.match(route, /validateNewsletterSignup\(data\)/);
     assert.match(route, /collection: 'newsletter-subscribers'/);
-    assert.match(route, /if \(!saved && !notified\)/);
+    assert.match(route, /if \(subscriberId === null && teamError\)/);
+    assert.match(route, /recordDelivery\(subscriberId/);
     assert.doesNotMatch(route, /console\.(log|error)\([^)]*signup\.email/);
 });
 
@@ -110,4 +111,34 @@ test('the section copy promises the 3-problem mini-audit in both languages', asy
     }
     assert.equal(newsletterCopy.pl.form.policy.href, '/polityka-prywatnosci');
     assert.equal(newsletterCopy.en.form.policy.href, '/en/privacy-policy');
+});
+
+test('a failed send is described by its SMTP code, command and server reply', () => {
+    const err = Object.assign(new Error('Invalid login: 535 Authentication failed'), { code: 'EAUTH', command: 'AUTH PLAIN', response: '535 5.7.8 Authentication failed' });
+    assert.equal(describeEmailError(err), 'EAUTH · AUTH PLAIN · 535 5.7.8 Authentication failed');
+    assert.equal(describeEmailError(Object.assign(new Error('connect ECONNREFUSED 1.2.3.4:587'), { code: 'ESOCKET' })), 'ESOCKET · connect ECONNREFUSED 1.2.3.4:587');
+    assert.equal(describeEmailError(new Error('x'.repeat(900))).length, 500);
+    assert.equal(describeEmailError(undefined), 'Nieznany błąd');
+});
+
+test('missing SMTP variables are named, set ones are not', () => {
+    assert.equal(smtpConfigProblem({ EMAIL_SERVER: 'smtp.x.pl', EMAIL_USER: 'u', EMAIL_PASSWORD: 'p' }), null);
+    assert.equal(smtpConfigProblem({ EMAIL_SERVER: '', EMAIL_USER: 'u' }), 'Brak konfiguracji SMTP na serwerze: EMAIL_SERVER, EMAIL_PASSWORD');
+});
+
+test('the CMS shows e-mail delivery fields with a migration', async () => {
+    const { readFileSync } = await import('node:fs');
+    const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+    const collection = read('src/payload/collections/NewsletterSubscribers.ts');
+    for (const field of ['teamEmailSentAt', 'confirmationSentAt', 'emailError']) assert.match(collection, new RegExp(`name: '${field}'`));
+    const name = read('src/migrations/index.ts').match(/name: '(\d+_\d+_newsletter_email_status)'/)?.[1];
+    assert.ok(name);
+    assert.match(read(`src/migrations/${name}.ts`), /ADD COLUMN "email_error" varchar/);
+});
+
+test('an SMTP verify failure keeps the original error', async () => {
+    const { readFileSync } = await import('node:fs');
+    const email = readFileSync(new URL('../src/lib/email.ts', import.meta.url), 'utf8');
+    assert.doesNotMatch(email, /Nie można nawiązać połączenia z serwerem SMTP/);
+    assert.match(email, /throw error;/);
 });
