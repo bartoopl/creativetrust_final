@@ -4,12 +4,16 @@ import CTASection from '@/components/CTASection';
 import FAQAccordion from '@/components/FAQAccordion';
 import SchemaScript from '@/components/SchemaScript';
 import PageHero from '@/components/ui/PageHero';
+import UpdatedOn from '@/components/UpdatedOn';
 import Section from '@/components/ui/Section';
 import Illustration, { ProseWithIllustration } from '@/components/ui/Illustration';
 import { BulletColumns, NumberedGrid, SplitLayout } from '@/components/LandingBlocks';
 import { AUDIT_HREF, experience } from '@/lib/experience';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
 import { pageAlternates } from '@/lib/i18n';
+
+/** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
+const UPDATED = '2026-12-12';
 
 const canonicalUrl = `${SITE_URL}/uslugi/zarzadzanie-e-commerce`;
 
@@ -150,6 +154,7 @@ export default function EcommerceManagementPage() {
             'Outsourcing e-commerce: plan sprzedaży, marża, zespół i dostawcy, technologia, marketing i raportowanie wyników. Start od audytu e-commerce.',
         url: canonicalUrl,
         serviceType: 'Zarządzanie e-commerce',
+        dateModified: UPDATED,
     });
     const faqSchema = buildFaqSchema(faqs);
 
@@ -177,6 +182,8 @@ export default function EcommerceManagementPage() {
                 }
             />
 
+
+            <UpdatedOn date={UPDATED} />
             <Section border={false}>
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">

@@ -4,6 +4,7 @@ import CTASection from '@/components/CTASection';
 import FAQAccordion from '@/components/FAQAccordion';
 import SchemaScript from '@/components/SchemaScript';
 import PageHero from '@/components/ui/PageHero';
+import UpdatedOn from '@/components/UpdatedOn';
 import Section from '@/components/ui/Section';
 import { ProseWithIllustration } from '@/components/ui/Illustration';
 import { BulletColumns, InlineCTA, NumberedGrid, SplitLayout } from '@/components/LandingBlocks';
@@ -11,6 +12,9 @@ import { experience } from '@/lib/experience';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
 import RelatedLinks from '@/components/RelatedLinks';
 
+
+/** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
+const UPDATED = '2026-12-12';
 
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-strony-internetowej`;
 
@@ -166,6 +170,7 @@ export default function WebsiteAuditPage() {
             'Audyt strony internetowej: treść, konwersja, Core Web Vitals, SEO i widoczność w AI. Raport z priorytetami i planem przebudowy w 5 dni roboczych, za 1 500 zł netto.',
         url: canonicalUrl,
         serviceType: 'Audyt strony internetowej',
+        dateModified: UPDATED,
     });
     const faqSchema = buildFaqSchema(faqs);
 
@@ -191,6 +196,8 @@ export default function WebsiteAuditPage() {
                 }
             />
 
+
+            <UpdatedOn date={UPDATED} />
             <Section border={false}>
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">

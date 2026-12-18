@@ -59,8 +59,7 @@ test('the e-commerce audit page targets the "audyt sklepu internetowego" keyword
     const titleMatch = source.match(/const PAGE_TITLE = '([^']+)'/);
     assert.ok(titleMatch, 'the page must declare the title as PAGE_TITLE');
     const title = titleMatch[1];
-    assert.ok(title.toLowerCase().includes('audyt sklepu e-commerce'), `title must carry the service phrase: ${title}`);
-    assert.ok(title.endsWith('| CreativeTrust'), 'title must end with the brand');
+    assert.ok(title.toLowerCase().includes('audyt sklepu internetowego i e-commerce'), `title must carry both target phrases: ${title}`);
     assert.ok([...title].length <= 60, `title is ${[...title].length} chars`);
     // The description is read from PAGE_DESCRIPTION for the same reason: no copy of the string here.
     const descriptionMatch = source.match(/const PAGE_DESCRIPTION = '([^']+)'/);
@@ -69,7 +68,7 @@ test('the e-commerce audit page targets the "audyt sklepu internetowego" keyword
         descriptionMatch[1].toLowerCase().includes('audyt sklepu internetowego'),
         `description must carry the target keyword: ${descriptionMatch[1]}`
     );
-    assert.match(source, /Audyt sklepu internetowego \(e-commerce\): zobacz, gdzie tracisz sprzedaż, marżę/, 'H1 must contain the target keyword');
+    assert.match(source, /Audyt sklepu internetowego i e-commerce: zobacz, gdzie tracisz sprzedaż, marżę/, 'H1 must contain the target keyword');
     assert.match(source, /title="Czym jest audyt sklepu internetowego"/, 'the first H2 must contain the target keyword');
     assert.match(source, /Audyt sklepu internetowego \(e-commerce\) to analiza sklepu/, 'first paragraph must contain the target keyword');
 });

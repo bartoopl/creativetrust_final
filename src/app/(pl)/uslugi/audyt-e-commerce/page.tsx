@@ -5,6 +5,7 @@ import FAQAccordion from '@/components/FAQAccordion';
 import RelatedLinks from '@/components/RelatedLinks';
 import SchemaScript from '@/components/SchemaScript';
 import PageHero from '@/components/ui/PageHero';
+import UpdatedOn from '@/components/UpdatedOn';
 import Section from '@/components/ui/Section';
 import { ProseWithIllustration } from '@/components/ui/Illustration';
 import { BulletColumns, InlineCTA, NumberedGrid, SplitLayout } from '@/components/LandingBlocks';
@@ -12,22 +13,25 @@ import { MANAGEMENT_HREF, experience } from '@/lib/experience';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
 import { pageAlternates } from '@/lib/i18n';
 
+/** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
+const UPDATED = '2026-12-18';
+
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-e-commerce`;
 
 /**
- * SERP title, single source of truth for metadata/OpenGraph/Twitter: 57 chars,
- * the service phrase "audyt sklepu e-commerce" first (it carries both members
- * and is the phrase this page has to win), brand last so Google keeps it.
+ * SERP title, single source of truth for metadata/OpenGraph/Twitter: 59 chars (absolute,
+ * no brand suffix), carries both phrases the page has to win: "audyt sklepu internetowego"
+ * and "audyt e-commerce" (GSC 18.12.2026), plus the price and delivery time.
  */
-const PAGE_TITLE = 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust';
+const PAGE_TITLE = 'Audyt sklepu internetowego i e-commerce | 3 000 zł, 5–7 dni';
 
 /** Published audit fee, kept in `publishedPrices` too (see site-services.ts and webmcp.test.mjs). */
 /**
- * SERP description, single source of truth for metadata/OpenGraph/Twitter: 154 chars,
+ * SERP description, single source of truth for metadata/OpenGraph/Twitter: 132 chars,
  * price and delivery time up front (competitors hide the price behind a form), the
  * benefit framed in the closing sentence.
  */
-const PAGE_DESCRIPTION = 'Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż.';
+const PAGE_DESCRIPTION = 'Audyt sklepu internetowego i e-commerce: sprzedaż, marża, SEO, UX, dane. Cena 3 000 zł netto, raport z roadmapą w 5–7 dni roboczych.';
 
 const AUDIT_NAME = 'Audyt e-commerce';
 const AUDIT_PRICE = '3 000 zł netto';
@@ -209,17 +213,17 @@ const relatedReading = [
 const focusedAudits = [
     {
         href: '/uslugi/audyt-ux-sklepu',
-        title: 'Audyt UX sklepu internetowego',
+        title: 'audyt UX sklepu',
         description: 'Ruch jest, zamówień brakuje: ścieżka zakupowa, koszyk, formularz zamówienia i mobile.',
     },
     {
         href: '/uslugi/audyt-seo-sklepu',
-        title: 'Audyt SEO sklepu internetowego',
+        title: 'audyt SEO sklepu',
         description: 'Brakuje ruchu z Google: indeksacja i duplikaty, kategorie, dane strukturalne, Core Web Vitals.',
     },
     {
         href: '/uslugi/audyt-google-merchant',
-        title: 'Audyt Google Merchant Center',
+        title: 'audyt Google Merchant',
         description: 'Produkty odrzucone albo konto zawieszone: feed, zgodność ze stroną, uprawnienia i witryna.',
     },
 ];
@@ -298,6 +302,7 @@ export default function EcommerceAuditPage() {
             'Audyt e-commerce: sprzedaż, marża, technologia i dane oraz operacje sklepu. Raport i roadmapa w 5-7 dni roboczych, za stałą kwotę znaną z góry.',
         url: canonicalUrl,
         serviceType: 'Audyt e-commerce',
+        dateModified: UPDATED,
     });
     const faqSchema = buildFaqSchema(faqs);
 
@@ -309,7 +314,7 @@ export default function EcommerceAuditPage() {
 
             <PageHero
                 eyebrow="Audyt sklepu internetowego"
-                title={<>Audyt sklepu internetowego (e-commerce): zobacz, gdzie tracisz sprzedaż, marżę i <span style={{ color: 'var(--accent)' }}>czas zespołu.</span></>}
+                title={<>Audyt sklepu internetowego i e-commerce: zobacz, gdzie tracisz sprzedaż, marżę i <span style={{ color: 'var(--accent)' }}>czas zespołu.</span></>}
                 description="Audyt e-commerce to przegląd sklepu z perspektywy zarządzania: sprzedaży, marży, technologii i czasu pracy zespołu. Trwa 5-7 dni roboczych i kończy się raportem z roadmapą, czyli listą napraw w kolejności wpływu na zysk."
                 cta={{ label: 'Pierwsza rozmowa 15 minut', href: '/kontakt' }}
                 ctaSecondary={{ label: 'Co obejmuje audyt', href: '#zakres' }}
@@ -325,6 +330,8 @@ export default function EcommerceAuditPage() {
                 }
             />
 
+
+            <UpdatedOn date={UPDATED} />
             <Section border={false}>
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">

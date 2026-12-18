@@ -120,12 +120,15 @@ export function buildServiceSchema({
     serviceType,
     areaServed = 'PL',
     inLanguage,
+    dateModified,
 }: {
     name: string;
     description: string;
     url: string;
     serviceType: string;
     areaServed?: string;
+    /** ISO date (YYYY-MM-DD) of the last content change; shown on the page as "Zaktualizowano". */
+    dateModified?: string;
     /** Set on the English pages ('en'); Polish pages leave it out as before. */
     inLanguage?: string;
 }): JsonLd {
@@ -141,6 +144,7 @@ export function buildServiceSchema({
         areaServed,
         url,
         ...(inLanguage ? { inLanguage } : {}),
+        ...(dateModified ? { dateModified } : {}),
     };
 }
 

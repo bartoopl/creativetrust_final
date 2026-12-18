@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BUILD_SERVICE_SLUGS, LEAD_SERVICE_SLUGS, servicesFor, type Service } from '@/lib/site-services';
 import type { Locale } from '@/lib/i18n';
+import { FOCUSED_AUDIT_ANCHORS } from '@/lib/audit-cluster-links';
 import { homeCopy } from './home-copy';
 
 type TileCopy = { lead: string; points: string[]; cta: string };
@@ -105,6 +106,15 @@ export default function HomeServices({ locale }: { locale: Locale }) {
                         {LEAD_SERVICE_SLUGS.map((slug, i) => <Tile key={slug} service={find(slug)} copy={labels.copy} label={`0${i + 1} · ${labels.lead}`} />)}
                         {BUILD_SERVICE_SLUGS.map((slug, i) => <Tile key={slug} service={find(slug)} copy={labels.copy} label={`0${i + 3} · ${labels.build}`} />)}
                     </ul>
+
+                    {locale === 'pl' && (
+                        <nav className="ct-tile flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Audyty sklepu" style={{ padding: 'clamp(12px, 2vw, 20px) clamp(24px, 3vw, 40px)' }}>
+                            <Link href="/uslugi/audyt-e-commerce" className="ct-v2-service-link" style={{ fontSize: 16 }}>Audyt sklepu internetowego i e-commerce <span aria-hidden="true">→</span></Link>
+                            {FOCUSED_AUDIT_ANCHORS.map(({ href, anchor }) => (
+                                <Link key={href} href={href} className="ct-v2-service-link" style={{ fontSize: 16 }}>{anchor} <span aria-hidden="true">→</span></Link>
+                            ))}
+                        </nav>
+                    )}
 
                     <ul className="ct-tile grid grid-cols-1 gap-x-8 sm:grid-cols-2" aria-label={labels.supportingLabel} style={{ listStyle: 'none', margin: 0, padding: 'clamp(12px, 2vw, 20px) clamp(24px, 3vw, 40px)' }}>
                         {supporting.map((service) => (

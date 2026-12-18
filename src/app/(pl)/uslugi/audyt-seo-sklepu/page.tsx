@@ -5,12 +5,16 @@ import FAQAccordion from '@/components/FAQAccordion';
 import RelatedLinks from '@/components/RelatedLinks';
 import SchemaScript from '@/components/SchemaScript';
 import PageHero from '@/components/ui/PageHero';
+import UpdatedOn from '@/components/UpdatedOn';
 import Section from '@/components/ui/Section';
 import { BulletColumns, InlineCTA, NumberedGrid, SplitLayout } from '@/components/LandingBlocks';
 import { AUDIT_HREF, MANAGEMENT_HREF } from '@/lib/experience';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
 
 const PATH = '/uslugi/audyt-seo-sklepu';
+/** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
+const UPDATED = '2026-12-12';
+
 const canonicalUrl = `${SITE_URL}${PATH}`;
 
 /**
@@ -157,6 +161,7 @@ export default function SeoAuditPage() {
             'Audyt SEO sklepu internetowego: indeksacja i duplikaty, struktura kategorii, dane strukturalne i Merchant Center, Core Web Vitals oraz treść. Lista poprawek P1-P3 w 5-7 dni roboczych, w ramach audytu e-commerce.',
         url: canonicalUrl,
         serviceType: 'Audyt SEO',
+        dateModified: UPDATED,
     });
     const faqSchema = buildFaqSchema(faqs);
 
@@ -184,6 +189,8 @@ export default function SeoAuditPage() {
                 }
             />
 
+
+            <UpdatedOn date={UPDATED} />
             <Section border={false}>
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">
