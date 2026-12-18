@@ -4,6 +4,7 @@ import LandingLeadForm from '@/components/LandingLeadForm';
 import FAQAccordion from '@/components/FAQAccordion';
 import SchemaScript from '@/components/SchemaScript';
 import PageHero from '@/components/ui/PageHero';
+import UpdatedOn from '@/components/UpdatedOn';
 import Section from '@/components/ui/Section';
 import SectionHeader from '@/components/ui/SectionHeader';
 import NotchedButton from '@/components/ui/NotchedButton';
@@ -11,10 +12,13 @@ import { BulletColumns, HeroMedia, NumberedGrid, SplitLayout } from '@/component
 import { pageAlternates } from '@/lib/i18n';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
 
+/** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
+const UPDATED = '2026-12-12';
+
 const canonicalUrl = `${SITE_URL}/uslugi/migracja-woocommerce-do-headless`;
 
 export const metadata: Metadata = {
-    title: 'Migracja WooCommerce do headless | Next.js e-commerce',
+    title: 'Migracja WooCommerce do headless (Next.js)',
     description:
         'Migracja WooCommerce do architektury headless: Next.js storefront, API, lepsza wydajność, SEO i kontrola nad UX sklepu.',
     alternates: pageAlternates('/uslugi/migracja-woocommerce-do-headless', 'pl', SITE_URL),
@@ -105,6 +109,7 @@ export default function WooCommerceHeadlessMigrationPage() {
         description: 'Migracja WooCommerce do architektury headless z planem zachowania SEO, danych i sprzedaży.',
         url: canonicalUrl,
         serviceType: 'Migracja e-commerce',
+        dateModified: UPDATED,
     });
     const faqSchema = buildFaqSchema(faqs);
 
@@ -128,6 +133,8 @@ export default function WooCommerceHeadlessMigrationPage() {
                 }
             />
 
+
+            <UpdatedOn date={UPDATED} />
             <Section
                 border={false}
                 eyebrow="Proces migracji"

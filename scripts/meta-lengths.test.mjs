@@ -41,10 +41,12 @@ const pages = [
         route: '/uslugi/audyt-e-commerce',
         file: 'src/app/(pl)/uslugi/audyt-e-commerce/page.tsx',
         md: 'content/ai/uslugi/audyt-e-commerce.md',
-        title: 'Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust',
+        // SEO 18.12.2026: both target phrases and the price, no brand suffix (the brand is in the SERP site name).
+        title: 'Audyt sklepu internetowego i e-commerce | 3 000 zł, 5–7 dni',
+        noBrand: true,
         // One constant used by metadata, OpenGraph and Twitter (see the page source).
         titleVar: 'PAGE_TITLE',
-        description: 'Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż.',
+        description: 'Audyt sklepu internetowego i e-commerce: sprzedaż, marża, SEO, UX, dane. Cena 3 000 zł netto, raport z roadmapą w 5–7 dni roboczych.',
     },
     {
         route: '/uslugi/ai-i-automatyzacja',
@@ -111,7 +113,7 @@ test('SERP limits: title <= 60 and description <= 155 on the thirteen service pa
         const descMax = page.descMax ?? 155;
         assert.ok(page.title.length <= titleMax, `${page.route} title is ${page.title.length} chars`);
         assert.ok(page.description.length <= descMax, `${page.route} description is ${page.description.length} chars`);
-        assert.ok(page.title.endsWith('| CreativeTrust'), `${page.route} title keeps the brand suffix`);
+        assert.ok(page.noBrand || page.title.endsWith('| CreativeTrust'), `${page.route} title keeps the brand suffix`);
         assert.ok(!page.title.includes('—') && !page.description.includes('—'), `${page.route} uses a plain hyphen`);
     }
 });
@@ -184,10 +186,10 @@ test('the audit service page description keeps the price and the delivery time',
     assert.ok(page.description.length <= 155, `description is ${page.description.length} chars`);
 });
 
-test('the audit service page title leads with "audyt e-commerce" and keeps the brand', () => {
+test('the audit service page title carries both target phrases', () => {
     const page = pages.find(({ route }) => route === '/uslugi/audyt-e-commerce');
     assert.ok(page, 'audit page is covered by the SERP limits');
-    assert.ok(page.title.toLowerCase().includes('audyt sklepu e-commerce'), 'leads with the service phrase');
-    assert.ok(page.title.endsWith('| CreativeTrust'), 'keeps the brand suffix');
+    assert.ok(page.title.toLowerCase().includes('audyt sklepu internetowego'), 'carries "audyt sklepu internetowego"');
+    assert.ok(page.title.toLowerCase().includes('e-commerce'), 'carries "e-commerce"');
     assert.ok(page.title.length <= 60, `title is ${page.title.length} chars`);
 });

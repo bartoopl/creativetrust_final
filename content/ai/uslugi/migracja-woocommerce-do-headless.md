@@ -1,5 +1,5 @@
 ---
-title: "Migracja WooCommerce do headless | Next.js e-commerce"
+title: "Migracja WooCommerce do headless (Next.js) | CreativeTrust"
 description: "Migracja WooCommerce do architektury headless: Next.js storefront, API, lepsza wydajność, SEO i kontrola nad UX sklepu."
 date: "2026-10-27"
 canonical: "https://www.creativetrust.pl/uslugi/migracja-woocommerce-do-headless"

@@ -6,6 +6,7 @@ import Section from '@/components/ui/Section';
 import SchemaScript from '@/components/SchemaScript';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
 import { pageAlternates } from '@/lib/i18n';
+import RelatedLinks from '@/components/RelatedLinks';
 
 export const metadata: Metadata = {
     title: { absolute: 'Audyt e-commerce, sklepy, strony internetowe | CreativeTrust' },
@@ -24,6 +25,12 @@ const services = [
     { num: '05', title: 'Strony internetowe', href: '/uslugi/strony-www', description: 'Strony firmowe, landing pages i portale z konkretną rolą w sprzedaży. Szybkie i gotowe pod SEO.', tags: ['Strony firmowe', 'Landing pages', 'Next.js'] },
     { num: '06', title: 'Marketing Automation', href: '/uslugi/marketing-automation', description: 'SALESmanago i scenariusze, które zarabiają na bazie klientów: koszyki, rekomendacje, reaktywacja.', tags: ['SALESmanago', 'Scenariusze', 'CRM'] },
     { num: '07', title: 'Social Media', href: '/uslugi/social-media', description: 'Content, kampanie i społeczność spięte z kalendarzem sprzedaży i ofertą.', tags: ['Strategia', 'Content', 'Kampanie'] },
+];
+
+const focusedAudits = [
+    { href: '/uslugi/audyt-seo-sklepu', title: 'audyt SEO sklepu', description: 'Brakuje ruchu z Google: indeksacja i duplikaty, kategorie, dane strukturalne, Core Web Vitals.' },
+    { href: '/uslugi/audyt-ux-sklepu', title: 'audyt UX sklepu', description: 'Ruch jest, zamówień brakuje: ścieżka zakupowa, koszyk, formularz zamówienia i mobile.' },
+    { href: '/uslugi/audyt-google-merchant', title: 'audyt Google Merchant', description: 'Produkty odrzucone albo konto zawieszone: feed, zgodność ze stroną, uprawnienia i witryna.' },
 ];
 
 const landingPages = [
@@ -112,6 +119,10 @@ export default function ServicesPage() {
                         </Link>
                     ))}
                 </div>
+            </Section>
+
+            <Section id="audyty" border={false}>
+                <RelatedLinks links={focusedAudits} eyebrow="Audyty sklepu" heading="Wybierz audyt, który odpowiada na Twój problem" ariaLabel="Audyty sklepu internetowego" />
             </Section>
 
             <Section id="wdrozenia" eyebrow="Projektujemy i budujemy" title="Sklepy i strony internetowe — także jako osobne projekty." className="scroll-mt-20">

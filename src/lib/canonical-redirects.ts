@@ -23,6 +23,9 @@ export const APEX_HOST = 'creativetrust.pl';
  */
 export const LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
     '/home': '/',
+    // Footer keys once glued href + label into these two (fixed in Footer.tsx); Google kept the 404s.
+    '/blogBlog': '/blog',
+    '/kontaktKontakt': '/kontakt',
     '/login-admin': '/kontakt',
     '/logowanie-klienta': '/kontakt',
     '/panel-klienta': '/kontakt',

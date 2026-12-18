@@ -1,6 +1,6 @@
 ---
-title: "Audyt sklepu e-commerce: raport w 5–7 dni | CreativeTrust"
-description: "Audyt sklepu internetowego za 3 000 zł netto: sprzedaż, marża, technologia i dane. Raport z roadmapą w 5–7 dni roboczych. Sprawdź, gdzie tracisz sprzedaż."
+title: "Audyt sklepu internetowego i e-commerce | 3 000 zł, 5–7 dni"
+description: "Audyt sklepu internetowego i e-commerce: sprzedaż, marża, SEO, UX, dane. Cena 3 000 zł netto, raport z roadmapą w 5–7 dni roboczych."
 date: "2026-11-10"
 canonical: "https://www.creativetrust.pl/uslugi/audyt-e-commerce"
 lang: "pl-PL"

@@ -4,10 +4,14 @@ import FAQAccordion from '@/components/FAQAccordion';
 import LandingLeadForm from '@/components/LandingLeadForm';
 import SchemaScript from '@/components/SchemaScript';
 import PageHero from '@/components/ui/PageHero';
+import UpdatedOn from '@/components/UpdatedOn';
 import Section from '@/components/ui/Section';
 import { ProseWithIllustration } from '@/components/ui/Illustration';
 import { HeroMedia } from '@/components/LandingBlocks';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
+
+/** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
+const UPDATED = '2026-12-12';
 
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-google-ads`;
 
@@ -96,6 +100,7 @@ export default function GoogleAdsAuditPage() {
             'Audyt konta i kampanii Google Ads: pomiar konwersji, struktura kampanii, słowa kluczowe i wykluczenia, budżet, reklamy i landing page. Wynik: lista błędów z priorytetami i plan naprawy.',
         url: canonicalUrl,
         serviceType: 'Audyt Google Ads',
+        dateModified: UPDATED,
     });
     const faqSchema = buildFaqSchema(faqs);
 
@@ -121,6 +126,8 @@ export default function GoogleAdsAuditPage() {
                 }
             />
 
+
+            <UpdatedOn date={UPDATED} />
             <Section id="zakres" border={false} title="Co sprawdza audyt konta Google Ads">
                 <ProseWithIllustration id="ads-tree" gap={20} alt="Struktura konta Google Ads: konto, kampanie i grupy reklam; fioletem oznaczona gałąź, w której ucieka budżet.">
                     <p className="ct-body">
