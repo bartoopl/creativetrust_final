@@ -88,6 +88,15 @@ Pięć kroków od pierwszej rozmowy do przekazania roadmapy. Każdy kończy się
 
 Wszystkie trzy dokumenty są pisane tak, żeby dało się z nimi pracować bez nas. To świadoma decyzja: audyt ma zostawić plan, nie uzależnienie. Wdrożenia z roadmapy, w tym migracje i rozwój sklepu, prowadzimy w ramach [e-commerce](https://www.creativetrust.pl/uslugi/e-commerce.md).
 
+## Przykładowy raport z audytu e-commerce
+
+Fragment raportu przygotowanego dla fikcyjnego sklepu fashion Modaviva.pl: 12 miesięcy danych, cztery obszary, jedna roadmapa ułożona według wpływu na zysk. Sklep i wszystkie liczby są fikcyjne; format raportu jest taki sam jak dla klienta. Pełny raport (PDF, 8 stron): [przykładowy raport z audytu e-commerce](https://www.creativetrust.pl/raporty/audyt-e-commerce-przyklad-modaviva.pdf).
+
+- **Ocena:** wynik ogólny 52/100 (wymaga pracy); sprzedaż i oferta 62, marża 48 (krytyczny), technologia i dane 55, operacje i czas 41 (krytyczny).
+- **Punkt startowy:** przychód netto 17,4 mln zł (+19% r/r), marża kontrybucyjna 28,0% (−6,1 pp r/r), konwersja 1,85%, 82 godziny ręcznej pracy tygodniowo.
+- **Najważniejsze ustalenia:** marża w arkuszu to 38%, a realna marża kontrybucyjna 28%; obuwie ma 31% zwrotów i marżę 17%; Meta Ads ma ROAS 2,3 przy progu rentowności 2,6; GA4 liczy 14% zamówień mniej niż zaplecze sklepu.
+- **Roadmapa:** 10 działań z priorytetami P1-P3, łącznie 70 dni pracy i szacowany wpływ +2,37 mln zł rocznie. Pierwsze działanie P1 to dashboard marży kontrybucyjnej na żywo zamiast arkusza (420 tys. zł, 8 dni). Szacunek, nie gwarancja.
+
 ## Czego audyt nie zrobi
 
 - Nie wdroży poprawek. Audyt zostawia plan i priorytety; wdrożenia prowadzimy osobno, jeśli zdecydujecie się nam je powierzyć.

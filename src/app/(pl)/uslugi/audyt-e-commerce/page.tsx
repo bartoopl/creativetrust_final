@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import AuditSampleReport from '@/components/AuditSampleReport';
 import CTASection from '@/components/CTASection';
 import FAQAccordion from '@/components/FAQAccordion';
 import RelatedLinks from '@/components/RelatedLinks';
@@ -14,7 +15,7 @@ import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } f
 import { pageAlternates } from '@/lib/i18n';
 
 /** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
-const UPDATED = '2026-12-18';
+const UPDATED = '2026-12-19';
 
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-e-commerce`;
 
@@ -453,6 +454,15 @@ export default function EcommerceAuditPage() {
                         <Link href="/uslugi/ai-i-automatyzacja" style={linkStyle}>wdrożenie AI i automatyzacji</Link>.
                     </p>
                 </div>
+            </Section>
+
+            <Section
+                id="przyklad"
+                eyebrow="Przykładowy audyt"
+                title="Jak wygląda raport z audytu e-commerce"
+                description="Fragment raportu przygotowanego dla fikcyjnego sklepu fashion Modaviva.pl: 12 miesięcy danych, cztery obszary, jedna roadmapa ułożona według wpływu na zysk."
+            >
+                <AuditSampleReport />
             </Section>
 
             <Section title="Czego audyt nie zrobi">
