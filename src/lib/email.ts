@@ -47,14 +47,11 @@ export const sendEmail = async (data: EmailPayload) => {
     try {
         // Sprawdź, czy transporter jest poprawnie skonfigurowany
         console.log('Sprawdzanie połączenia z serwerem SMTP...');
-        const verifyResult = await transporter.verify().catch(error => {
+        // The original error is rethrown: its code and server reply (EAUTH, ECONNECTION…) say what to fix.
+        await transporter.verify().catch(error => {
             console.error('Błąd weryfikacji serwera SMTP:', error);
-            return false;
+            throw error;
         });
-
-        if (!verifyResult) {
-            throw new Error('Nie można nawiązać połączenia z serwerem SMTP');
-        }
 
         console.log('Połączenie z serwerem SMTP zostało potwierdzone');
 

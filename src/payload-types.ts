@@ -497,6 +497,9 @@ export interface NewsletterSubscriber {
   consentAt: string;
   sourcePage?: string | null;
   notes?: string | null;
+  teamEmailSentAt?: string | null;
+  confirmationSentAt?: string | null;
+  emailError?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -964,6 +967,9 @@ export interface NewsletterSubscribersSelect<T extends boolean = true> {
   consentAt?: T;
   sourcePage?: T;
   notes?: T;
+  teamEmailSentAt?: T;
+  confirmationSentAt?: T;
+  emailError?: T;
   updatedAt?: T;
   createdAt?: T;
 }
