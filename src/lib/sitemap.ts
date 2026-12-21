@@ -84,7 +84,7 @@ export const STATIC_LASTMOD: Readonly<Record<(typeof STATIC_ROUTES)[number], str
     '/uslugi': '2026-11-12T22:44:50.000Z',
     '/uslugi/ai-i-automatyzacja': '2026-12-05T17:00:00.000Z',
     '/uslugi/audyt-e-commerce': '2026-12-12T00:00:00.000Z',
-    '/uslugi/audyt-google-ads': '2026-11-12T22:03:58.000Z',
+    '/uslugi/audyt-google-ads': '2026-12-21T00:00:00.000Z',
     '/uslugi/audyt-google-merchant': '2026-12-12T00:00:00.000Z',
     '/uslugi/audyt-seo-sklepu': '2026-12-12T00:00:00.000Z',
     '/uslugi/audyt-strony-internetowej': '2026-11-13T12:40:00.000Z',

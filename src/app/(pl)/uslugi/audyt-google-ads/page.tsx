@@ -11,7 +11,7 @@ import { HeroMedia } from '@/components/LandingBlocks';
 import { SITE_URL, buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '@/lib/schema';
 
 /** Real date of the last content change: Service `dateModified` and the visible "Zaktualizowano" line. */
-const UPDATED = '2026-12-12';
+const UPDATED = '2026-12-21';
 
 const canonicalUrl = `${SITE_URL}/uslugi/audyt-google-ads`;
 
@@ -139,7 +139,7 @@ export default function GoogleAdsAuditPage() {
                 </ProseWithIllustration>
             </Section>
 
-            <Section tint title="Jak wygląda raport z audytu">
+            <Section tint title="Jak wygląda raport z audytu konta Google Ads">
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">
                         Dostajesz listę błędów, nie prezentację ogólników. Każdy punkt ma opis problemu, wpływ na koszt i wynik oraz priorytet: od rzeczy, które zatrzymują sprzedaż dziś, po porządki, które mogą poczekać. Do tego plan naprawy w kolejności wdrażania, żeby było jasne, co robić najpierw, a co dopiero po poprawieniu pomiaru.
@@ -150,10 +150,10 @@ export default function GoogleAdsAuditPage() {
                 </div>
             </Section>
 
-            <Section title="Ile trwa audyt i czego potrzebujemy na start">
+            <Section title="Ile kosztuje i ile trwa audyt konta Google Ads">
                 <div className="flex flex-col gap-5" style={proseStyle}>
                     <p className="ct-body">
-                        Termin ustalamy przed startem i zależy on od liczby kont, kampanii oraz tego, czy audyt obejmuje pomiar i stronę docelową. Do pracy potrzebujemy dostępu do odczytu do konta Google Ads i GA4, a jeśli to możliwe także do Google Tag Managera i Merchant Center. Reszta to krótka rozmowa o celach, marżach i o tym, co w Twojej firmie jest wartościowym leadem albo sprzedażą.
+                        Cenę i termin podajemy po krótkiej rozmowie, przed rozpoczęciem pracy, bez dopłat w trakcie. Zależą one od liczby kont, kampanii oraz tego, czy audyt obejmuje pomiar i stronę docelową. Do pracy potrzebujemy dostępu do odczytu do konta Google Ads i GA4, a jeśli to możliwe także do Google Tag Managera i Merchant Center. Reszta to krótka rozmowa o celach, marżach i o tym, co w Twojej firmie jest wartościowym leadem albo sprzedażą.
                     </p>
                     <p className="ct-body">
                         Nie potrzebujemy dostępu do zapisu. Audyt nie zmienia niczego w koncie bez Twojej decyzji.
