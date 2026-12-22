@@ -88,7 +88,7 @@ const AREAS = ['Audyt konwersji i trackingu', 'Struktura konta i kampanii', 'Sł
 test('the checklist ships the ticket title, meta description and H1', () => {
     const post = applyBlogPostFixes(CHECKLIST, geoPost('Dla kogo jest temat: audyt konta Google Ads'));
     assert.equal(post.title, 'Audyt Google Ads: checklista, która pokazuje, gdzie ucieka budżet');
-    assert.match(post.seoTitle, /^Audyt Google Ads: checklista \d+ punktów krok po kroku \(2026\) \| CreativeTrust$/);
+    assert.match(post.seoTitle, /^Audyt konta Google Ads: checklista \d+ punktów \(2026\) \| CreativeTrust$/);
     assert.equal(
         post.seoDescription,
         'Darmowa checklista audytu konta Google Ads: konwersje i tracking, struktura kampanii, wyszukiwane hasła, budżet i landing page. Sprawdź, gdzie ucieka budżet.',

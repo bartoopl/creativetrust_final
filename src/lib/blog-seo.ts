@@ -315,7 +315,7 @@ const auditPriceSection = (): AuthoredBlock[] => {
 const blogSeoConfig: Record<string, BlogSeoConfig> = {
     'audyt-konta-google-ads-checklista': {
         // Keep the number in sync with the bullets of the checklist section (enforced by a test).
-        title: 'Audyt Google Ads: checklista 30 punktów krok po kroku (2026) | CreativeTrust',
+        title: 'Audyt konta Google Ads: checklista 30 punktów (2026) | CreativeTrust',
         description:
             'Darmowa checklista audytu konta Google Ads: konwersje i tracking, struktura kampanii, wyszukiwane hasła, budżet i landing page. Sprawdź, gdzie ucieka budżet.',
         links: [
@@ -772,7 +772,14 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
     // title and duplicated cost sections. Refresh metadata, lead with a short
     // answer table, merge the duplicate headings and answer budget questions.
     'ile-kosztuje-reklama-na-facebooku-przewodnik-po-kosztach': {
-        links: [],
+        // GSC 18.12.2026: 340 impressions, no contextual link to a service page.
+        links: [
+            {
+                href: '/uslugi/audyt-e-commerce',
+                title: 'Audyt sklepu internetowego',
+                description: 'Sprawdzamy sprzedaż, marżę i koszt pozyskania klienta we wszystkich kanałach. Stała cena 3 000 zł netto, raport w 5-7 dni.',
+            },
+        ],
         title: 'Ile kosztuje reklama na Facebooku w 2026? Cennik i przykładowe budżety | CreativeTrust',
         description:
             'Ile kosztuje reklama na Facebooku i Instagramie w 2026? Realne stawki CPC i CPM, przykładowe budżety dla małej firmy i e-commerce oraz koszt prowadzenia kampanii.',
@@ -1221,7 +1228,7 @@ const blogSeoConfig: Record<string, BlogSeoConfig> = {
         links: [
             {
                 href: '/uslugi/audyt-e-commerce',
-                title: 'Audyt e-commerce',
+                title: 'Audyt sklepu internetowego',
                 description: 'UX to jeden z czterech obszarów audytu. Sprawdzamy całą ścieżkę zakupową i podajemy priorytety.',
             },
             {
