@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendEmail } from '@/lib/email';
-import { validateAntispam } from '@/lib/antispam';
+import { validateAntispam, verifyTurnstile, getClientIP, checkEmailRateLimit, containsLink } from '@/lib/antispam';
 
 // Replies follow the page the form was sent from; e-mails to the team stay Polish.
 const REPLIES = {
@@ -49,12 +49,18 @@ export async function POST(request: Request) {
 
         // Pobieranie danych z żądania
         const data = await request.json();
-        const { name, email, subject, message, type, formTimestamp } = data;
+        const { formTimestamp } = data ?? {};
+        const asText = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+        // Single-line fields lose CR/LF so they cannot inject mail headers or fake lines.
+        const name = asText(data?.name, 100).replace(/[\r\n]+/g, ' ');
+        const email = asText(data?.email, 254);
+        const subject = asText(data?.subject, 200).replace(/[\r\n]+/g, ' ');
+        const message = asText(data?.message, 5000);
         const locale = data?.locale === 'en' ? 'en' : 'pl';
         const reply = REPLIES[locale];
         
         // Antyspam validation
-        const antispamResult = validateAntispam(request, data, formTimestamp);
+        const antispamResult = validateAntispam(request, { ...data, name, email, message }, formTimestamp);
         if (!antispamResult.valid) {
             console.log('Antyspam validation failed:', antispamResult.error);
             return NextResponse.json(
@@ -63,13 +69,14 @@ export async function POST(request: Request) {
             );
         }
 
-        console.log('Otrzymane dane formularza:', {
-            name,
-            email,
-            subject,
-            messageLength: message?.length,
-            type
-        });
+        // Captcha (enforced once TURNSTILE_SECRET_KEY is configured)
+        if (!(await verifyTurnstile(data?.turnstileToken, getClientIP(request)))) {
+            console.log('Turnstile verification failed');
+            return NextResponse.json(
+                { success: false, message: reply.spam ?? 'Nie udało się zweryfikować formularza. Odśwież stronę i spróbuj ponownie.' },
+                { status: 400 }
+            );
+        }
 
         // Walidacja danych
         if (!name || !email || !message) {
@@ -146,7 +153,12 @@ Ta wiadomość została wysłana za pomocą formularza kontaktowego na stronie c
             }
         }
 
-        // Opcjonalnie - wysyłka potwierdzenia do nadawcy
+        // Potwierdzenie idzie na adres wpisany przez nadawcę - bez linków w treści i max 2 na adres/dobę,
+        // żeby formularz nie służył do wysyłki cudzego spamu z naszej domeny.
+        if (containsLink(message) || !checkEmailRateLimit(email)) {
+            console.log('Pominięto potwierdzenie dla nadawcy (linki lub limit adresu)');
+            return NextResponse.json({ success: true, message: reply.sent });
+        }
         try {
             await sendEmail({
                 to: email,
