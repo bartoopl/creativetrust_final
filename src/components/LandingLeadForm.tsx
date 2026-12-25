@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { HONEYPOT_FIELD_NAME } from '@/lib/antispam';
+import TurnstileWidget, { resetTurnstile } from '@/components/TurnstileWidget';
 import { trackFormLead } from '@/lib/analytics';
 import type { Locale } from '@/lib/i18n';
 
@@ -145,6 +146,7 @@ ${t.scope}: ${formData.service}
 ${t.budgetLabel}: ${formData.budget || t.notGiven}
 ${t.message}: ${formData.message}`,
                     formTimestamp: formStartTime.current,
+                    turnstileToken: (form.elements.namedItem('cf-turnstile-response') as HTMLInputElement | null)?.value ?? '',
                 }),
             });
 
@@ -166,6 +168,7 @@ ${t.message}: ${formData.message}`,
                 message: '',
             });
         } catch (err) {
+            resetTurnstile();
             setError(err instanceof Error ? err.message : t.failed);
         } finally {
             setSubmitting(false);
@@ -339,6 +342,8 @@ ${t.message}: ${formData.message}`,
                     }}
                     aria-hidden="true"
                 />
+
+                <TurnstileWidget locale={locale === 'en' ? 'en' : 'pl'} />
 
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                     <button

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { HONEYPOT_FIELD_NAME } from '@/lib/antispam';
+import TurnstileWidget, { resetTurnstile } from '@/components/TurnstileWidget';
 import { trackFormLead } from '@/lib/analytics';
 import NotchedButton from './ui/NotchedButton';
 import type { Locale } from '@/lib/i18n';
@@ -95,6 +96,7 @@ export default function ContactForm({ locale = 'pl' }: { locale?: Locale }) {
                 locale,
                 [HONEYPOT_FIELD_NAME]: honeypotRef.current?.value ?? '',
                 formTimestamp: formStartTime.current,
+                turnstileToken: fields.get('cf-turnstile-response') ?? '',
             }),
         });
 
@@ -131,6 +133,7 @@ export default function ContactForm({ locale = 'pl' }: { locale?: Locale }) {
             // form.reset() — resetting would cancel the agent's pending tool call before it gets the response.
             setSubmitted(true);
         } catch (err) {
+            resetTurnstile();
             if (err instanceof Error) {
                 setError(err.message);
             } else {
@@ -253,6 +256,8 @@ export default function ContactForm({ locale = 'pl' }: { locale?: Locale }) {
                         toolparamdescription={t.messageTool}
                     />
                 </div>
+
+                <TurnstileWidget locale={locale} />
 
                 {error && (
                     <div style={{ padding: 14, borderRadius: 'var(--radius-sm)', border: '1px solid rgba(220,38,38,0.2)', background: 'rgba(220,38,38,0.04)', color: '#b91c1c', fontSize: 13.5 }}>
