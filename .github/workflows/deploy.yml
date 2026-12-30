@@ -58,6 +58,8 @@ jobs:
         with:
           context: .
           target: runner
+          build-args: |
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           platforms: linux/amd64
           push: ${{ github.event_name != 'pull_request' }}
           tags: |
