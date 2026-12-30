@@ -23,6 +23,15 @@ test('more than two links is rejected', () => {
     assert.equal(validateContent({ message: 'http://a.pl http://b.pl http://c.pl' }).valid, false);
 });
 
+test('shortener and arrow-prefixed link spam is rejected', () => {
+    const spam = '>> https://share.google/bI9WIDLW0Y7jP5ods < We are delighted to share that you have available a way to claim your access';
+    assert.equal(validateContent({ message: spam }).valid, false);
+    assert.equal(validateContent({ message: 'Claim here: https://bit.ly/abc' }).valid, false);
+    assert.equal(validateContent({ message: '-> http://example.com claim' }).valid, false);
+    assert.equal(validateContent({ message: 'https://mojsklep.pl - proszę o audyt' }).valid, true);
+    assert.equal(validateContent({ message: 'Nasz sklep: https://habit.ly/oferta' }).valid, true);
+});
+
 test('confirmation e-mails are limited per address and skipped for links', () => {
     const addr = `x${Date.now()}@example.com`;
     assert.equal(checkEmailRateLimit(addr), true);

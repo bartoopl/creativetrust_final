@@ -22,6 +22,8 @@ ENV MEDIA_DIR=/app/media
 CMD ["npm", "run", "payload", "--", "--help"]
 
 FROM tools AS builder
+# Turnstile site key is public and inlined into the client bundle, so it is needed at build time.
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=""
 # Payload refuses to start without a secret; the build never connects to anything.
 RUN PAYLOAD_SECRET=build-only DATABASE_URL= npm run build
 

@@ -27,6 +27,8 @@ services:
       EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
       EMAIL_FROM: ${EMAIL_FROM:-}
       EMAIL_CONTACT: ${EMAIL_CONTACT:-}
+      # Set only once the image is built with the site key, or every form submit is rejected.
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
     volumes:
       - media:/app/media
       - next-cache:/app/.next/cache

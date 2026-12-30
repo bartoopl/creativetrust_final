@@ -18,6 +18,10 @@ const MIN_FORM_FILL_TIME = 3000; // Minimum 3 seconds to fill the form (in milli
 const MAX_FORM_AGE = 24 * 60 * 60 * 1000; // a form open for over a day is not a live visitor
 const MAX_LINKS = 2; // legitimate enquiries rarely contain more than a link or two
 const HONEYPOT_FIELD_NAME = 'website'; // Name of the honeypot field
+// Redirectors that hide the target; an enquiry has no reason to use one.
+const SHORTENER_LINK = /(?<![\w.-])(share\.google|bit\.ly|tinyurl\.com|t\.ly|cutt\.ly|rebrand\.ly|is\.gd|goo\.su)\//i;
+// ">> https://…", "-> https://…": the call-to-click opening of link spam.
+const ARROW_LINK = /^\s*(?:>+|[-=]+>|»+|→)\s*(?:https?:\/\/|www\.)/i;
 
 /**
  * Get client IP address from request
@@ -130,6 +134,10 @@ export function validateContent(data: { name?: string; email?: string; message?:
         const linkCount = (message.match(/https?:\/\//gi) || []).length;
         if (linkCount > MAX_LINKS) {
             return { valid: false, reason: 'Zbyt wiele linków w wiadomości' };
+        }
+        
+        if (SHORTENER_LINK.test(message) || ARROW_LINK.test(message)) {
+            return { valid: false, reason: 'Skrócone linki nie są przyjmowane. Podaj pełny adres strony.' };
         }
         
         // Check for suspicious patterns (e.g., excessive capitalization, repeated characters)
