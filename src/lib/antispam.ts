@@ -19,9 +19,11 @@ const MAX_FORM_AGE = 24 * 60 * 60 * 1000; // a form open for over a day is not a
 const MAX_LINKS = 2; // legitimate enquiries rarely contain more than a link or two
 const HONEYPOT_FIELD_NAME = 'website'; // Name of the honeypot field
 // Redirectors that hide the target; an enquiry has no reason to use one.
-const SHORTENER_LINK = /(?<![\w.-])(share\.google|bit\.ly|tinyurl\.com|t\.ly|cutt\.ly|rebrand\.ly|is\.gd|goo\.su)\//i;
-// ">> https://…", "-> https://…": the call-to-click opening of link spam.
-const ARROW_LINK = /^\s*(?:>+|[-=]+>|»+|→)\s*(?:https?:\/\/|www\.)/i;
+// The shortener must be the host: after "//", a space or a bracket, not inside a path.
+const SHORTENER_LINK = /(?<=^|\s|\/\/|[(<["'])(?:www\.)?(?:share\.google|bit\.ly|tinyurl\.com|t\.ly|cutt\.ly|rebrand\.ly|is\.gd|goo\.su)\//i;
+// ">> https://…", "-> https://…": the call-to-click opening of link spam. The landing forms
+// prefix the visitor's text with "Wiadomość: " / "Message: ".
+const ARROW_LINK = /(?:^\s*|\n(?:Wiadomość|Message):\s*)(?:>+|[-=]+>|»+|→)\s*(?:https?:\/\/|www\.)/i;
 
 /**
  * Get client IP address from request
@@ -99,8 +101,14 @@ export function validateFormTime(formTimestamp: unknown): boolean {
 /**
  * Additional validation checks for spam detection
  */
-export function validateContent(data: { name?: string; email?: string; message?: string }): { valid: boolean; reason?: string } {
-    const { name, email, message } = data;
+export function validateContent(data: { name?: string; email?: string; message?: string; shopUrl?: unknown }): { valid: boolean; reason?: string } {
+    const { name, email, message, shopUrl } = data;
+    const shortLinkReason = 'Skrócone linki nie są przyjmowane. Podaj pełny adres strony.';
+    
+    // The newsletter form has no message, only the store address.
+    if (typeof shopUrl === 'string' && SHORTENER_LINK.test(shopUrl.trim())) {
+        return { valid: false, reason: shortLinkReason };
+    }
     
     // Check for suspicious patterns
     if (name) {
@@ -137,7 +145,7 @@ export function validateContent(data: { name?: string; email?: string; message?:
         }
         
         if (SHORTENER_LINK.test(message) || ARROW_LINK.test(message)) {
-            return { valid: false, reason: 'Skrócone linki nie są przyjmowane. Podaj pełny adres strony.' };
+            return { valid: false, reason: shortLinkReason };
         }
         
         // Check for suspicious patterns (e.g., excessive capitalization, repeated characters)

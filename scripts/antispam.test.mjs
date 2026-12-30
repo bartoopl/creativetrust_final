@@ -30,6 +30,10 @@ test('shortener and arrow-prefixed link spam is rejected', () => {
     assert.equal(validateContent({ message: '-> http://example.com claim' }).valid, false);
     assert.equal(validateContent({ message: 'https://mojsklep.pl - proszę o audyt' }).valid, true);
     assert.equal(validateContent({ message: 'Nasz sklep: https://habit.ly/oferta' }).valid, true);
+    assert.equal(validateContent({ message: 'https://example.com/help/bit.ly/guide' }).valid, true);
+    assert.equal(validateContent({ message: 'Temat: SEO\nWiadomość: -> https://example.com claim' }).valid, false);
+    assert.equal(validateContent({ shopUrl: 'https://bit.ly/abc' }).valid, false);
+    assert.equal(validateContent({ shopUrl: 'mojsklep.pl' }).valid, true);
 });
 
 test('confirmation e-mails are limited per address and skipped for links', () => {
